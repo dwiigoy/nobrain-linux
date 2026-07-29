@@ -77,8 +77,8 @@ _ICON_NEW_VAL = struct.pack('<HBBI', 8, 0, 0x01, MIPMAP_RES_ID)
 
 OLD_PKG = b"com/nobrain/linux"   # 17 bytes
 NEW_PKG = b"com/nobrain/panel"   # 17 bytes — same length, no reoffset needed
-TARGET_VERSION_CODE = 4
-TARGET_VERSION_NAME = "0.1.2"
+TARGET_VERSION_CODE = 7
+TARGET_VERSION_NAME = "0.1.3"
 assert len(OLD_PKG) == len(NEW_PKG)
 
 # libXlorie.so .data section hardcoded screen resolution offsets
@@ -87,6 +87,15 @@ XLORIE_W_OFF = 3304732   # currently 540
 XLORIE_H_OFF = 3304736   # currently 1144
 XLORIE_W_NEW = 1100
 XLORIE_H_NEW = 800
+
+# Build 156 keeps the rendering-proven 0.1.2 library and disables only the
+# stale-client error notification in lorieHandleClipboardData(). Source builds
+# have the proper ClientStateCallback cleanup; this narrow packaged-binary
+# guard prevents the known crash without changing renderer/input code.
+XLORIE_STABLE_SHA256 = "259203553de1fa40532175170574639b86db55f69003a26fb448117fbe644f39"
+XLORIE_STALE_CLIENT_CALL_OFF = 0xE5E48
+XLORIE_STALE_CLIENT_CALL = bytes.fromhex("d2 f1 08 94")
+ARM64_NOP = bytes.fromhex("1f 20 03 d5")
 
 REQUIRED_ROOTFS_EXECUTABLES = [
     "usr/bin/xbps-install",
@@ -415,6 +424,30 @@ def patch_xlorie_so(data: bytes) -> bytes:
     return bytes(data)
 
 
+def harden_xlorie_clipboard(data: bytes) -> bytes:
+    """Disable WriteEventsToClient() on a failed, asynchronous stale request."""
+    digest = hashlib.sha256(data).hexdigest()
+    if digest != XLORIE_STABLE_SHA256:
+        raise RuntimeError(
+            "refusing clipboard binary patch: unexpected libXlorie.so SHA-256 "
+            + digest
+        )
+    off = XLORIE_STALE_CLIENT_CALL_OFF
+    actual = data[off:off + len(XLORIE_STALE_CLIENT_CALL)]
+    if actual != XLORIE_STALE_CLIENT_CALL:
+        raise RuntimeError(
+            "refusing clipboard binary patch: unexpected bytes at "
+            f"{off:#x}: {actual.hex()}"
+        )
+    patched = bytearray(data)
+    patched[off:off + len(ARM64_NOP)] = ARM64_NOP
+    print(
+        "  libXlorie.so: hardened stale clipboard client error path "
+        f"at file offset {off:#x}"
+    )
+    return bytes(patched)
+
+
 def patch_manifest(data: bytes) -> bytes:
     """Patch binary AXML manifest:
     1. OR additional configChanges flags (screenLayout etc.)
@@ -701,7 +734,7 @@ def main():
                     print(f"  REPLACED assets/rootfs.tar.gz ({len(new_rootfs)} bytes)")
                 elif name == 'lib/arm64-v8a/libXlorie.so' and os.path.exists(NEW_XLORIE_SO):
                     with open(NEW_XLORIE_SO, 'rb') as f:
-                        new_so = f.read()
+                        new_so = harden_xlorie_clipboard(f.read())
                     info = zin.getinfo(name)
                     zout.writestr(info, new_so)
                     print(f"  REPLACED lib/arm64-v8a/libXlorie.so ({len(new_so)} bytes)")

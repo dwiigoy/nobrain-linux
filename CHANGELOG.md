@@ -1,5 +1,42 @@
 # Changelog
 
+## 0.1.3 - 2026-07-29
+
+- Removed redundant DWM menu and terminal shortcuts. `Alt+P` opens the menu,
+  `Ctrl+Alt+T` opens a terminal, and `Ctrl+Tab`/`Ctrl+Shift+Tab` now focus the
+  next/previous window without changing workspace.
+- Changed keyboard resize mode so arrow keys move the split divider in the
+  literal arrow direction while retaining the 25-75 percent limits.
+- Removed global xbindkeys and Android `xclip` subprocess clipboard handlers.
+  Hardware and toolbar copy/paste now use the same balanced native X11 key and
+  selection path.
+- Unified hidden-navbar visibility and bottom reserve so the X11 viewport can
+  reclaim the full 48dp area, including hardware-keyboard and PiP transitions.
+- Fixed an older intermittent 60px bottom strip by sizing XLorie from stable
+  immersive Activity bounds instead of subtracting a hidden Android system-bar
+  inset whose reported value changes during IME/immersive transitions.
+- Fixed rapid copy requests crashing XLorie after a timed-out X11 client left
+  an asynchronous clipboard request behind. Native source now removes pending
+  targets when clients disconnect, empty Android clipboards always answer the
+  request, listener registration is idempotent, and the stable packaged native
+  library has a hash-gated guard on the same stale-client error path.
+- Fixed Build 156's clipboard regression by restoring the global
+  Ctrl+Shift/Alt/Ctrl+Alt C/V aliases without restoring its deadlock. X
+  selection reads now use a dedicated worker separate from native Android
+  clipboard requests; paste waits until the shortcut key and all physical
+  modifiers are released before injecting text.
+- Unified clipboard ownership after shortcut-based copies. A successful
+  Ctrl+Shift/Alt/Ctrl+Alt copy now explicitly announces the new Android
+  clipboard value to X11, so plain Ctrl+V and shortcut paste both use the most
+  recently copied text instead of retaining separate old values. Build 158
+  passed device tests across FeatherPad, terminal, and Android in both
+  directions, including rapid Ctrl+Shift+C without a force-close.
+- Kept the Build 144 rootfs package baseline while advancing the patched
+  Android/runtime layer to Build 158.
+- Added an exact Build 158 binary lock, per-component provenance manifest,
+  rootfs package/license inventory, and explicit documentation of the
+  corresponding-source gaps deferred to the 0.1.4 build-infrastructure work.
+
 ## 0.1.2 - 2026-07-19
 
 - Fixed fresh-install startup stalling at `Preparing application support` by
