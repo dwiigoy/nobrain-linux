@@ -104,7 +104,7 @@ public class PocketService extends Service {
                 "DBG=/storage/emulated/0/Download/nobrain-debug.log;" +
                 "echo '=== proot start ===' > $DBG 2>/dev/null || DBG=/tmp/nobrain-debug.log;" +
                 "echo 'start' > $DBG;" +
-                "echo 'BUILD=150' >> $DBG;" +
+                "echo 'BUILD=158' >> $DBG;" +
                 "BOOT_STATUS=/tmp/nobrain-boot-status;" +
                 "boot_status() { printf '%s\\n' \"$1\" > \"$BOOT_STATUS\"; echo 'BOOT_STATUS: '$1 >> $DBG; };" +
                 "rm -f /tmp/nobrain-session-ready /tmp/nobrain-menu-visible /tmp/nobrain-menu-done;" +
@@ -501,21 +501,6 @@ public class PocketService extends Service {
                     "\"PULSE_SERVER=tcp:127.0.0.1:4713 pamixer --toggle-mute 2>/dev/null\"\\n" +
                     "  XF86AudioMute\\n'" +
                     " > /root/.xbindkeysrc;" +
-                "cat >> /root/.xbindkeysrc <<'XBINDCLIP'\n" +
-                    "\"xclip -selection primary -o 2>/dev/null | xclip -selection clipboard -i\"\n" +
-                    "  control+shift + c\n" +
-                    "\"xclip -selection primary -o 2>/dev/null | xclip -selection clipboard -i\"\n" +
-                    "  Alt + c\n" +
-                    "\"xclip -selection primary -o 2>/dev/null | xclip -selection clipboard -i\"\n" +
-                    "  control+Alt + c\n" +
-                    "\"xclip -selection clipboard -o 2>/dev/null | xdotool type --clearmodifiers --file -\"\n" +
-                    "  control+shift + v\n" +
-                    "\"xclip -selection clipboard -o 2>/dev/null | xdotool type --clearmodifiers --file -\"\n" +
-                    "  Alt + v\n" +
-                    "\"xclip -selection clipboard -o 2>/dev/null | xdotool type --clearmodifiers --file -\"\n" +
-                    "  control+Alt + v\n" +
-                    "XBINDCLIP\n" +
-
 
                 // ── PulseAudio runs at Android layer (libexec_pulseaudio.so) ────
                 // PULSE_SERVER=tcp:127.0.0.1:4713 — PA is running before proot starts
@@ -605,12 +590,10 @@ public class PocketService extends Service {
                     "install -m 755 /usr/local/bin/.nobrain-dialog-raise.tmp /usr/local/bin/nobrain-dialog-raise || exit 1; " +
                     "rm -f /usr/local/bin/.nobrain-dialog-raise.tmp; touch \"$DIALOG_BUILD_MARK\"; " +
                 "fi;" +
-                "DWM_BUILD_MARK=$RUNTIME_CANON/.dwm-click-focus-built-v1;" +
+                "DWM_BUILD_MARK=$RUNTIME_CANON/.dwm-0.1.3-v1-built;" +
                 "if [ ! -e \"$DWM_BUILD_MARK\" ]; then " +
-                    "if objdump -d --disassemble=enternotify /usr/local/bin/dwm 2>/dev/null | " +
-                        "awk '/<enternotify>:/ { found=1; next } " +
-                            "found && /^[[:space:]]*[0-9a-f]+:/ { count++; if ($3 == \"ret\") rets++ } " +
-                            "END { exit !(found && count == 1 && rets == 1) }'; then " +
+                    "if strings /usr/local/bin/dwm 2>/dev/null | " +
+                        "grep -qx 'nobrain-dwm-0.1.3-v1'; then " +
                         "touch \"$DWM_BUILD_MARK\"; echo 'DWM_MIGRATE already current' >> $DBG; " +
                     "else " +
                         "DWM_BUILD=/tmp/nobrain-dwm-build.$$; rm -rf \"$DWM_BUILD\"; mkdir -p \"$DWM_BUILD\"; " +
@@ -714,7 +697,7 @@ public class PocketService extends Service {
                 // ── Stay alive ────────────────────────────────────────────
                 "sleep infinity"
             );
-            updateNotification("Build 150 - X11 :4 | SSH managed");
+            updateNotification("Build 158 - X11 :4 | SSH managed");
             serverProcess.waitFor();
         } catch (Exception e) {
             Log.e(TAG, "Server error: " + e.getMessage());

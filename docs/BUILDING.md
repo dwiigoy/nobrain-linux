@@ -1,8 +1,10 @@
 # Building NoBrain Linux
 
-This source snapshot corresponds to the functionality shipped in Build 144.
-The Java, runtime scripts, DWM modifications, XLorie source, dependency commits,
-and rootfs package manifest are public.
+This source snapshot targets NoBrain Linux 0.1.3, Android `versionCode 7`, and
+runtime Build 158. Its packaged Void rootfs still uses the Build 144 package
+baseline; the later runtime number identifies Android, startup, and desktop
+patches layered on that rootfs. The Java, runtime scripts, DWM modifications,
+XLorie source, dependency commits, and rootfs package manifest are public.
 
 ## Current Reproducibility Status
 
@@ -19,6 +21,8 @@ excluded from Git:
 The APK release remains installable and the source for NoBrain's modifications
 is available here. Rootfs and third-party binary automation is the next build
 infrastructure milestone. Do not claim byte-for-byte reproducibility yet.
+The exact Build 158 payload assessment is maintained in
+[`LICENSING.md`](LICENSING.md).
 
 ## Host Requirements
 
@@ -26,7 +30,7 @@ infrastructure milestone. Do not claim byte-for-byte reproducibility yet.
 - JDK 17 or newer
 - Android SDK 34 and Build Tools
 - Android NDK r27c or a compatible ARM64 toolchain
-- Python 3.10 or newer
+- Python 3.11 or newer (the audit tools use the standard-library `tomllib`)
 - CMake 3.22+, Ninja, Bison, Clang, pkg-config
 - X11, Xft, Fontconfig, and Xinerama development packages for DWM
 - XBPS tooling when creating the Void rootfs
@@ -43,7 +47,7 @@ cd android
 
 Google's Linux AAPT2 artifact is x86_64. On an ARM64 development host, use an
 ARM64-compatible Android build-tools package or validate the Java layer
-directly with `javac`, as used by the Build 144 pipeline. The source snapshot
+directly with `javac`, as used by the ARM64 release pipeline. The source snapshot
 was checked successfully with Java 8 target compatibility; full Gradle resource
 linking was not executed on the ARM64 release host.
 
@@ -61,7 +65,7 @@ Copy the resulting `dwm/dwm` into the rootfs as `/usr/local/bin/dwm`.
 
 ## XLorie
 
-Fetch the exact native dependency commits used by Build 144:
+Fetch the exact native dependency commits locked for this source snapshot:
 
 ```bash
 ./tools/fetch-xlorie-deps.sh
@@ -83,9 +87,11 @@ The release pipeline strips the resulting shared library before packaging it.
 ## Rootfs
 
 `rootfs/packages-build144.txt` records all 426 package versions in the Build
-144 staging filesystem. A compatible rootfs starts from Void Linux ARM64 and
-installs those packages through XBPS. Runtime-specific configuration is applied
-by `PocketService` on startup and by the scripts in `runtime/`.
+144 staging filesystem. `rootfs/packages-build144.tsv` adds the XBPS license,
+repository, source-revision, and package digest metadata used by the licensing
+audit. A compatible rootfs starts from Void Linux ARM64 and installs those
+packages through XBPS. Runtime-specific configuration is applied by
+`PocketService` on startup and by the scripts in `runtime/`.
 
 The archive expected by the Android application is:
 
@@ -110,8 +116,22 @@ export NOBRAIN_ICON=/path/to/nobrain-icon.png
 python3 tools/build_zip_swap.py
 ```
 
-This is retained to document the actual Build 144 pipeline. It is transitional,
+This is retained to document the current ZIP-swap release pipeline. It is transitional,
 not the intended long-term public build system.
+
+After assembling the exact candidate, verify every tracked Android-side binary
+and archive against the release lock:
+
+```sh
+python3 tools/audit-apk-binaries.py /path/to/candidate.apk
+```
+
+Regenerate `third-party/android-binaries.lock` from the final signed artifact
+when any payload changes. A passing hash audit proves only that the artifact
+matches the manifest; unresolved provenance entries in
+`third-party/components.toml` remain release blockers for a source-complete
+claim. Use `--strict-provenance` for that final gate; it intentionally fails
+while any such entry remains.
 
 ## Signing
 

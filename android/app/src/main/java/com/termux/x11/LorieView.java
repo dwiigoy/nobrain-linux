@@ -256,8 +256,12 @@ public class LorieView extends SurfaceView implements SurfaceHolder.Callback {
 
     private final java.util.Set<Integer> _armedMods = new java.util.LinkedHashSet<>();
     private final java.util.Set<Integer> _forwardedKeyDowns = new java.util.HashSet<>();
+    private final java.util.Set<Integer> _interceptedClipboardKeys = new java.util.HashSet<>();
     private boolean _hwCtrlDown = false;
     private boolean _hwShiftDown = false;
+    private boolean _hwAltDown = false;
+    private byte[] _pendingPasteBytes;
+    private int _pendingPasteGeneration = 0;
 
     /** Toggle a sticky modifier. Returns the new armed state. */
     public boolean armOrToggleModifier(int keyCode) {
@@ -523,7 +527,7 @@ public class LorieView extends SurfaceView implements SurfaceHolder.Callback {
         int action = event.getAction();
         boolean down = (action == android.view.KeyEvent.ACTION_DOWN);
         if (action == android.view.KeyEvent.ACTION_MULTIPLE
-                && handleArmedClipboardText(event.getCharacters())) return true;
+                && handleArmedClipboardChordText(event.getCharacters())) return true;
         int kc = event.getKeyCode();
         if (kc == android.view.KeyEvent.KEYCODE_CTRL_LEFT
                 || kc == android.view.KeyEvent.KEYCODE_CTRL_RIGHT) {
@@ -531,6 +535,9 @@ public class LorieView extends SurfaceView implements SurfaceHolder.Callback {
         } else if (kc == android.view.KeyEvent.KEYCODE_SHIFT_LEFT
                 || kc == android.view.KeyEvent.KEYCODE_SHIFT_RIGHT) {
             _hwShiftDown = down;
+        } else if (kc == android.view.KeyEvent.KEYCODE_ALT_LEFT
+                || kc == android.view.KeyEvent.KEYCODE_ALT_RIGHT) {
+            _hwAltDown = down;
         }
         _imeLog("dispatchKeyEvent: kc=" + kc + " down=" + down
             + " ctrl=" + (event.isCtrlPressed() || _hwCtrlDown)
@@ -571,38 +578,152 @@ public class LorieView extends SurfaceView implements SurfaceHolder.Callback {
     }
 
     private boolean handleClipboardKeyEvent(android.view.KeyEvent event, boolean down) {
-        if (!down) return false;
         int kc = event.getKeyCode();
         if (kc != android.view.KeyEvent.KEYCODE_C
                 && kc != android.view.KeyEvent.KEYCODE_V) return false;
 
+        if (event.getAction() == android.view.KeyEvent.ACTION_UP
+                && _interceptedClipboardKeys.remove(kc)) {
+            tryDeliverPendingPaste(_pendingPasteGeneration, 0);
+            return true;
+        }
+        if (!down) return false;
+
         boolean ctrl = event.isCtrlPressed() || _hwCtrlDown;
         boolean shift = event.isShiftPressed() || _hwShiftDown;
-        boolean alt = event.isAltPressed();
+        boolean alt = event.isAltPressed() || _hwAltDown;
         boolean eventChord = (ctrl && shift) || (ctrl && alt) || alt;
         boolean armedChord = hasArmedClipboardChord();
         if (!eventChord && !armedChord) return false;
 
-        // Release only modifiers that NoBrain actually pressed. Navbar actions
-        // must never be responsible for repairing keyboard state.
+        boolean firstDown = _interceptedClipboardKeys.add(kc);
+        if (!firstDown || event.getRepeatCount() > 0) return true;
+
         if (armedChord) releaseArmedModifiers();
-        if (eventChord) releaseHardwareModifiersForShortcut();
         if (kc == android.view.KeyEvent.KEYCODE_C)
             copyXSelectionToAndroidClipboard();
         else
-            pasteAndroidClipboardAsText();
+            pasteAndroidClipboardAfterKeyRelease();
         return true;
     }
 
-    private boolean handleArmedClipboardText(CharSequence text) {
+    /**
+     * Gboard may deliver a toolbar Ctrl/Shift+C/V as committed text instead of
+     * KeyEvents. Route it through the same safe clipboard operations.
+     */
+    private boolean handleArmedClipboardChordText(CharSequence text) {
         if (text == null || text.length() != 1 || !hasArmedClipboardChord()) return false;
         char key = Character.toLowerCase(text.charAt(0));
         if (key != 'c' && key != 'v') return false;
 
         releaseArmedModifiers();
-        if (key == 'c') copyXSelectionToAndroidClipboard();
-        else pasteAndroidClipboardAsText();
+        if (key == 'c')
+            copyXSelectionToAndroidClipboard();
+        else
+            pasteAndroidClipboardAfterKeyRelease();
         return true;
+    }
+
+    private static final Object _copyGate = new Object();
+    private static final long COPY_DEBOUNCE_MS = 300L;
+    private static long _lastCopyRequestAt = 0L;
+    private static boolean _copyInProgress = false;
+
+    private void copyXSelectionToAndroidClipboard() {
+        long now = android.os.SystemClock.elapsedRealtime();
+        synchronized (_copyGate) {
+            if (_copyInProgress || now - _lastCopyRequestAt < COPY_DEBOUNCE_MS)
+                return;
+            _lastCopyRequestAt = now;
+            _copyInProgress = true;
+        }
+
+        final Context appCtx = getContext().getApplicationContext();
+        _xSelectionBg.post(() -> {
+            Process process = null;
+            try {
+                File out = new File(ProotManager.getDataDir(appCtx),
+                    "tmp/nobrain-copy.txt");
+                out.getParentFile().mkdirs();
+                String cmd =
+                    "rm -f /tmp/nobrain-copy.txt; " +
+                    "timeout 1 xclip -o -selection primary " +
+                    "> /tmp/nobrain-copy.txt 2>/dev/null; " +
+                    "if [ ! -s /tmp/nobrain-copy.txt ]; then " +
+                    "timeout 1 xclip -o -selection clipboard " +
+                    "> /tmp/nobrain-copy.txt 2>/dev/null; fi";
+                process = ProotManager.runCommand(appCtx, cmd);
+                if (!process.waitFor(3, java.util.concurrent.TimeUnit.SECONDS)) {
+                    process.destroy();
+                    if (!process.waitFor(250, java.util.concurrent.TimeUnit.MILLISECONDS))
+                        process.destroyForcibly();
+                    return;
+                }
+                if (!out.exists() || out.length() == 0) return;
+                final String text = new String(
+                    java.nio.file.Files.readAllBytes(out.toPath()),
+                    java.nio.charset.StandardCharsets.UTF_8);
+                if (text.isEmpty()) return;
+                _mainHandler.post(() -> {
+                    setAndroidClipboardText(text, "X11 shortcut");
+                    // _lastXClipboardSet intentionally suppresses the Android
+                    // listener to avoid loops, so explicitly make this newest
+                    // Java copy the X11 CLIPBOARD source as well.
+                    sendClipboardAnnounce();
+                });
+            } catch (Exception e) {
+                android.util.Log.e("LorieIME", "safe X selection copy failed", e);
+            } finally {
+                synchronized (_copyGate) {
+                    _copyInProgress = false;
+                }
+            }
+        });
+    }
+
+    private void pasteAndroidClipboardAfterKeyRelease() {
+        final Context appCtx = getContext().getApplicationContext();
+        _clipBg.post(() -> {
+            try {
+                ClipboardManager cm = (ClipboardManager)
+                    appCtx.getSystemService(Context.CLIPBOARD_SERVICE);
+                if (cm == null) return;
+                ClipData clip = cm.getPrimaryClip();
+                if (clip == null || clip.getItemCount() == 0) return;
+                CharSequence text = clip.getItemAt(0).coerceToText(appCtx);
+                if (text == null || text.length() == 0) return;
+                final byte[] bytes = text.toString().getBytes(
+                    java.nio.charset.StandardCharsets.UTF_8);
+                _mainHandler.post(() -> {
+                    _pendingPasteBytes = bytes;
+                    int generation = ++_pendingPasteGeneration;
+                    tryDeliverPendingPaste(generation, 0);
+                });
+            } catch (Exception e) {
+                android.util.Log.e("LorieIME", "safe Android paste failed", e);
+            }
+        });
+    }
+
+    private void tryDeliverPendingPaste(int generation, int attempt) {
+        if (generation != _pendingPasteGeneration || _pendingPasteBytes == null)
+            return;
+        boolean held = _hwCtrlDown || _hwShiftDown || _hwAltDown
+            || !_interceptedClipboardKeys.isEmpty();
+        if (held) {
+            if (attempt < 100)
+                _mainHandler.postDelayed(
+                    () -> tryDeliverPendingPaste(generation, attempt + 1), 20);
+            else {
+                _pendingPasteBytes = null;
+                android.util.Log.w("LorieIME",
+                    "paste discarded because shortcut modifiers stayed down");
+            }
+            return;
+        }
+        byte[] bytes = _pendingPasteBytes;
+        _pendingPasteBytes = null;
+        sendTextEvent(bytes);
     }
 
     private boolean handlePrintableKeyText(android.view.KeyEvent event, boolean down, String source) {
@@ -619,65 +740,6 @@ public class LorieView extends SurfaceView implements SurfaceHolder.Callback {
         return true;
     }
 
-    private void releaseHardwareModifiersForShortcut() {
-        if (_hwCtrlDown) sendKeyEvent(0, android.view.KeyEvent.KEYCODE_CTRL_LEFT, false, 0);
-        if (_hwShiftDown) sendKeyEvent(0, android.view.KeyEvent.KEYCODE_SHIFT_LEFT, false, 0);
-        _hwCtrlDown = false;
-        _hwShiftDown = false;
-    }
-
-    private void copyXSelectionToAndroidClipboard() {
-        final Context appCtx = getContext().getApplicationContext();
-        _clipBg.post(() -> {
-            try {
-                File out = new File(ProotManager.getDataDir(appCtx), "tmp/nobrain-copy.txt");
-                out.getParentFile().mkdirs();
-                if (out.exists()) out.delete();
-                String cmd = "rm -f /tmp/nobrain-copy.txt; " +
-                    "(timeout 1 xclip -o -selection clipboard 2>/dev/null || " +
-                    " timeout 1 xclip -o -selection primary 2>/dev/null) > /tmp/nobrain-copy.txt";
-                Process p = ProotManager.runCommand(appCtx, cmd);
-                p.waitFor();
-                if (!out.exists() || out.length() == 0) return;
-                String text = new String(java.nio.file.Files.readAllBytes(out.toPath()),
-                    java.nio.charset.StandardCharsets.UTF_8);
-                if (text.isEmpty()) return;
-                ClipboardManager cm = (ClipboardManager)
-                    appCtx.getSystemService(Context.CLIPBOARD_SERVICE);
-                if (cm != null) {
-                    cm.setPrimaryClip(ClipData.newPlainText("X11", text));
-                    _lastXClipboardSet = System.currentTimeMillis();
-                    _imeLog("copyXSelectionToAndroidClipboard: copied chars=" + text.length());
-                }
-            } catch (Exception e) {
-                android.util.Log.e("LorieIME", "copyXSelection failed: " + e);
-                _imeLog("copyXSelectionToAndroidClipboard failed: " + e);
-            }
-        });
-    }
-
-    private void pasteAndroidClipboardAsText() {
-        final Context appCtx = getContext().getApplicationContext();
-        _clipBg.post(() -> {
-            try {
-                ClipboardManager cm = (ClipboardManager)
-                    appCtx.getSystemService(Context.CLIPBOARD_SERVICE);
-                if (cm == null) return;
-                ClipData clip = cm.getPrimaryClip();
-                if (clip == null || clip.getItemCount() == 0) return;
-                CharSequence text = clip.getItemAt(0).coerceToText(appCtx);
-                if (text == null || text.length() == 0) return;
-                final byte[] bytes = text.toString().getBytes(
-                    java.nio.charset.StandardCharsets.UTF_8);
-                _imeLog("pasteAndroidClipboardAsText: chars=" + text.length());
-                _mainHandler.postDelayed(() -> sendTextEvent(bytes), 50);
-            } catch (Exception e) {
-                android.util.Log.e("LorieIME", "pasteAndroidClipboard failed: " + e);
-                _imeLog("pasteAndroidClipboardAsText failed: " + e);
-            }
-        });
-    }
-
     // ── InputConnection — forward Android IME input ke X11 ─────────────────
     @Override
     public boolean onCheckIsTextEditor() { return true; }
@@ -692,7 +754,7 @@ public class LorieView extends SurfaceView implements SurfaceHolder.Callback {
             @Override
             public boolean commitText(CharSequence text, int newCursorPosition) {
                 _imeLog("commitText: " + text);
-                if (handleArmedClipboardText(text)) return true;
+                if (handleArmedClipboardChordText(text)) return true;
                 if (text != null && text.length() > 0) {
                     sendTextEvent(text.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8));
                 }
@@ -769,15 +831,23 @@ public class LorieView extends SurfaceView implements SurfaceHolder.Callback {
     // Background thread khusus clipboard — agar cm.getPrimaryClip/setPrimaryClip tidak
     // pernah blocking main thread (HarmonyOS bisa block saat clipboard access).
     private static final android.os.Handler _clipBg;
+    private static final android.os.Handler _xSelectionBg;
     static {
         android.os.HandlerThread ht = new android.os.HandlerThread("xlorie-clip");
         ht.setDaemon(true);
         ht.start();
         _clipBg = new android.os.Handler(ht.getLooper());
+        android.os.HandlerThread selectionThread =
+            new android.os.HandlerThread("xlorie-xselection");
+        selectionThread.setDaemon(true);
+        selectionThread.start();
+        _xSelectionBg = new android.os.Handler(selectionThread.getLooper());
     }
 
     // Timestamp kapan X11 terakhir set Android clipboard (debounce loop X11→Android→X11).
     private static volatile long _lastXClipboardSet = 0L;
+    private ClipboardManager _clipboardManager;
+    private ClipboardManager.OnPrimaryClipChangedListener _clipboardListener;
 
     // sendClipboardEvent/sendClipboardAnnounce harus main thread (write ke conn_fd).
     private static final android.os.Handler _mainHandler =
@@ -788,66 +858,77 @@ public class LorieView extends SurfaceView implements SurfaceHolder.Callback {
         // getPrimaryClip() bisa blocking di HarmonyOS — pindah ke background
         final android.content.Context appCtx = getContext().getApplicationContext();
         _clipBg.post(() -> {
+            byte[] bytes = new byte[0];
             try {
                 android.content.ClipboardManager cm = (android.content.ClipboardManager)
                     appCtx.getSystemService(android.content.Context.CLIPBOARD_SERVICE);
-                if (cm == null) return;
-                android.content.ClipData clip = cm.getPrimaryClip();
-                if (clip == null || clip.getItemCount() == 0) return;
-                CharSequence text = clip.getItemAt(0).coerceToText(appCtx);
-                if (text == null || text.length() == 0) return;
-                final byte[] bytes = text.toString().getBytes(java.nio.charset.StandardCharsets.UTF_8);
-                // sendClipboardEvent menulis ke conn_fd — harus main thread
-                _mainHandler.post(() -> sendClipboardEvent(bytes));
+                if (cm != null) {
+                    android.content.ClipData clip = cm.getPrimaryClip();
+                    if (clip != null && clip.getItemCount() > 0) {
+                        CharSequence text = clip.getItemAt(0).coerceToText(appCtx);
+                        if (text != null)
+                            bytes = text.toString().getBytes(
+                                java.nio.charset.StandardCharsets.UTF_8);
+                    }
+                }
             } catch (Exception ignored) {}
+            // Every native request needs a response, including an empty one,
+            // otherwise its pending X11 target can outlive the requester.
+            final byte[] response = bytes;
+            _mainHandler.post(() -> sendClipboardEvent(response));
         });
     }
 
     /** Native memanggil ini untuk set clipboard text dari X (dipanggil di main thread xcallback). */
     public void setClipboardText(String text) {
         if (text == null || text.isEmpty()) return;
-        // Set timestamp dulu di main thread, baru setPrimaryClip di background
-        _lastXClipboardSet = System.currentTimeMillis();
-        final android.content.Context appCtx = getContext().getApplicationContext();
-        _clipBg.post(() -> {
-            try {
-                android.content.ClipboardManager cm = (android.content.ClipboardManager)
-                    appCtx.getSystemService(android.content.Context.CLIPBOARD_SERVICE);
-                if (cm != null)
-                    cm.setPrimaryClip(android.content.ClipData.newPlainText("X11", text));
-            } catch (Exception ignored) {}
-        });
+        if (android.os.Looper.myLooper() == android.os.Looper.getMainLooper())
+            setAndroidClipboardText(text, "X11");
+        else
+            _mainHandler.post(() -> setAndroidClipboardText(text, "X11"));
     }
 
-    /** Aktifkan clipboard sync Android → X11 (paste ke Linux). Panggil setelah connect().
-     *
-     *  Root bug di activity.c xcallback (tidak bisa fix tanpa NDK recompile):
-     *    EVENT_CLIPBOARD_SEND: read(conn_fd, buf, count+1) tapi X server hanya tulis count bytes
-     *    → blocking read di main thread → freeze.
-     *
-     *  EVENT_CLIPBOARD_SEND dikirim X server ke Android hanya via lorieSendClipboardData,
-     *  yang dipanggil dari lorieSelectionCallback (butuh clipboardEnabled=TRUE).
-     *  Jadi: jangan pernah set clipboardEnabled=true → tidak ada lorieSendClipboardData
-     *  → tidak ada EVENT_CLIPBOARD_SEND → tidak ada freeze.
-     *
-     *  Paste tetap bekerja: sendClipboardAnnounce() men-claim CLIPBOARD di X server.
-     *  Saat X11 app minta paste, X server kirim EVENT_CLIPBOARD_REQUEST (non-blocking) →
-     *  requestClipboard() → sendClipboardEvent() → data dikirim ke X11 app. No freeze.
-     *
-     *  Trade-off: copy X11→Android tidak otomatis (butuh clipboardEnabled=true yang menyebabkan freeze).
-     */
+    private void setAndroidClipboardText(String text, String label) {
+        try {
+            _lastXClipboardSet = System.currentTimeMillis();
+            android.content.ClipboardManager cm = (android.content.ClipboardManager)
+                getContext().getApplicationContext().getSystemService(
+                    android.content.Context.CLIPBOARD_SERVICE);
+            if (cm != null) {
+                cm.setPrimaryClip(android.content.ClipData.newPlainText(label, text));
+                android.util.Log.i("LorieIME",
+                    "Android clipboard set from X11, chars=" + text.length());
+            }
+        } catch (Exception e) {
+            android.util.Log.e("LorieIME", "Android clipboard set failed", e);
+        }
+    }
+
+    /** Aktifkan satu clipboard bridge native dua arah setelah connect(). */
     public void setupClipboardSync() {
         android.content.ClipboardManager cm = (android.content.ClipboardManager)
-            getContext().getSystemService(android.content.Context.CLIPBOARD_SERVICE);
+            getContext().getApplicationContext().getSystemService(
+                android.content.Context.CLIPBOARD_SERVICE);
         if (cm == null) return;
-        // Enable both directions:
-        // - clipboardEnabled=true: X11 selection changes → lorieSendClipboardData → Android clipboard
-        // - announce: Android clipboard changes → X server claims CLIPBOARD → X11 apps can paste
         setClipboardSyncEnabled(true, false);
-        cm.addPrimaryClipChangedListener(() -> {
+        // Re-announce on every native reconnect even when the Java listener
+        // was already registered for this long-lived view instance.
+        _mainHandler.post(this::sendClipboardAnnounce);
+
+        // MainActivity can reconnect the Surface more than once. Keep exactly
+        // one listener so one Android clipboard change produces one announce.
+        if (_clipboardManager == cm && _clipboardListener != null) return;
+        if (_clipboardManager != null && _clipboardListener != null) {
+            try {
+                _clipboardManager.removePrimaryClipChangedListener(_clipboardListener);
+            } catch (Exception ignored) {}
+        }
+        _clipboardManager = cm;
+        _clipboardListener = () -> {
             if (System.currentTimeMillis() - _lastXClipboardSet > 500) {
-                sendClipboardAnnounce();
+                _mainHandler.post(this::sendClipboardAnnounce);
             }
-        });
+        };
+        cm.addPrimaryClipChangedListener(_clipboardListener);
     }
 }

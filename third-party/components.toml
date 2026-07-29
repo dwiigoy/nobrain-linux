@@ -1,0 +1,175 @@
+schema = 1
+release = "0.1.3"
+runtime_build = 158
+
+[components.termux-x11]
+name = "Termux:X11 / XLorie"
+version = "NoBrain fork snapshot"
+license = "GPL-3.0-only"
+source = "native/termux-x11"
+upstream = "https://github.com/termux/termux-x11"
+recipe = "native/termux-x11/BUILDING.md"
+provenance = "source-identified"
+note = "Packaged stable object has a hash-gated four-byte ARM64 guard; clean source build does not yet reproduce the shipped object."
+
+[components.acl]
+name = "ACL shared library"
+version = "2.3.2"
+license = "LGPL-2.1-or-later"
+source = "https://download.savannah.gnu.org/releases/acl/acl-2.3.2.tar.gz"
+source_sha256 = "5f2bdbad629707aa7d85c623f994aa8a1d2dec55a73de5205bac0bf6058a2f7c"
+recipe = "https://github.com/termux/termux-packages/tree/4916bbb01cbb71fa8413a4860dceeb598a68c430/packages/libacl"
+package = "libacl_2.3.2_aarch64.deb"
+package_sha256 = "5c6a681edddd0daf1320622d0ef8f79c9f389d0597f5c2bfe9587f4aaa06b29d"
+provenance = "verified-package"
+
+[components.attr]
+name = "attr shared library"
+version = "2.5.2-1"
+license = "LGPL-2.1-or-later"
+source = "https://download.savannah.gnu.org/releases/attr/attr-2.5.2.tar.gz"
+source_sha256 = "39bf67452fa41d0948c2197601053f48b3d78a029389734332a6309a680c6c87"
+recipe = "https://github.com/termux/termux-packages/tree/49d4714e696402e16c6473dfa11e2bb70ded4afe/packages/attr"
+package = "attr_2.5.2-1_aarch64.deb"
+package_sha256 = "f81bb14a1ded6c0857b9af94937d68bb2d64ec6c9fb31f3da8c646e54c68dd72"
+provenance = "verified-package"
+
+[components.libselinux]
+name = "Android libselinux"
+version = "14.0.0.11-1"
+license = "LicenseRef-Public-Domain"
+source = "https://android.googlesource.com/platform/external/selinux/+/android-14.0.0_r11"
+recipe = "https://github.com/termux/termux-packages/tree/951b902e406cd9b556608ae6fce33de479785500/packages/libandroid-selinux"
+package = "libandroid-selinux_14.0.0.11-1_aarch64.deb"
+package_sha256 = "00afd8c34087c2864737b51fd9d104dc5e955f6ec3c0f50c0c7ef5b4a56866b9"
+provenance = "verified-package"
+
+[components.pcre2]
+name = "PCRE2"
+version = "10.47"
+license = "BSD-3-Clause"
+source = "https://github.com/PCRE2Project/pcre2/releases/tag/pcre2-10.47"
+source_sha256 = "47fe8c99461250d42f89e6e8fdaeba9da057855d06eb7fc08d9ca03fd08d7bc7"
+recipe = "https://github.com/termux/termux-packages/tree/fc3033769363fc3962c649a1eacd1da18dd5dfdd/packages/pcre2"
+package = "pcre2_10.47_aarch64.deb"
+package_sha256 = "51f915d22de639bfca6ec029ae613987bbe3bc73626eede13319fd2e95f50b63"
+provenance = "verified-package"
+
+[components.libiconv]
+name = "GNU libiconv and libcharset"
+version = "1.18-1"
+license = "LGPL-2.1-or-later"
+source = "https://ftp.gnu.org/gnu/libiconv/libiconv-1.18.tar.gz"
+source_sha256 = "3b08f5f4f9b4eb82f151a7040bfd6fe6c6fb922efe4b1659c66ea933276965e8"
+recipe = "https://github.com/termux/termux-packages/tree/679e73de6017a62db4f6c8705e5c72fcb5d58750/packages/libiconv"
+package = "libiconv_1.18-1_aarch64.deb"
+package_sha256 = "b19e6f348034bb48d2a5590b5cb242769f682c476717374d134d004cc663dc84"
+provenance = "verified-package"
+
+[components.busybox]
+name = "BusyBox"
+version = "1.37.0-3"
+license = "GPL-2.0-only"
+source = "https://busybox.net/downloads/busybox-1.37.0.tar.bz2"
+source_sha256 = "3311dff32e746499f4df0d5df04d7eb396382d7e108bb9250e7b519b837043a4"
+recipe = "https://github.com/termux/termux-packages/tree/edad12a49635bc3623b12ec8e521f42122621422/packages/busybox"
+package = "busybox_1.37.0-3_aarch64.deb"
+package_sha256 = "c2cb3ad48e30f232d9dce8cc7e2412b5d7c3825689b75dd7384de89eb08f6b46"
+provenance = "verified-package"
+
+[components.proot-bundle]
+name = "PRoot and talloc"
+version = "PRoot 5.1.107-68 (reports 5.1.0); talloc 2.4.3"
+license = "GPL-2.0-or-later AND GPL-3.0-or-later"
+source = "https://github.com/tiny-computer/proot-termux/tree/f5de39f47fff3d10bb3cf7e4ba203dc4deae443d"
+source_sha256 = "84bf7716ad68199ad6a2958aea634031b7e8303e8e2b3dff97bd923b15b2f081"
+recipe = "https://github.com/tiny-computer/termux-packages/tree/0d12bd6278a20d95f176d886506f6cb457f6154e/packages/proot"
+public_asset = "https://github.com/Cateners/tiny_computer/releases/download/v1.1.0/jniLibs.zip"
+public_asset_sha256 = "93c29e26a80c6449571c02c727c9edd031e62aecbebdb908da396c29554a60cf"
+talloc_recipe = "https://github.com/termux/termux-packages/tree/fbc049451e7fc59cdf510732aad49bd45590b0bb/packages/libtalloc"
+talloc_package_sha256 = "ac81ad623d74c209718b9f3acb2dd702cc8a88c431e820d212229910b4db29da"
+provenance = "verified-public-asset"
+
+[components.gnu-tar]
+name = "GNU tar"
+version = "1.35"
+license = "GPL-3.0-or-later"
+source = "https://ftp.gnu.org/gnu/tar/tar-1.35.tar.xz"
+source_sha256 = "4d62ff37342ec7aed748535323930c7cf94acf71c3591882b26a7ea50f3edc16"
+recipe = "https://github.com/tiny-computer/termux-packages/tree/3afbf5eca0f587bd8cf0c19dc634b1e534d91314/packages/tar"
+public_asset = "https://github.com/Cateners/tiny_computer/releases/download/v1.1.0/jniLibs.zip"
+public_asset_sha256 = "93c29e26a80c6449571c02c727c9edd031e62aecbebdb908da396c29554a60cf"
+provenance = "verified-public-asset"
+
+[components.pulseaudio]
+name = "PulseAudio Android bundle"
+version = "13.0-30-g88bf9-dirty"
+license = "GPL-2.0-or-later AND LGPL-2.1-or-later"
+source = "https://gitlab.freedesktop.org/pulseaudio/pulseaudio/-/tree/v13.0"
+provenance = "unresolved"
+note = "Copied from an installed Tiny Computer runtime; exact dirty source tree, Android patches, and build invocation are not retained."
+
+[components.json-c]
+name = "json-c"
+version = "unknown Android bundle version"
+license = "MIT"
+source = "https://github.com/json-c/json-c"
+provenance = "unresolved"
+
+[components.libtool-ltdl]
+name = "GNU libtool libltdl"
+version = "unknown Android bundle version"
+license = "LGPL-2.1-or-later"
+source = "https://www.gnu.org/software/libtool/"
+provenance = "unresolved"
+
+[components.libsndfile]
+name = "libsndfile"
+version = "unknown Android bundle version"
+license = "LGPL-2.1-or-later"
+source = "https://github.com/libsndfile/libsndfile"
+provenance = "unresolved"
+
+[components.virglrenderer]
+name = "VirGLRenderer Android"
+version = "mixed/unknown; recipe candidates 1.0.1 and 1.2.0"
+license = "MIT"
+source = "https://gitlab.freedesktop.org/virgl/virglrenderer"
+recipe = "https://github.com/tiny-computer/termux-packages/tree/0d12bd6278a20d95f176d886506f6cb457f6154e/packages/virglrenderer-android"
+provenance = "unresolved"
+note = "The server executable matches a public Tiny Computer asset; the packaged libvirglrenderer.so does not."
+
+[components.libepoxy]
+name = "libepoxy"
+version = "1.5.10"
+license = "MIT"
+source = "https://github.com/anholt/libepoxy/releases/tag/1.5.10"
+source_sha256 = "a7ced37f4102b745ac86d6a70a9da399cc139ff168ba6b8002b4d8d43c900c15"
+recipe = "https://github.com/tiny-computer/termux-packages/tree/0d12bd6278a20d95f176d886506f6cb457f6154e/packages/virglrenderer-android"
+provenance = "verified-public-asset"
+
+[components.pamixer]
+name = "pamixer"
+version = "1.6_2"
+license = "GPL-3.0-or-later"
+source = "https://github.com/cdemoulins/pamixer"
+recipe = "https://github.com/void-linux/void-packages/tree/master/srcpkgs/pamixer"
+provenance = "verified-package"
+note = "Byte-identical to /usr/bin/pamixer in the Build 144 rootfs."
+
+[components.websockify]
+name = "websockify"
+version = "unknown bundled snapshot"
+license = "LGPL-3.0-only"
+source = "https://github.com/novnc/websockify"
+provenance = "unresolved"
+note = "Source headers identify LGPL-3; archive omits upstream version and license file."
+
+[components.void-rootfs]
+name = "Void Linux ARM64 rootfs"
+version = "Build 144 package baseline"
+license = "per-package"
+source = "rootfs/packages-build144.tsv"
+upstream = "https://github.com/void-linux/void-packages"
+provenance = "unresolved"
+note = "Package versions are recorded, but 88 XBPS entries omit license/source-revision metadata; the base-image snapshot and clean construction recipe also remain incomplete."

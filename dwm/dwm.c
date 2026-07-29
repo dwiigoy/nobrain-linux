@@ -55,6 +55,9 @@
 #define MOUSEMASK               (BUTTONMASK|PointerMotionMask)
 #define WIDTH(X)                ((X)->w + 2 * (X)->bw)
 #define HEIGHT(X)               ((X)->h + 2 * (X)->bw)
+
+/* Runtime migration probes this marker before accepting an installed binary. */
+const char nobrain_dwm_patch_level[] = "nobrain-dwm-0.1.3-v1";
 #define TAGMASK                 ((1 << LENGTH(tags)) - 1)
 #define TEXTW(X)                (drw_fontset_getwidth(drw, (X)) + lrpad)
 
@@ -1515,7 +1518,7 @@ nbresizefocused(int action)
 {
 	Client *c;
 	Monitor *m;
-	int cx, cy, splitx, splity, step = 5;
+	int step = 5;
 
 	if (!selmon || !(c = selmon->sel) || c->isfloating || c->isfullscreen)
 		return;
@@ -1523,23 +1526,22 @@ nbresizefocused(int action)
 	if (!m->lt[m->sellt]->arrange)
 		return;
 
-	cx = c->x + WIDTH(c) / 2;
-	cy = c->y + HEIGHT(c) / 2;
-	splitx = m->wx + (m->ww * m->nbsplitx) / 100;
-	splity = m->wy + (m->wh * m->nbsplity) / 100;
-
 	switch (action) {
 	case NB_RESIZE_WIDER:
-		m->nbsplitx += cx < splitx ? step : -step;
+		/* Right always moves the vertical divider to the right. */
+		m->nbsplitx += step;
 		break;
 	case NB_RESIZE_NARROWER:
-		m->nbsplitx += cx < splitx ? -step : step;
+		/* Left always moves the vertical divider to the left. */
+		m->nbsplitx -= step;
 		break;
 	case NB_RESIZE_TALLER:
-		m->nbsplity += cy < splity ? step : -step;
+		/* Down always moves the horizontal divider down. */
+		m->nbsplity += step;
 		break;
 	case NB_RESIZE_SHORTER:
-		m->nbsplity += cy < splity ? -step : step;
+		/* Up always moves the horizontal divider up. */
+		m->nbsplity -= step;
 		break;
 	}
 

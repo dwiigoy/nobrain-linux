@@ -133,10 +133,11 @@ public class MainActivity extends com.termux.x11.MainActivity {
         // SEGV_MAPERR fault addr == vaddr .plt section, di X server thread, dalam
         // hitungan puluhan ms setelah reopen. Fresh start aman karena penulisan file
         // terjadi SEBELUM System.load() pertama kali me-mmap library ini.
+        _hardwareKeyboardPresent =
+            hasVisibleHardwareKeyboard(getResources().getConfiguration());
         if (!xServerGloballyStarted) {
             patchXLorieAndSetConfig();
         }
-        _hardwareKeyboardPresent = hasVisibleHardwareKeyboard(getResources().getConfiguration());
         clearShutdownMarkers();
         startRestartWatcher();
         setInstance(this);
@@ -220,9 +221,9 @@ public class MainActivity extends com.termux.x11.MainActivity {
         viewportContainer.addView(lorieView,
             new FrameLayout.LayoutParams(XLorieConfig.viewW, XLorieConfig.viewH));
 
-        addNavBar(root, navbarPx);
+        addNavBar(root, dpToPx(NAVBAR_HEIGHT_DP));
         addExtraKeysBar(root, navbarPx);
-        updateNavBarVisibility();
+        applyBottomReserve(false);
 
         // Smooth per-frame extra-keys/lorieView resize synced dgn animasi
         // slide IME (API 30+). API<30 pakai fallback addOnGlobalLayoutListener
@@ -742,22 +743,21 @@ public class MainActivity extends com.termux.x11.MainActivity {
     }
 
     private int getEffectiveNavbarPx() {
-        return hasVisibleHardwareKeyboard(getResources().getConfiguration())
-            ? 0 : dpToPx(NAVBAR_HEIGHT_DP);
+        return (_inPip || _hardwareKeyboardPresent) ? 0 : dpToPx(NAVBAR_HEIGHT_DP);
     }
 
-    private void updateNavBarVisibility() {
-        if (navBar == null) return;
-        navBar.setVisibility((_inPip || _hardwareKeyboardPresent) ? View.GONE : View.VISIBLE);
-    }
-
-    private void applyHardwareKeyboardMode(boolean resizeX) {
-        boolean hasHardwareKeyboard = hasVisibleHardwareKeyboard(getResources().getConfiguration());
-        int navbarPx = hasHardwareKeyboard ? 0 : dpToPx(NAVBAR_HEIGHT_DP);
-        boolean changed = hasHardwareKeyboard != _hardwareKeyboardPresent || navbarPx != _navbarPx;
-        _hardwareKeyboardPresent = hasHardwareKeyboard;
+    /**
+     * Apply one stable bottom-reserve snapshot to every Android/X11 consumer.
+     * The navbar keeps its real 48dp layout height while hidden so it can be
+     * shown again; View.GONE plus a zero reserve reclaims the full viewport.
+     */
+    private void applyBottomReserve(boolean resizeX) {
+        int navbarPx = getEffectiveNavbarPx();
+        boolean changed = navbarPx != _navbarPx;
         _navbarPx = navbarPx;
-        updateNavBarVisibility();
+        if (navBar != null) {
+            navBar.setVisibility(navbarPx == 0 ? View.GONE : View.VISIBLE);
+        }
 
         boolean softKeyboardOpen = _lastImeBottomPx > 0;
         if (extraKeysBar != null) {
@@ -776,9 +776,21 @@ public class MainActivity extends com.termux.x11.MainActivity {
             }
         }
 
+        if (changed && softKeyboardOpen) {
+            int currentImeBottomPx = _lastImeBottomPx;
+            _lastImeBottomPx = -1;
+            applyKeyboardLayout(currentImeBottomPx);
+        }
+
         if (changed && resizeX && rootView != null) {
             rootView.post(this::resizeXForCurrentDisplay);
         }
+    }
+
+    private void applyHardwareKeyboardMode(boolean resizeX) {
+        _hardwareKeyboardPresent =
+            hasVisibleHardwareKeyboard(getResources().getConfiguration());
+        applyBottomReserve(resizeX);
     }
 
     // ── Extra-keys toolbar (Esc/Ctrl/Alt/Shift/Super/Tab/Home/End/PgUp/PgDn/arrows) ──
@@ -1226,11 +1238,12 @@ public class MainActivity extends com.termux.x11.MainActivity {
 
     private void requestXResize(int newW, int newH, int viewW, int viewH) {
         if (sLorieView == null) return;
-        if (newW == LorieView.xResW && newH == LorieView.xResH
-                && viewW == XLorieConfig.viewW && viewH == XLorieConfig.viewH) return;
-
         if (_pendingResizeStart  != null) handler.removeCallbacks(_pendingResizeStart);
         if (_pendingResizeLayout != null) handler.removeCallbacks(_pendingResizeLayout);
+        _pendingResizeStart = null;
+        _pendingResizeLayout = null;
+        if (newW == LorieView.xResW && newH == LorieView.xResH
+                && viewW == XLorieConfig.viewW && viewH == XLorieConfig.viewH) return;
 
         _pendingResizeStart = () -> {
             _pendingResizeStart = null;
@@ -1369,29 +1382,21 @@ public class MainActivity extends com.termux.x11.MainActivity {
     // ── Helpers ───────────────────────────────────────────────────
 
     /**
-     * Ukuran area window kita SEBENARNYA (= yang akan dipakai root/
-     * viewportContainer saat layout). getRealMetrics() mengembalikan
-     * resolusi RAW panel (mis. 1080x2408 di tablet ini), tapi window
-     * frame WM tetap menyisakan inset status-bar ~90px di atas
-     * (confirmed via dumpsys: frame=[0,90][1080,2408]) WALAUPUN flag
-     * FULLSCREEN/HIDE_NAVIGATION sudah dipasang -- getCurrentWindowMetrics()
-     * .getBounds() saja TIDAK cukup (masih full 1080x2408, sama spt
-     * getRealMetrics). Kurangi dgn systemBars+displayCutout insets supaya
-     * hasilnya = window frame asli (1080x2318), align dgn
-     * viewportContainer sehingga lorieView (xResW x xResH) tidak
-     * overflow ke area navBar custom kita.
+     * Return the actual edge-to-edge Activity size. NoBrain owns the hidden
+     * system-bar area through immersive layout flags, so subtracting
+     * systemBars here is wrong: Android may report the hidden navigation inset
+     * as either its old size or zero while IME/immersive state settles. That
+     * produced a 60px-short X11 framebuffer inside a full-height Surface and
+     * exposed repeated/black rows at the bottom.
      */
     private int[] getDisplayPx() {
+        if (rootView != null && rootView.getWidth() > 0 && rootView.getHeight() > 0) {
+            return new int[]{rootView.getWidth(), rootView.getHeight()};
+        }
         if (Build.VERSION.SDK_INT >= 30) {
             android.view.WindowMetrics wm = getWindowManager().getCurrentWindowMetrics();
             android.graphics.Rect b = wm.getBounds();
-            android.graphics.Insets in = wm.getWindowInsets().getInsets(
-                android.view.WindowInsets.Type.systemBars()
-                | android.view.WindowInsets.Type.displayCutout());
-            return new int[]{
-                b.width() - in.left - in.right,
-                b.height() - in.top - in.bottom
-            };
+            return new int[]{b.width(), b.height()};
         }
         DisplayMetrics m = new DisplayMetrics();
         getWindowManager().getDefaultDisplay().getRealMetrics(m);
@@ -1473,7 +1478,7 @@ public class MainActivity extends com.termux.x11.MainActivity {
             android.content.res.Configuration newConfig) {
         super.onPictureInPictureModeChanged(isInPip, newConfig);
         _inPip = isInPip;
-        updateNavBarVisibility();
+        applyBottomReserve(true);
         if (isInPip) {
             hideKeyboard();
             new Thread(() -> {

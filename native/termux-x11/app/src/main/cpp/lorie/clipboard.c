@@ -28,6 +28,7 @@
 #include <selection.h>
 #include <propertyst.h>
 #include <xacestr.h>
+#include <dixstruct.h>
 
 #include "lorie.h"
 
@@ -188,6 +189,7 @@ static int (*origProcSendEvent)(ClientPtr) = NULL;
 static int (*origProcConvertSelection)(ClientPtr) = NULL;
 static Atom xaTIMESTAMP = 0, xaTEXT = 0, xaCLIPBOARD = 0, xaTARGETS = 0, xaSTRING = 0, xaUTF8_STRING = 0;
 static Bool clipboardEnabled = FALSE;
+static Bool clientStateCallbackRegistered = FALSE;
 static const char* cachedData = NULL;
 
 struct LorieDataTarget {
@@ -199,6 +201,33 @@ struct LorieDataTarget {
     CARD32 time;
     struct LorieDataTarget* next;
 } *lorieDataTargetHead;
+
+/*
+ * A clipboard conversion can wait for Android asynchronously. The requesting
+ * X11 client may disconnect before Android replies, so never retain its raw
+ * ClientPtr after ClientStateRetained/Gone.
+ */
+static void lorieClientStateCallback(__unused CallbackListPtr *callbacks,
+                                     __unused void *data, void *args) {
+    NewClientInfoRec *info = (NewClientInfoRec *) args;
+    ClientPtr client = info->client;
+    struct LorieDataTarget **link;
+
+    if (client->clientState != ClientStateRetained &&
+        client->clientState != ClientStateGone)
+        return;
+
+    link = &lorieDataTargetHead;
+    while (*link != NULL) {
+        if ((*link)->client == client) {
+            struct LorieDataTarget *stale = *link;
+            *link = stale->next;
+            free(stale);
+        } else {
+            link = &(*link)->next;
+        }
+    }
+}
 
 void lorieEnableClipboardSync(Bool enable) {
     clipboardEnabled = enable;
@@ -303,7 +332,7 @@ static int lorieConvertSelection(ClientPtr client, Atom selection, Atom target, 
 
     Atom realProperty;
 
-    xEvent event;
+    xEvent event = {0};
 
     if (data == NULL) {
         log(DEBUG, "Selection request for %s (type %s)",
@@ -533,7 +562,7 @@ void lorieHandleClipboardData(const char* data) {
 
     while (lorieDataTargetHead != NULL) {
         int rc;
-        xEvent event;
+        xEvent event = {0};
 
         rc = lorieConvertSelection(lorieDataTargetHead->client,
                                    lorieDataTargetHead->selection,
@@ -576,4 +605,10 @@ void lorieInitClipboard(void) {
 
     if (!AddCallback(&SelectionCallback, lorieSelectionCallback, NULL))
         FatalError("Adding SelectionCallback failed\n");
+
+    if (!clientStateCallbackRegistered) {
+        if (!AddCallback(&ClientStateCallback, lorieClientStateCallback, NULL))
+            FatalError("Adding clipboard ClientStateCallback failed\n");
+        clientStateCallbackRegistered = TRUE;
+    }
 }

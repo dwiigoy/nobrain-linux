@@ -24,8 +24,9 @@ installation.
 > Instagram. DMs are always welcome—come talk about Linux! There is only one
 > rule: **no brains allowed.**
 
-> **Release status:** `v0.1.2` is the current public pre-release, based on
-> runtime Build 150. The project has been tested primarily on a Nubia Neo 5G
+> **Release status:** `v0.1.3` is the current Build 158 patch, with its known
+> provenance gaps documented explicitly. The project has been tested primarily
+> on a Nubia Neo 5G
 > running Android 13 and a Huawei MatePad 11.5 (2024). Other ARM64 devices need
 > broader testing.
 
@@ -47,8 +48,8 @@ automatically generated source ZIP when you want to install the application.
 Expected release asset:
 
 ```text
-nobrain-linux-0.1.2.apk
-SHA-256: 2ec9e60f81412c22619cb63acaf7bb02ae5d790d74bb8fe5adb4891e5909cb60
+nobrain-linux-0.1.3.apk
+SHA-256: 0bd469587ff1caed0b41a72b2f07b7faa80b131db0d86dce2de9665b7c0449c8
 ```
 
 Requirements:
@@ -61,7 +62,7 @@ Requirements:
 
 ## Installation
 
-1. Download `nobrain-linux-0.1.2.apk` from Releases.
+1. Download `nobrain-linux-0.1.3.apk` from Releases.
 2. Allow APK installation from the browser or file manager when Android asks.
 3. Install and open NoBrain Linux.
 4. Grant `All files access` when Android opens the app-specific settings page;
@@ -121,6 +122,8 @@ dwm/                     NoBrain DWM 6.8 modifications
 native/termux-x11/       XLorie/Termux:X11 fork source
 runtime/                 Menu, terminal, SSH, and package wrappers
 rootfs/                  Build 144 package manifest and rootfs notes
+third-party/             APK binary lock and component provenance manifest
+LICENSES/                License index and redistributable license texts
 tools/                   Dependency fetch, assembly, alignment, and signing
 docs/                    Architecture and build documentation
 ```
@@ -137,9 +140,9 @@ public build path.
   applications.
 - GPU acceleration and hardware video decoding are limited by the Android/X11
   integration and device drivers.
-- The first public source snapshot does not yet produce the full release APK
-  with one command because the rootfs and third-party Android binaries are
-  deliberately excluded from Git.
+- The public source does not yet produce the full release APK with one command.
+  Several third-party Android binaries and the Build 144 base rootfs still
+  require pinned source/build reconstruction; see the licensing audit.
 - The runtime has a harmless diagnostic path that looks for the PulseAudio log
   under the old package name; audio itself runs normally.
 
@@ -148,4 +151,8 @@ public build path.
 NoBrain's Android and runtime modifications are released under GPL-3.0. The
 Termux:X11-derived code retains GPL-3.0, while DWM retains the MIT/X Consortium
 license. Bundled distributions contain additional components under their own
-licenses. See [Third-party components](THIRD_PARTY.md).
+licenses. See the [license index](LICENSES/README.md), [third-party
+components](THIRD_PARTY.md), and [artifact/provenance
+audit](docs/LICENSING.md). The repository does not currently claim that the
+0.1.3 candidate is byte-for-byte reproducible or that all corresponding-source
+gaps have been closed.

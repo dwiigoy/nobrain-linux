@@ -1,0 +1,427 @@
+pkgname	pkgver	architecture	repository	license	source-revisions	filename-sha256
+acl	acl-2.3.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	LGPL-2.1-or-later	acl:04eef11159b	f3258dea576f0694d1e06042053d6f2339d61953009dc93d39f91cfca594908b
+adwaita-icon-theme	adwaita-icon-theme-49.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+alsa-lib	alsa-lib-1.2.15.3_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	LGPL-2.1-or-later	alsa-lib:45bdc84b2e3	f7807827a94e20cf74401a00451735db5dc8429ce38ddac43b6ef0fc774b7a47
+alsa-ucm-conf	alsa-ucm-conf-1.2.15.3_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-3-Clause	alsa-ucm-conf:1b14d0a9487	c715906ae0a6234cd5a7911dcfdc01b831214e22511ce120a584c58ad1909f5c
+aml	aml-0.3.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+at-spi2-atk	at-spi2-atk-2.56.5_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later	at-spi2-core:b08d539d7e6	1ca607f5e385e5f3cef0200451d0a0e6ccdb37835e2e32b37642ffd6232cbb07
+at-spi2-core	at-spi2-core-2.56.5_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later	at-spi2-core:b08d539d7e6	50d80523a5d19eeea039fe8cb0b62d166da7b12a309d647fc2510bae0dd0858a
+atk	atk-2.56.5_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later	at-spi2-core:b08d539d7e6	5e30296f5c6856e87d4eabdccea67e7efa57b37487371f29082fd26eda7fd218
+attr	attr-2.5.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	LGPL-2.1-or-later	attr:e812668c8b6	7f22fde6d9ae88db9b08f020892d79b22ccc5da92a5d12db94d42ebd8f33efee
+avahi-libs	avahi-libs-0.8_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	LGPL-2.1-or-later	avahi:bc40351f83	85b4175c6f53979264618fb8fbc3ee1ec441c11b436b77943989282b9cb945b3
+base-container-full	base-container-full-0.11_3	aarch64	https://repo-default.voidlinux.org/current/aarch64	Public Domain	base-container-full:d286e231ee6	297adaef419db49cf0f62439de68bca5a17c90bca64cf0e63b9e4f9914c755b8
+base-files	base-files-0.144_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	Public Domain	base-files:dfc15d6a235	25c54c7ca5a9e8bda46292bd387edc0d7f53b768781f53ac67a1d818fa31483c
+bash	bash-5.2.32_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-3.0-or-later	bash:44b97f3cd2c	b20d70ae0b12e95bf128fc69bda268674c976656be8f71ec9da0d3a48c605555
+bash-completion	bash-completion-2.16.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later	bash-completion:3ebd4da3739	780e6b99563fa524344708d94fa1458df33d096a744c475b9bfd6f8fcebd7616
+binutils	binutils-2.44_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-3.0-or-later	binutils:16863ef4cd5	9b57d85269ecce231378dd96e8c79dd195796de8a927b206e861009486e57e1a
+binutils-doc	binutils-doc-2.44_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-3.0-or-later	binutils:16863ef4cd5	b2e20b7ce5a43d3c6b7ca012631a97901aa5422f6a0ad04df566308cd4adcedf
+binutils-libs	binutils-libs-2.44_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-3.0-or-later	binutils:16863ef4cd5	d6eaf5a233298272b9e3ba67a0645efff94f895d33117560562f356eae21b57c
+brotli	brotli-1.2.0_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	brotli:b1312e36a01	370656eeb2dc7a1723edf042dafbf7a0e969bb2c24da48adbc585043462f79d1
+btrfs-progs	btrfs-progs-6.11_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-only, LGPL-2.1-or-later	btrfs-progs:2e8762caa85	fbfac0ed3750c5f8152a614db3a7eb90d24eb48efbd7dd28025a746a020f9d9b
+bzip2	bzip2-1.0.8_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	bzip2-1.0.6	bzip2:1782b7de4c	335fc5738dcef1e2f6afffe224dd61aeff27c2bacce76da53b366bf034b0deeb
+c-ares	c-ares-1.34.6_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	c-ares:dade279287bd	3e91e0a63c9314bf770b239f1e2018ecc7e4da59505f51a55f086e980db38d9a
+ca-certificates	ca-certificates-20250419+3.121_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later, MPL-2.0	ca-certificates:2f85e62197a	f199bf63a4962554e368fa89b4e145d534e59e8da7e43e9a94bb5e5403f8c982
+cairo	cairo-1.18.4_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	LGPL-2.1-or-later, MPL-1.1	cairo:3ce62704c2b	209a47f403196fdc05be1930d3a1cf7d1048b01bd501ad6962511a0d9f795367
+celt	celt-0.11.3_3	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-2-Clause	celt:a3a62e07d4	4f89c149921d5a126d886147c26b9912e29674edb38c9ffb167e8af1c69c9c59
+chromaprint	chromaprint-1.5.1_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+chromium	chromium-148.0.7778.178_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-3-Clause	chromium:8fcd9e06574	81fc851ed36221c07952c47a18255999c00fe400fa756f8da3dd219881e1d90e
+cmake	cmake-4.2.2_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-3-Clause, ICU	cmake:11ce3d1cff1	b6cce760f55a28e2f721d9f09bc5a5df55ac6b6cc63509867830ce31b674df57
+coreutils	coreutils-9.4_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-3.0-or-later	coreutils:29992aad3fe	5eacbd95fd66b4776b2cc1c395bb13f57187d0b6c900adf81aa04304f13bc6b6
+cppdap	cppdap-1.58.0+a_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	Apache-2.0	cppdap:b6d9023b57	06ac317ce8275283dbe427c09bc58084fec0d2a3ff620fc4cabb8f4ebccfb40c
+cronie	cronie-1.7.2_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-2-Clause	cronie:198dfce5cb0	1a7232675ceba1e780bd7827a50c22ea0e71447c1b5f7440ce3bbd3daca57aaf
+curl	curl-8.20.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	curl:2cc2c1ea815	a62f0593b7e81ca08d68e08b49d0541bf457d5650cd4ba7ea79be9d329b6dbf9
+dash	dash-0.5.12_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-3-Clause	dash:9f9c3ca3c73	2c805fb7ba575177768c6e05a1278fb08e0c14f0d320d32017645a3c38d80d25
+dbus	dbus-1.16.2_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later	dbus:3ce62704c2b	c99e901abd5393603cca80b169b088497ea6b4c8c2ad524dbf09e094c2ae42f8
+dbus-libs	dbus-libs-1.16.2_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later	dbus:3ce62704c2b	4e24df95f15cdb4ded65d8e379c6253fe10e9a22587daa1583c125240a201feb
+dbus-x11	dbus-x11-1.16.2_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+dejavu-fonts-ttf	dejavu-fonts-ttf-2.37_3	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT, custom:Public Domain	dejavu-fonts-ttf:3da56a7d41e	9921d06b5be1cf819e106a0b621bcd38cf4d50d90ea73525f33346f98a7ac778
+desktop-file-utils	desktop-file-utils-0.28_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later	desktop-file-utils:473c9561e93	6e12f6c99ead5ac9d8962ee4dfe539144ee0a86cbfae3699f0e07a80b3ed8afd
+dhcpcd	dhcpcd-10.1.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-2-Clause	dhcpcd:b38bd8c4e98	1bfbf86c178f2d8265b746b17c362209687d7294252a852b218ab65d591ced25
+diffutils	diffutils-3.10_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-3.0-or-later	diffutils:dd9518b1d9	6760b768117eced02673bbbc77675151dcc4a81aa20cdb212394d2e4875db620
+dmenu	dmenu-5.4_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	dmenu:1be3e29137a	9b60919dfa9c9c8bb92414dc4ab3761dc4a4bee8b0fd4a1064c875ac487aacb8
+dnssec-anchors	dnssec-anchors-20230213_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	Public Domain	dnssec-anchors:0033d33eb9	c162f25238a2e3f3699f915e0c5b7887093b385a1d30cc145ba30fc72532fd8e
+dosfstools	dosfstools-4.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-3.0-or-later	dosfstools:bc9154db86	0cfc59f67b71bbb52abd9152602664c067f8c07d19fe6e7cab4fa627da705d84
+dwm	dwm-6.8_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	dwm:9d54e385ff1	beb9aca4d10de4195c6ffc8c029aa5381d3a8478cda540158aa90046b33f300c
+e2fsprogs	e2fsprogs-1.47.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later, LGPL-2.1-or-later	e2fsprogs:46206b53345	3b90eb931bad61e31aa24bdade1ece623919c5b4cf11c7749ac62cccd4fb83cd
+e2fsprogs-libs	e2fsprogs-libs-1.47.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later, LGPL-2.1-or-later	e2fsprogs:46206b53345	4909c723f4946b8f03b02fd7affbb48fe297fa33d542fe15f515d0d265b6ff3b
+eudev	eudev-3.2.14_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later	eudev:b2a27c8ce3d	42cee03d004fd6c848e05d71b7b4d904c407f7415c4daa3661dd5438db394be4
+eudev-libudev	eudev-libudev-3.2.14_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later	eudev:b2a27c8ce3d	4ff150bcc1f1b29f69fda69f1f57cc4166b5158ad73809436db59ecec66315b9
+eudev-libudev-devel	eudev-libudev-devel-3.2.14_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later	eudev:b2a27c8ce3d	f5095a43b9554cfde80094c224423a96521f89b7f935c8e2d6e7584c982c94c4
+expat	expat-2.8.1_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	expat:71e9a3624aec	bac89766024a2689c34bcf365614e2db25f3f410481a2555c2099557e680cd4b
+f2fs-tools	f2fs-tools-1.16.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-only	f2fs-tools:5f5073e483	2f474975001ad77d48e4ab11b1be433b21c973f47a6c58d20d16fbd881a91ed9
+faac	faac-1.30_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+fastfetch	fastfetch-2.65.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	fastfetch:f340b276df2f	bd700793e56d3e7de2646aa29f5443d0eb50eaccfbb791fce7104ed02341e819
+fcft	fcft-3.3.3_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+fdk-aac	fdk-aac-2.0.3_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+file	file-5.45_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-2-Clause	file:a93bbbfc70	98d64e51d965a647e50af7d941dfe35048212066194db0948f23bddae6ff2f59
+findutils	findutils-4.9.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-3.0-or-later	findutils:95cddada7d	fe176475d66e51cd91f0d99363b88aa81c91c0433d9157585a0814779eaff5be
+flite	flite-2.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+fltk	fltk-1.3.9_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	custom:LGPL-2.0-only WITH FLTK-exception	fltk:d44615c0a6b	274b97440c2e9dec340c21a766e8518efc40d76853637827281066fa098a1725
+font-alias	font-alias-1.0.6_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	font-alias:0df5071970e	013a1a71a71c816e73d31abb89c2d982a04f893de886bc758a5086726585e88d
+font-util	font-util-1.4.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	font-util:2d40c602b004	f4e9c5203585e9d794047177b06d6be9923d5bcd7998c5449f1317bfd6b9adb1
+fontconfig	fontconfig-2.17.1_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	fontconfig:a3d37b2393c5	7a9419d4979ab87a87ce25768046cb41eb801006c6e57ceaacb9d12794dec8ba
+foot	foot-1.27.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+foot-terminfo	foot-terminfo-1.27.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+freetype	freetype-2.14.3_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later OR FTL	freetype:2904d82fdd71	db9e08d7c0b6f110929ec9b80286ad41c7d255648be4d750c3e90ee687bc026b
+fribidi	fribidi-1.0.16_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	LGPL-2.1-or-later	fribidi:55f4441011e	2f05b94a82f389e6c6c2b288e22bd499d0d793b7e1aa98a4c8f60a7627de4568
+gawk	gawk-5.3.0_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-3.0-or-later	gawk:072610c09f5	6ef83117986e90fda5dab56483c94f7366f7d7595b8d239cce686c20ff7614ee
+gc	gc-8.2.12_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	gc:98cde64be8bf	62cf862fb103088d46e36862230e6cb9e5d64e5638674ea13d79795e7608a1bb
+gcc	gcc-14.2.1+20250405_4	aarch64	https://repo-default.voidlinux.org/current/aarch64	GFDL-1.2-or-later, GPL-3.0-or-later, LGPL-2.1-or-later	gcc:13016625a6c	ef5b698bb6d55a22dda71e536d20b8f2459bbca85c5dfb08fdbd9f52e8fdeae1
+gdbm	gdbm-1.26_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-3.0-or-later	gdbm:5ef71a0892d	8172dc9b7b073c155747af8f7b4fd64d004a6ad75d890b3fb5c7391650bb61d7
+gdk-pixbuf	gdk-pixbuf-2.42.12_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+gir-freedesktop	gir-freedesktop-1.86.0_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+git	git-2.54.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-only	git:78c7c8efc332	e63071c486f82aeb678bb4f447e4a23e9ed19765842387e69bc5bcaf6e2dea45
+glib	glib-2.88.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	LGPL-2.1-or-later	glib:57d7adb4944d	c5bdfae9e32e1d0407a04fa13d7a5662839e9fe11c65e000d47dcd3cd0e2e9be
+glibc	glibc-2.41_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later, LGPL-2.1-or-later, BSD-3-Clause	glibc:16863ef4cd5	d26a71b373fce73f4261f3030c173564dbb43a73fc477a8ffbbe9613a78f53e2
+glibc-devel	glibc-devel-2.41_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later, LGPL-2.1-or-later, BSD-3-Clause	glibc:16863ef4cd5	7889eda976a32fe2929eca0d9e3c3d66be9cb391912704764e6e222158e9b29e
+glibc-locales	glibc-locales-2.39_4	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later, LGPL-2.1-or-later, BSD-3-Clause	glibc:4c973e67f4a	afdb57a27e2ec178afb43c24390d0227904df0ae85dc4a2650d4e91da397383c
+gmp	gmp-6.3.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	LGPL-3.0-or-later	gmp:ce53dc1ad3	5f18895a923d670919b16b42e5700ed8b17a2624191f50055a5d4c901d0af701
+gnutls	gnutls-3.8.13_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-3.0-only, LGPL-2.1-or-later	gnutls:d32a6765ad6	66478eb425eb4b342ed71d7cbfdfe9153dc3a311afa56f3f92fc2abcf3f25625
+graphene	graphene-1.10.8_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+graphite	graphite-1.3.14_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	LGPL-2.1-or-later, GPL-2.0-or-later	graphite:8f254627e0	7712d6f80fe6598a0cf1f029eec03cbd8c6b1ef64873abd2baf96e742c993922
+grep	grep-3.11_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-3.0-or-later	grep:92ab1e5169a	a73620817a70c2e22db87e9a06b07830c239f70f5a43efdd50c75bb3d8f163c2
+gst-plugins-bad1	gst-plugins-bad1-1.28.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+gst-plugins-base1	gst-plugins-base1-1.28.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+gstreamer1	gstreamer1-1.28.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+gtk+3	gtk+3-3.24.52_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+gtk-update-icon-cache	gtk-update-icon-cache-3.24.52_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+gtk4	gtk4-4.22.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+gtk4-layer-shell	gtk4-layer-shell-1.3.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+guile	guile-3.0.11_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-3.0-or-later, LGPL-3.0-or-later	guile:8e695f75e270	a8bd979d36067fc9de3b65e23711d1bb426c2391e595dcdb3d1f2ac4339c8f83
+gzip	gzip-1.13_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-3.0-or-later	gzip:18a42c805a	81c55cddd67b57a5cf207b4d14e14aea6004097acd9c6afd1bc54815891aefa9
+hicolor-icon-theme	hicolor-icon-theme-0.18_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later	hicolor-icon-theme:402b3207df3	e8f12ffa3cee2340aa4b376d686a7aeadb1d1ab845def34d4255f541a732693a
+highway	highway-1.3.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	Apache-2.0	highway:39670d5e0388	599edad580e715163096d04158452ee13e1c45b07f184d1cfcdd93a89a5e5f61
+htop	htop-3.5.1_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-only	htop:84a9816b801	c2030f32b266af1a2135e63905450b0063a579ce76f6732e9fb34243c5e38577
+hwids	hwids-0.391_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later	hwids:63737bd3208	f8a6a855c780085c20a992d099747032b1eb409ba6071c9071c5667c8beee4a5
+iana-etc	iana-etc-20240117_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	Public Domain	iana-etc:a9ffc2280f1	6a30d515036446211e0cc44424cad845dec820233025b9e57661b6ea4de9e108
+inih	inih-58_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-3-Clause	inih:e812668c8b6	a7f8da8b9bffe0a0b6a02a8e4f5d11286c0a9f44a27bc5918e6a23535c7124a9
+iproute2	iproute2-6.10.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-only	iproute2:e3ff6da0aa9	13af57a8d42f336eaf681e21b8a5b7f47c6f948a240a1b36f0a7864d6ca1de39
+iptables	iptables-1.8.10_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later	iptables:d0ccd1a944d	d11cc1be6f58c3fc88eff94840d37b109014805d6b296afd9cafcf58adadcba4
+iputils	iputils-20240905_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-3-Clause, GPL-2.0-or-later	iputils:858d4cc6c44	4795628c879f8462ddc0ee7e650c0be6e49f1072e34ed7a19e085a2abb4a06db
+iw	iw-5.19_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	ISC	iw:9d914e2310	177ec4a0087a4c7817089f9dc2ea6a5d57467a979c7b91691d06760f963897c6
+jansson	jansson-2.15.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	jansson:22ad157147e	2d67897d85fb1a8d702d49f87d111808fe715a7f5aa8466039262187855f3613
+jbigkit-libs	jbigkit-libs-2.2_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+json-c	json-c-0.18_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	json-c:a8d1f7949eb	e07c74a4bf4ca2165bda5d337bff761990aa387d054476864d9d13384a0335d2
+json-glib	json-glib-1.10.8_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+jsoncpp	jsoncpp-1.9.6_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	Public Domain, MIT	jsoncpp:11ce3d1cff1	e6dcbc30e8ca7c631419fe10609290c19044921e850a2f56f1fff9cfcbcc3d65
+kbd	kbd-2.6.4_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later	kbd:17a10471e8a	7ae02ee2f17db7faf68763d0294749cb7924c92d954aaa09de6cda17e0f61201
+kernel-libc-headers	kernel-libc-headers-6.14_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-only	kernel-libc-headers:39d1346f9ec	da93f84e8464958d32a0b5be7c0e53f6cefcfa9ce31374ff99094ed457e2ca74
+kmod	kmod-31_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later, LGPL-2.1-or-later	kmod:a1098b1603	17100b03bd57d486daec0d3fe27a8d79a3d665ece934b9026d511889157a7113
+lame	lame-3.100_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	LGPL-2.1-or-later	lame:ba30046be6	f0378601172f0c263de2a2a3c198d18154f9999b882238aa7753f538d3e5cf53
+lcms2	lcms2-2.19.1_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT 	lcms2:791bfebe7da	4bb500b40ffada16892b8869a4b66856495723d4a16263e3ac24ebada18f136b
+less	less-643_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-3.0-or-later	less:7602e05eb0	2a657ac3d3d8f943fd814e6a0538dcfc03b6bbc36697a50c8c1afb630575e6a1
+libaom	libaom-3.13.3_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-2-Clause	libaom:ba8292f356fb	0f42dab45848876b370897840a00bdf5f05ac95966786b5e4534fe5b51140c26
+libarchive	libarchive-3.7.7_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-2-Clause	libarchive:198dfce5cb0	fd55ffbaf09d7469ef9b8fb4d8799130bbcee5881228a1bcef32fa908c8c93f7
+libass	libass-0.17.4_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+libasyncns	libasyncns-0.8_9	aarch64	https://repo-default.voidlinux.org/current/aarch64	LGPL-2.1	libasyncns:641c32d0d2	0a450e27eae244540e475a77c0d561f6b160b76ab28e8df069e74dd08fae0f31
+libatomic	libatomic-14.2.1+20250405_4	aarch64	https://repo-default.voidlinux.org/current/aarch64	GFDL-1.2-or-later, GPL-3.0-or-later, LGPL-2.1-or-later	gcc:13016625a6c	d0242bf0e7aab9db4d82a1cf278307df70fbe6c8ffc7316cb7442dd94fe1dab6
+libatomic-devel	libatomic-devel-14.2.1+20250405_4	aarch64	https://repo-default.voidlinux.org/current/aarch64	GFDL-1.2-or-later, GPL-3.0-or-later, LGPL-2.1-or-later	gcc:13016625a6c	d14ef4c4cd1fa885a2a64a13962c2e6508e9d3d55abf73a5756bb38f97da7225
+libavcodec6	libavcodec6-6.1.4_3	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-3.0-or-later	ffmpeg6:fc2b8aa379c	31d6e18907d19a1a5554b00ae73c225223637c14043f648d802d10c86e0b2e7a
+libavformat6	libavformat6-6.1.4_3	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+libavutil6	libavutil6-6.1.4_3	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-3.0-or-later	ffmpeg6:fc2b8aa379c	e2ae89a8589317c50a5071f12359642e3f307456e8e5aa25a4401c4c5d2cad76
+libblkid	libblkid-2.40.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	LGPL-2.1-or-later	util-linux-common:198dfce5cb0	0df997e7e42f3121c163c9eb3192ee5a8810d31bd316fb36d5da6b805b2ac987
+libbluray	libbluray-1.3.4_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+libbpf	libbpf-1.5.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	LGPL-2.1-only, BSD-2-Clause	libbpf:5dfaf1442cb	cbd399321225752d968c472275938a204788156b7ebbb80312f93f9be07af12e
+libbs2b	libbs2b-3.1.0_3	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+libcanberra	libcanberra-0.30_15	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+libcap	libcap-2.71_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-only, BSD-3-Clause	libcap:0a8d6afac32	d6a72c452eb181b299a5ad1b5143ccd603f6d72cd0cba4e2991b96fd1238e952
+libcap-ng	libcap-ng-0.8.5_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later, LGPL-2.1-or-later	libcap-ng:58c5f0235c4	7d248accb4dda7c738dbfb84e5cfecf6419d44e31da83fcdbc622b32419f7452
+libcap-progs	libcap-progs-2.71_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-only, BSD-3-Clause	libcap:0a8d6afac32	18bc92e842e68e8cb9b23240f3f8e3efc9099a7308a5de72cb35a689728b0dce
+libcdparanoia	libcdparanoia-10.2_15	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+libcloudproviders	libcloudproviders-0.4.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+libcolord	libcolord-1.4.7_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+libcrypto3	libcrypto3-3.6.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	Apache-2.0	openssl:62cb6605e376	bec7146e7c2f52ceb1be3856d46b9931d67340fcb0786a2d00b7479febd1d30e
+libcups	libcups-2.4.19_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	Apache-2.0 WITH custom:GPL-2.0-LGPL-2.0-Exception, Zlib	cups:07bffacd4d68	5b7d088a284d70aa911b759c8781820ec7b236706de6e8541fcddbc27fe664e7
+libcurl	libcurl-8.20.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	curl:2cc2c1ea815	dd4d82a89c05f50da565b68519679024c3069594edbf0f40ecc9a4cd33b6a1c7
+libdatrie	libdatrie-0.2.14_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	LGPL-2.1-or-later	libdatrie:6c8a4dd355f	9a8eaf5fd4f490c0b26675bb1da7592eba42f42cc8599d82cb6b7f22d23c630e
+libdav1d	libdav1d-1.5.3_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-2-Clause	dav1d:4fee499d1d8	cfdff0c17c6e48ec44044631ac089f70a3e3d3f39800a5ac8749a119a347099a
+libdb	libdb-5.3.28_8	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-4-Clause	db:23ac54ef53	e088f71d0198bc2090c6776d82924453ff16d27182769d55a4527a432e37f3e4
+libdebuginfod	libdebuginfod-0.194_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-3.0-or-later	elfutils:e2e855e468f4	7fbf97c73e546ee5ea7770dea7a218bd309c8d7b6818c3ff43be282d6a0fe295
+libdecor	libdecor-0.2.5_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+libdisplay-info	libdisplay-info-0.2.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+libdrm	libdrm-2.4.131_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libdrm:b9c7ffa116f3	514fc064507a94650e9c094567a4100fe7aedb3292f7165ca5525280ac3472c7
+libedit	libedit-20240808.3.1_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-3-Clause	libedit:5993bfc7efe	eefc1ada69cd68dfc1ee5fc038953484296aece5abd057926babef3e1545b063
+libei	libei-1.5.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+libelf	libelf-0.194_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-3.0-or-later	elfutils:e2e855e468f4	2c4e5f24334536bffdeb1e4622f62a78204ab758f23e10455162d4926022cbbb
+libelogind	libelogind-252.39_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later, LGPL-2.0-or-later	elogind:7e6e47aedc5	654bfa01daee893da3b63facf5c89c773501389d223ad802208750191450f916
+libepoxy	libepoxy-1.5.10_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libepoxy:2de0b1a5d1	db261b8bf70165f440db2055ce0ae4fa6d46d7b6a676a56d0749781a543cece2
+libev	libev-4.33_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later, BSD-2-Clause	libev:bff9dc50ca	696fc9611334e56fb69077cfdcdac6d090485ee4c6aa541183e6bc5a69077401
+libevdev	libevdev-1.13.4_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libevdev:a2599af613d	703ec70619f427cff7622bb2c9693313e34586c6aed3d0bbf4a735af55ba2cb3
+libevent	libevent-2.1.12_3	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-3-Clause	libevent:ea0160e03d	1485206d1ef094259e77de4597bdaa12cb7b2ab5f7c2c37ca15fb3b2127df2e6
+libfdisk	libfdisk-2.40.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	LGPL-2.1-or-later	util-linux-common:198dfce5cb0	0133355aacb0616c048ab015471d3f950b8d3eb7496cee241bace8b1a952c56b
+libffi	libffi-3.3_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libffi:0dfec3b3bb	29c830e12fb0fbfb1081933742d16c29e2f176bad84984b44969f206a3eed229
+libffi-devel	libffi-devel-3.3_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libffi:0dfec3b3bb	ea8a8aeaac208f6ab82dda946af8573d8cf5e450f40125b681b68544f6391ac8
+libfftw	libfftw-3.3.11_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later	fftw:d2a4dfed2a0	ec27b353f45dba4b26d9f9977f4cb71a9cd5522728d068f4c3584115df6b9cd5
+libflac	libflac-1.5.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-3-Clause, GPL-2.0-or-later	flac:fef9ddb6fa2	5c5e811611b443402a2776d31fa2b84f7ae047b329e54054ba321e1fcc41a91f
+libfluidsynth	libfluidsynth-2.5.4_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+libfontenc	libfontenc-1.1.8_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libfontenc:9ff75d00a29	c358ed96323978f3eb47303a055ab20884da2876afb429c76bf03b94345a3c26
+libgbm	libgbm-26.1.4_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT, LGPL-2.1-or-later	mesa:4b1bc5e819b	82747b33a9801592608dab7388b7183f7f860413b107ec6a15054e707a95dd51
+libgcc	libgcc-14.2.1+20250405_4	aarch64	https://repo-default.voidlinux.org/current/aarch64	GFDL-1.2-or-later, GPL-3.0-or-later, LGPL-2.1-or-later	gcc:13016625a6c	bd5c329e9ce98516c3520b897b774cef305064108e68ce570bd305d859750747
+libgcc-devel	libgcc-devel-14.2.1+20250405_4	aarch64	https://repo-default.voidlinux.org/current/aarch64	GFDL-1.2-or-later, GPL-3.0-or-later, LGPL-2.1-or-later	gcc:13016625a6c	1a297f7b94b28b912e7b8683ddc388977039557cd1fe9db75f38d0aba1287b52
+libglvnd	libglvnd-1.7.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	custom:MIT-alike	libglvnd:1d807b1b9aa	640550e31c1a7f4cbc81096882ba6d6a50fce3de123b1980142d40ebd5126b3a
+libgme	libgme-0.6.3_3	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+libgomp	libgomp-14.2.1+20250405_4	aarch64	https://repo-default.voidlinux.org/current/aarch64	GFDL-1.2-or-later, GPL-3.0-or-later, LGPL-2.1-or-later	gcc:13016625a6c	e16785c9d2e7a7de80ae19196f779b334b4dd5fc721a66dde77c90a3cd47de5b
+libgsm	libgsm-1.0.22_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+libgudev	libgudev-238_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	LGPL-2.1-or-later	libgudev:ab034627a58	d7afe44612358271b9211e689d65ad7835324a6a485a7d1e79583cceb15c25e5
+libguile	libguile-3.0.11_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-3.0-or-later, LGPL-3.0-or-later	guile:8e695f75e270	e397924ad63689e16c4c6178d04a7a0c13ae22d1bee64178b699ea21c8ef06b7
+libgusb	libgusb-0.4.9_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+libharfbuzz	libharfbuzz-14.2.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	harfbuzz:d2bc765f51ff	53c447ef6a225fc9a08921273800f82e45cb54961d1d7e4bdcf1fb5e2b076375
+libICE	libICE-1.1.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libICE:4dcad43166c	e4476343738537e8cbca8fec704b263dc0be4919c2a215e5e585e215c4e64972
+libicu78	libicu78-78.3_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	ICU	libicu78:65fa600bea6e	f53853fb58080f0329426b93feff36b2e96c7aa819afe49a4556823f5ae1d151
+libidn2	libidn2-2.3.4_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-3.0-or-later, LGPL-3.0-or-later	libidn2:34ba5f5e24	cd2fce179594193c22a58b1e59c08b53512ae95a4cb6e62ca2a7292a8cbf4504
+libinput	libinput-1.31.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libinput:4d4c055a242	aaca0f7405ccb1d859131901381a606f2c7287bbc9b5b478f29b91d3e9e6296b
+libinput-devel	libinput-devel-1.31.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libinput:4d4c055a242	941be5793b7f9507d0766614f2d0a20ecd78d89c1d585f9ff83b033b8f6563a9
+libjack	libjack-1.9.22_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later, LGPL-2.1-or-later	jack:a9ab473d9a	8ab203acf56ff1a22657f85ebe9ff12f283133ade62341cc3a495810b84d1557
+libjpeg-turbo	libjpeg-turbo-3.1.4.1_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	IJG, BSD-3-Clause, Zlib	libjpeg-turbo:79147728b02	ae7de2f531d9a9f9eda48a845c3ec9e970ea47473f43eb355f887df1abe5b0a4
+libjxl	libjxl-0.11.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-3-Clause, custom:Patent grant	libjxl:bdb002e52ad6	4961b45cef82eef485719e82e0a882f5105343ec33e3d0dd2652b89cc5d21a14
+libkmod	libkmod-31_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later, LGPL-2.1-or-later	kmod:a1098b1603	83c5ae6057bc867c65466afd85534861cfb16c96cdc2e3b76de2a714bbd13c7a
+liblastlog2	liblastlog2-2.40.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	LGPL-2.1-or-later	util-linux-common:198dfce5cb0	b86d24beb7f5d237d03d493ebe0ed3bdd3eb0d454d8ffe2461e14285237e6cfe
+libldap	libldap-2.6.9_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	OLDAP-2.0	openldap:6c933a01145	c40b0f3c1f8689e853300cd90a93198963ce0f2ab47defb3e9e54a318fed316a
+libldns	libldns-1.8.4_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-3-Clause	ldns:7c804582e47	ad22fd4c1ad09adfc7074ae9af92b5d01dfee59510fbe7c28518844f1dfc0d47
+libliftoff	libliftoff-0.5.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+liblilv	liblilv-0.24.26_3	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+libllvm21	libllvm21-21.1.7_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	Apache-2.0 AND NCSA AND custom:Apache-2.0-with-llvm-exception	llvm21:3b6145e97137	5f57071a5e556f2fd2e9637a85dbae55e7f83d4e9f181af92854c7872c0a7d3e
+liblrdf	liblrdf-0.6.1_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+libltdl	libltdl-2.4.7_8	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later	libtool:16863ef4cd5	d040ca6458dcaab1809c6fa3804edfef2bb01dc6a12b64b917d021aad09e670e
+liblz4	liblz4-1.9.4_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-2-Clause, GPL-2.0-or-later	lz4:0a74d2bfa7	61878432135ce0b3ffa0a02670d40c8b43dfff57dc926e100e2c7e39a54d31d8
+liblzma	liblzma-5.6.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	Public Domain, GPL-2.0-or-later, GPL-3.0-or-later, LGPL-2.1-or-later	xz:b5b8af9cc80	191994f3baf2a1fc0a25e36941071b1ddf48aa2a53c4fe294353194e6dc7c93b
+libmagic	libmagic-5.45_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-2-Clause	file:a93bbbfc70	c753e15de04e95f8172ec44eb58a4cbb4f788b8afe95bfc751f50cf951fbc9a8
+libmcpp	libmcpp-2.7.2_8	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-2-Clause	mcpp:03544d1ce7	4868c5997560d41f4a9098884e8ad264d305ee4ef155ec6044a83d1b9b8e7789
+libmnl	libmnl-1.0.5_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	LGPL-2.1-or-later	libmnl:198463dce7	53230a4392da987f3795bc5b66f3f943089d37340be723b823af438c7008bb39
+libmodplug	libmodplug-0.8.9.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+libmount	libmount-2.40.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	LGPL-2.1-or-later	util-linux-common:198dfce5cb0	aed390f1c66ae0a5f4390ed0bc919f7a64b2bcba3589cba43385e22f3adcc937
+libmpg123	libmpg123-1.33.5_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	LGPL-2.1-only	mpg123:176c4e721667	0f51a16a77c3bc87c9489d83c61c6f84c79cbf04da89f8f8754e94ca320207b6
+libnetfilter_conntrack	libnetfilter_conntrack-1.1.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later	libnetfilter_conntrack:2e8762caa85	050cb0477fe12b150fbc61bc309751bb945ab9d822f5dcae50b27e0e85676a98
+libnfnetlink	libnfnetlink-1.0.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-only	libnfnetlink:8c6199fe5c	20665df19a58499ed6dd5b76345644d76efdabeb3c1db9bbc271e20c8d5e1aa1
+libnftnl	libnftnl-1.2.8_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later	libnftnl:2db99d8213f	968099b73b18e4ab509f9f0b57b2e4c1d7d0e5eb1003e17ea894fe4c57e80ec7
+libnl3	libnl3-3.9.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	LGPL-2.1-only	libnl3:eaee8ca2a66	454f8dcd3c16b10f0542f58a68cc9558193a49b46341b2d73f11cc02e37b2d0c
+libogg	libogg-1.3.6_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-3-Clause	libogg:3407f727733	f679339bc4fa8b86697706d52b609be2ecb3d09b7aa845810ce9262e422062d7
+libopenal	libopenal-1.24.3_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+libopenjpeg2	libopenjpeg2-2.5.4_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+libopenmpt	libopenmpt-0.8.6_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+libpcap	libpcap-1.10.5_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-3-Clause	libpcap:09430db8ee9	98afeb3e09249aaacc238d7b2f1d95cc5650c63ad5a4c5fff3f82fb760438a92
+libpciaccess	libpciaccess-0.18.1_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libpciaccess:286b7d44dc5	8a78a78f146a43132cfedc03ce10fb801eff93b9f8f11a52b139a4ac1f8a972c
+libpcre2	libpcre2-10.42_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-3-Clause	pcre2:449e305e41	ee550bd4672918ecb859ac0226eb8adde2d2a39a12ea3acb849237d26dc8393f
+libpipewire	libpipewire-1.6.4_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+libpng	libpng-1.6.58_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	Libpng	libpng:6a0760d76b93	c589b96e5cecc7cf52e0bd08821dc4ef933b2c26b294c750e1732d4fbf639cd7
+libpsl	libpsl-0.21.5_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT, BSD-3-Clause	libpsl:e812668c8b6	8c7d855b71818d55028e1ed8ab3b49df99c55ecb78e41231a7485453faba1250
+libpulseaudio	libpulseaudio-16.1_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	LGPL-2.1-or-later	pulseaudio:751b7467e3e	7d7e97dbc58643eb441fa9955697106725507b8095874df3ac8b795138577c1f
+libraptor	libraptor-2.0.16_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+libreadline8	libreadline8-8.2.010_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-3.0-or-later	libreadline8:98cb2035569	65f90f5fe89a1d22e49f271b0fad6c68880e445c72680db5cd0c25bc4e247af5
+librist	librist-0.2.15_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+librsvg	librsvg-2.59.2_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+librtmp	librtmp-2.4.20161210_10	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+libsamplerate	libsamplerate-0.2.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-2-Clause	libsamplerate:9e0c06f612	23d62bb749cf37413a4a641e5c5b7a12fae6eb60ba3a1b3d4b72e29f2c8e3a6f
+libsasl	libsasl-2.1.28_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-3-Clause-Attribution	libsasl:f8e8e28435	f3c63e2fe57fe34cd2ac8aa1833135217801c4be00fe863c6e318faea1ce2b7d
+libseat	libseat-0.9.3_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+libsensors	libsensors-3.6.0_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later, LGPL-2.1-or-later	lm_sensors:be7f3aa6a59	88814aa1fe53ebd81de461d5a61b0852ab1e2db0af35abe421de835cb30509cd
+libserd	libserd-0.32.8_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+libsharpyuv	libsharpyuv-1.6.0_3	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-3-Clause	libwebp:1c769c10d62	8a6fe8d4a50c231019b355ace376abe2e2c99b0dabfcad095aae6adfabe9baf6
+libSM	libSM-1.2.6_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libSM:9a106c945fe	a747ae7bf69c4b0d7b707496ff3aad25a2c9ca7a7db14eb71fe698c03352a8fc
+libsmartcols	libsmartcols-2.40.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	LGPL-2.1-or-later	util-linux-common:198dfce5cb0	e86a61a108bd116f390a333e5fffcffe48f29bd1ee22d09f9dee3bfa8addfc25
+libsndfile	libsndfile-1.2.2_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	LGPL-2.1-or-later	libsndfile:fef9ddb6fa2	7ec35b1524f0d922a41201fe7231899b6e71ede443cc4f5b462080e4a808e515
+libsodium	libsodium-1.0.22_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	ISC	libsodium:ac4495452a9	a8e2bf5e60b41131bdbf5c8c88d759be6756b7f4616b387ebdfad667c929b05b
+libsord	libsord-0.16.16_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+libsoxr	libsoxr-0.1.3_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	LGPL-2.1-or-later	libsoxr:4623fcd108	0797b2e4ac5355c35c726178f05629e286c2ba3971330cff201937ff4b1c6927
+libspeex	libspeex-1.2.1_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-3-Clause	speex:2bd05f3e59	6f2f7a80b0ff58ee11f88568dccd678bfa3d223c8f9d8ed641df2b140c974c6e
+libsrt	libsrt-1.5.5_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+libsrtp	libsrtp-2.8.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+libssh2	libssh2-1.11.1_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-3-Clause	libssh2:55f4441011e	ce1a3f142547bdb22d45e05bfa16a555008d7939af3b7f164e78533c1b331f5c
+libssl3	libssl3-3.6.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	Apache-2.0	openssl:62cb6605e376	ff001197c75c76efa6ac8125f9b03be7d92303b570a108e21af3604c3a7fee30
+libstdc++	libstdc++-14.2.1+20250405_4	aarch64	https://repo-default.voidlinux.org/current/aarch64	GFDL-1.2-or-later, GPL-3.0-or-later, LGPL-2.1-or-later	gcc:13016625a6c	ab727598812b9e17895a9cbc4127a347ee04331d54e707f882c133c043d29771
+libstdc++-devel	libstdc++-devel-14.2.1+20250405_4	aarch64	https://repo-default.voidlinux.org/current/aarch64	GFDL-1.2-or-later, GPL-3.0-or-later, LGPL-2.1-or-later	gcc:13016625a6c	dcc0a91c492bc3d07faf83cca6cfa6ab9f8ad3495ab3357b3ff44b7f226bf524
+libsvt-av1	libsvt-av1-4.1.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-3-Clause-Clear	svt-av1:11ce3d1cff1	4dc9bd3c5e3bc295b77a3a9c9efa99ab99c2bd566a00a80d189affd8b763af2e
+libswresample6	libswresample6-6.1.4_3	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-3.0-or-later	ffmpeg6:fc2b8aa379c	f116db0b632d662d36ddae8f4dc352dfa05145cc60a5d1fef05f4225aee9ad5d
+libswscale6	libswscale6-6.1.4_3	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-3.0-or-later	ffmpeg6:fc2b8aa379c	b94c7f5aa97771ddcedc0dafee237c8a2b62196862cb0c4199069f681e5eef10
+libtasn1	libtasn1-4.21.0_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	LGPL-2.1-or-later	libtasn1:3cf1c1bb88f	4e88f14fab8b970c5b871275f2148bf2573bf27088fdfd5e01bb5a5af11fc4f9
+libtdb	libtdb-1.4.10_3	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-3.0-or-later	tdb:e6767bbcd615	b5fd1799b5d5311d4e195aa0529bfdba9743e3315fc8068c9f8b2ab5bb0c2d99
+libthai	libthai-0.1.29_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	LGPL-2.1-or-later	libthai:d0d96067fc	54624bd0f758b0559a549a7eea32fdb490448f08e895de99ed85f80de5e241c6
+libtheora	libtheora-1.1.1_8	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-3-Clause	libtheora:1e36a172aa	9355af18cbd554697785cced98d86ae62609cede8435213c3fbfd08c5c84afde
+libtinysparql	libtinysparql-3.11.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+libtirpc	libtirpc-1.3.7_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-3-Clause	libtirpc:71eda808ea4	4cda43699646505d3fd9d9c169515b6ed7a907a99ff26acbe6956da3631a1b09
+libunbound	libunbound-1.25.1_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-3-Clause	unbound:86645d5e94e	4f8e3cbebe0f160a79294256319e25b01b99a2df36d05f74022a486862546e02
+libunistring	libunistring-1.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	LGPL-3.0-or-later	libunistring:fba70cce52	6a47ca11f2e75f757e675ba823d05384b9544fa7e3b89fd1e03ca34a93d7c3cb
+liburcu	liburcu-0.14.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	LGPL-2.1-or-later	liburcu:ce6623ecd5	f4820728bd9d33133ed1ca16c776f6f8f27fb2435c474841b75f7e34551b2675
+libusb	libusb-1.0.29_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+libutempter	libutempter-1.2.1_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+libutf8proc	libutf8proc-2.11.3_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+libuuid	libuuid-2.40.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-3-Clause	util-linux-common:198dfce5cb0	2d319ca258eaab5b12fe1adf0601eef721aeca36c3084c2f9f492f04d83b6453
+libuv	libuv-1.51.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT, BSD-2-Clause, ISC	libuv:431f082b768	47e9c4d2b0964780848392713fd78eea473d5e0678f376da3c537759c6223527
+libva	libva-2.22.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+libvorbis	libvorbis-1.3.7_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-3-Clause	libvorbis:e1fe41124b	ec8855d418505bc853dcd047794b1feda9078a8849f0a993c9aa7d9caf01be40
+libvpx	libvpx-1.16.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-3-Clause-Clear	libvpx:5acaf12ab87	eccd0ee28cb6dc25ca40152da1556ed05cbd228df362dc7e12aa56bdd4b8e1df
+libwacom	libwacom-2.18.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libwacom:ee7f1f79cb5b	15bdf517a01dd7263c3baa535a5d6abdecdaf1881f7af30ced4c4b0c76f3b953
+libwebp	libwebp-1.6.0_3	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-3-Clause	libwebp:1c769c10d62	50e5ac2f3201fdfd3059bb772ba2651c5e4403d16711ee49a2040788d196125c
+libX11	libX11-1.8.13_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libX11:4a8727af0f1	a85a111acf060b5cd58f672f1ca5098bae42b4c5d8d23ec935c93009f0a5dcd5
+libX11-devel	libX11-devel-1.8.13_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libX11:4a8727af0f1	13002f99449efc09de0d034a871cd408a59ba973a50bdb49138a2c8ca0e9d96b
+libXau	libXau-1.0.12_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libXau:3ce62704c2b	2dc1d2daa5649e699aa71a3d95ba3a6cb8d3521781352f74522146e8e164ef06
+libXau-devel	libXau-devel-1.0.12_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libXau:3ce62704c2b	d577627b5203cebe8d4a7e4365b761e30a4e47dcc2c883365837f9740b4533ba
+libxbps	libxbps-0.60.7_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-2-Clause, BSD-3-Clause, ISC	xbps:c0d44896daf6	5147fba37b854b7f9639ad00828c0a2cf93985ff6547101b92f89ed3f61dfe94
+libxcb	libxcb-1.17.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libxcb:14f0f61d687	63c33db2ab5e0683c6a75e2f835df7ef60c7bc36911f2f6500c9640f29624c3c
+libxcb-devel	libxcb-devel-1.17.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libxcb:14f0f61d687	e3ca99468632c64241217ce49fd2fab56ac4fc230f863efac3da37ba9110462c
+libXcomposite	libXcomposite-0.4.7_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	X11	libXcomposite:b9e8c941891	9e7eb863981bef72f977bd81c9b04909fe9bbca93879b4bb1e6ba7138de63625
+libxcrypt	libxcrypt-4.4.38_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	LGPL-2.1-or-later, BSD-3-Clause, BSD-2-Clause, 0BSD, Public Domain	libxcrypt:a1c7aef2f50	71430f1e20476a03a0c61ae2c928e84abf0ba5a1d6eddaf3245971264ce88a23
+libxcrypt-compat	libxcrypt-compat-4.4.36_3	aarch64	https://repo-default.voidlinux.org/current/aarch64	LGPL-2.1-or-later, BSD-3-Clause, BSD-2-Clause, 0BSD, Public Domain	libxcrypt:e255843fd16	cca4348940d00935aabcc003b5fce7a13f123d47631783e4b2226b5acf207abf
+libxcrypt-devel	libxcrypt-devel-4.4.38_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	LGPL-2.1-or-later, BSD-3-Clause, BSD-2-Clause, 0BSD, Public Domain	libxcrypt:a1c7aef2f50	58571dc8e72c277d8c2c77c932e78b8d7e458d45880d89ce1271b2fff4f66b97
+libXcursor	libXcursor-1.2.3_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+libxcvt	libxcvt-0.1.3_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libxcvt:4dcad43166c	accfc3b8bd5f9a54df0cdf8a30efc0fb7f09e7db66961fb65a1a2c2026648c4a
+libXdamage	libXdamage-1.1.7_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	X11	libXdamage:daa56e9af1a7	c47e682ffd5946744bcc6085b3851ad39302578b354df2170de020c29a579ed4
+libXdmcp	libXdmcp-1.1.5_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libXdmcp:15edfed513f	5b672e0ce18207f09055c53ff24dbac9f7c6ca2b75aa9b17b8722aac21d6336e
+libXdmcp-devel	libXdmcp-devel-1.1.5_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libXdmcp:15edfed513f	221608b404956d9cd9706fa83242c839481036069a012817beaaf8c936d37d1d
+libXext	libXext-1.3.7_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libXext:829d478eecc1	5e9de2bf49d4192af295b3cdef038b668e4c3a2bebc54767f29adc7a82fed320
+libXfixes	libXfixes-6.0.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libXfixes:36864bcc64b3	dbad4f8a62675beb866a0a4761bbca0878b95279a09ea3eb352f15ae4d14567d
+libXfont2	libXfont2-2.0.7_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libXfont2:9859b770e36	a1757a27f9f3abf8788e762309684127d3e45e89fed7381d9e0c23b13cf46a29
+libXft	libXft-2.3.9_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libXft:3ce62704c2b	c6563848f3386e9ac07327b4d712031a3649bdaafd91657e4b0801dd1f5e910e
+libXi	libXi-1.8.2_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libXi:3ce62704c2b	a26f5ccc581c77f6bb436ffc16a38039549d6c023d6d4895e997511a8609c0d6
+libXinerama	libXinerama-1.1.5_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libXinerama:4014d040fb	2379e61fb13bb2e70316f0b991258b628855a794f11bb125aa9822250fc31986
+libxkbcommon	libxkbcommon-1.13.1_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libxkbcommon:b1f0cb3b362	f28d71f932fb7a5d37ca8a897fe59505ce66fb0ba1373200c51a863fb1c2659f
+libxkbcommon-devel	libxkbcommon-devel-1.13.1_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libxkbcommon:b1f0cb3b362	7e26fbdab5db75276f174d944157493a6f9189417d9167672a0b5ca980e672a4
+libxkbcommon-x11	libxkbcommon-x11-1.13.1_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libxkbcommon:b1f0cb3b362	c8a3496ae9067cc417706d184c512b79f1b44d84c4bccaae858eb9fc3eaa6e6a
+libxkbfile	libxkbfile-1.1.3_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libxkbfile:e630256105a	69e1c3da0def6d91bc3422949a825ae5d5f35807192ed6c90932ad86d3a9d3b9
+libxkbregistry	libxkbregistry-1.13.1_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libxkbcommon:b1f0cb3b362	b05da60b5f924ff67d7e20ebd6906e593d4d1277165e0294e5afd246302b3258
+libxml2	libxml2-2.13.8_3	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libxml2:bf65c2a359ec	2b6bd82181d4a441bab32bcea482748eefcbea336dc05bcf46aa213ca0f6f3e7
+libXmu	libXmu-1.3.1_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libXmu:c1b0f43855e	fe03ce9677a4eab77e66cafa6c28f61b733414bdb8e607013ab0e1f600ebb893
+libXrandr	libXrandr-1.5.4_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libXrandr:1d807b1b9aa	b0a6305db9dad2bf018125afbc3147b022f051a59d98618e9a03487034cf5100
+libXrender	libXrender-0.9.12_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libXrender:571cc12dc07	65cd1cdf0e5e4d2bdb83046bd34c8be81311bdc92fd159b1ddd2f28648b24c42
+libXScrnSaver	libXScrnSaver-1.2.5_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+libxshmfence	libxshmfence-1.3.3_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libxshmfence:3ce62704c2b	2569947a2fa36fc41b99d224c1a8299e1eb0a1688aa1bbbf876e7f55b837d867
+libxslt	libxslt-1.1.43_3	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libxslt:bf65c2a359ec	df42cba6c1b9b78332225f27ab8398367f8e4e253f45816176cd218d64e93bcf
+libXt	libXt-1.3.1_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libXt:3ce62704c2b	682500556ac5ac08069b1dad28a02108640e0a06d9cc3e360cc1d51a02e1f4ba
+libXtst	libXtst-1.2.5_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libXtst:3ce62704c2b	a0c4e801e9ea3e84ba9c12bf37295696a43f72fb7bb2efcfd71cfffdd87a98ee
+libXv	libXv-1.0.13_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+libXxf86vm	libXxf86vm-1.1.6_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	libXxf86vm:3ce62704c2b	1ddd221191ba9174ac189edf855d3377c15c2953b9a07fe464f438b2733e130d
+libz3	libz3-4.16.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	z3:3cd114b72f29	415f6cf81b4c75140704237bab7745ccacf359a77301574730acf93925a75570
+libzbar	libzbar-0.23.1_9	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+libzstd	libzstd-1.5.6_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-3-Clause, GPL-2.0-or-later	zstd:b9d287ca188	9a644c901f12c0b7ade41fa0f83d0a797912b3829d2a9e8c7e46dfe0391294bd
+lua54	lua54-5.4.8_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	lua54:c78835e89b8e	cf5562c6d3b3d9127d8450055f3181561c137f95bbbd85ee33795156aeea27de
+lzo	lzo-2.10_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2	lzo:3f9b851101	622f4ce870b75e89f5b3b092d275f6d2f32d509b3831cc500c00b4c55224661f
+make	make-4.4.1_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-3.0-or-later	make:a78d61006c	b3152ba15c1c3d250adb065f466400a617f88bc5b9cbd118b660495a7b07381f
+man-pages	man-pages-6.05.01_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later	man-pages:335d4231493	e1af0500fdcaae87f2e884bbd28394910036f86acbc6a58460a4fc68efe4af01
+mbedtls	mbedtls-3.6.6_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+mcpp	mcpp-2.7.2_8	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-2-Clause	mcpp:03544d1ce7	4763c22308b1b832889e23ce9cf3cc097ad8113799a3b277f45a0ee2d42f36d7
+mdocml	mdocml-1.14.6_8	aarch64	https://repo-default.voidlinux.org/current/aarch64	ISC	mdocml:45756e8cdef	f8f8bce0c51ca004e379ef6140283b7b25998a62f56e471b60cdb8e46732b73c
+mesa	mesa-26.1.4_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT, LGPL-2.1-or-later	mesa:4b1bc5e819b	77328a06244cfa14af3020ad79b57c472dbdf180b77edefe92f58f62f82f5c80
+mesa-dri	mesa-dri-26.1.4_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT, LGPL-2.1-or-later	mesa:4b1bc5e819b	46c66c66cce6569b2982147139fea80f5505a8cb0e4bc22263e0a30edefb0093
+mesa-libgallium	mesa-libgallium-26.1.4_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT, LGPL-2.1-or-later	mesa:4b1bc5e819b	5364bfa081a98e4edbb5ff7ab82813871e8b6919f8f153ba471cfe8fdfd72ae6
+mit-krb5-libs	mit-krb5-libs-1.21.3_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	mit-krb5:7189245fb8b	0c4780960c429bcf00466b2dc0aa442e2a3e92beeeea18d43d7a9b0cc551f5aa
+mkfontscale	mkfontscale-1.2.4_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	mkfontscale:a8337a66e27	1350d70f0ec12137863bc07171cbe1cc6a83ecf1c5d5919a53002e54a03682d8
+mtdev	mtdev-1.1.7_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	mtdev:721db4072f6	807df250fccbc114cd44f1b33e415a18a94640051e37628f940deadf618c6324
+ncurses	ncurses-6.5_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	ncurses:d59bee8f908	bda75d2160c2e0f55461a01ff2f2631a59d134a67a6c4dac8f8506770c548460
+ncurses-base	ncurses-base-6.5_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	ncurses:d59bee8f908	e841ebb558b910108c30d1fe470cfd5db64e9a4a0b974630e6ed1fdbc2fcd204
+ncurses-libs	ncurses-libs-6.5_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	ncurses:d59bee8f908	7c0d8ad10e9704cbf06485074d99e004c496565b568da3c8212b9dcb663518d0
+neatvnc	neatvnc-0.9.5_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+nettle	nettle-3.10.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later, GPL-3.0-or-later	nettle:34cc8749b59	33b8f5404a3c67ade38459886d6ab542e5a78dd24b3882ca2026d63607342879
+nghttp2	nghttp2-1.69.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	nghttp2:685079fa9c3	78d0d6f19c4860d3a9cc6c727fd579113a8c42658fca740d8d5087aeb7afe8db
+nghttp3	nghttp3-1.15.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	nghttp3:d7f6d0b66c80	a4ec0741156a73edf216387dbbe8750ba1db9f5d2cc9e57c7ec3f81f41dd6e66
+ngtcp2	ngtcp2-1.22.1_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	ngtcp2:fc1db863c94	15cfa28ad3f779b3e41e34cc5d9d4a699bdc41cfab16048a9e46980da0cb3f28
+nspr	nspr-4.38.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MPL-2.0	nspr:8cdfaa23b5e3	10eb4d0443af48b29fcbc34d4d190da441f43a69cf47f6a97cdb9bbdea0e0299
+nss	nss-3.123.1_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MPL-2.0, MIT, BSD-3-Clause	nss:32ae0d588110	9ad13dfdd220e994e086de075cb35248980452c507cbe3a7cdbb07047c144bc6
+nvi	nvi-1.81.6_19	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-3-Clause	nvi:ecffd21dac	055f634f97f98c2b964aea490116407544bca77e1a42e7d950e012c6780620da
+ocl-icd	ocl-icd-2.3.2_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-2-Clause	ocl-icd:b18b26f5e4	1952b9220209487bf7b096f6d0f20213e9a4b28a5db80fae5ceb5d518926f33e
+openh264	openh264-2.6.0_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+openssh	openssh-10.3p1_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-2-Clause, ISC	openssh:c2fce978d060	2e33bff02674703fd81f0cd7f7d1de02176891fbf29b5fcac9564b6bbdbd1d6d
+openssl	openssl-3.6.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	Apache-2.0	openssl:62cb6605e376	f6e700d3d6ce35ceb444782c780c7477274596d609668f27f151ba460abe8184
+opus	opus-1.6.1_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-3-Clause	opus:0bc4df30a20	5515a170e525887c61446834867a48501568c064c4fbd460b70a4855be690353
+orc	orc-0.4.41_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-2-Clause	orc:3ce62704c2b	4f0a082e640ba5f951325a4fcf5bba247f5b6fd02eb7331becd6b5ea645dad94
+p11-kit	p11-kit-0.26.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-3-Clause	p11-kit:6a52b1085e4	a6f86a860967677f2d3c2d3206bcd86053afa74ae924ad46cb2c720787f251ac
+pam	pam-1.5.3_4	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-3-Clause	pam:6da4516f5d3	c86d7eb2b9ec52ce29ce0deaa812bb6a681ea712df1b43e2845f8c9fe9a5ebf8
+pam-base	pam-base-0.4_3	aarch64	https://repo-default.voidlinux.org/current/aarch64	Public Domain	pam-base:1c48af667ee	5077debb762164f6857206ad3caabacace6a81dc494c8263e89652237762f7cc
+pam-libs	pam-libs-1.5.3_4	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-3-Clause	pam:6da4516f5d3	3d75fc64122f6382e2c3889e91020f0eb51a35286e21e78efdd197fdd6b59184
+pamixer	pamixer-1.6_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-3.0-or-later	pamixer:e5856e02aa6	5de93925931f3a2c1565890a9d4b15a709a1f18ab38005f0ae41da68d66ec4f0
+pango	pango-1.56.3_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	LGPL-2.1-or-later	pango:3ce62704c2b	320236c7022269e8da5f2438a5b56726bdf22c9abdb365e24e80049a932034a8
+pciutils	pciutils-3.13.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later	pciutils:d59bee8f908	a660f4d7753ab50c3e60bbf3f91420cb9629a40e9b33a143dd9c40f9a5873dc6
+perl	perl-5.42.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	Artistic-1.0-Perl, GPL-1.0-or-later	perl:e8b89479a84	287c724e64dd13fe7f4448c7886a104899eb51938677245e06d5b9b4a1cb45a0
+perl-Authen-SASL	perl-Authen-SASL-2.2000_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	Artistic-1.0-Perl, GPL-1.0-or-later	perl-Authen-SASL:670707d7292d	df28ab23cce6a77d8d93f416ccefbbb5f55fcfb6af0ae98cb0e23dcd9ac5564d
+perl-Convert-BinHex	perl-Convert-BinHex-1.125_3	aarch64	https://repo-default.voidlinux.org/current/aarch64	Artistic-1.0-Perl, GPL-1.0-or-later	perl-Convert-BinHex:8c98272acc	951a7abdd91c36ebde28448e78b03ef172d88eb62ddf4d54283720bae8fc0a79
+perl-Crypt-URandom	perl-Crypt-URandom-0.54_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	Artistic-1.0-Perl, GPL-1.0-or-later	perl-Crypt-URandom:da7e37ff6823	99735a9d811cf09a6177730bf5b8ba2013e591a95d2bdd494a4325801ab393fa
+perl-Digest-HMAC	perl-Digest-HMAC-1.04_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	Artistic-1.0-Perl, GPL-1.0-or-later	perl-Digest-HMAC:80fef9e498	8d018f242d2466e8d37da0651ac2aa33f0c89df66e780a4e6ae6a7500ba5f0ab
+perl-IO-Socket-SSL	perl-IO-Socket-SSL-2.095_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	Artistic-1.0-Perl, GPL-1.0-or-later	perl-IO-Socket-SSL:fb7a77d050d	c49ecafff34f000bd07cf6ee6002ba8797ff46f758e4009fa40f9426e17aaded
+perl-IO-stringy	perl-IO-stringy-2.113_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	Artistic-1.0-Perl, GPL-1.0-or-later	perl-IO-stringy:fdbff6f8bb	5f7b13e1b542a2d997bb572dee3f7d727109252ecd4172958755dd106dd3c217
+perl-MailTools	perl-MailTools-2.21_3	aarch64	https://repo-default.voidlinux.org/current/aarch64	Artistic-1.0-Perl, GPL-1.0-or-later	perl-MailTools:1be7041a3d	77fbca9ab48ed71782462db9a2acc19a1e525a9be80b86b80e66d2b8dc3a851b
+perl-MIME-tools	perl-MIME-tools-5.515_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	Artistic-1.0-Perl, GPL-1.0-or-later	perl-MIME-tools:a8444e948cd	b8b966ec2729bc96105a75f852862f8e0c8245b60e62c0fef73eb0dbd7783a07
+perl-Net-SMTP-SSL	perl-Net-SMTP-SSL-1.04_3	aarch64	https://repo-default.voidlinux.org/current/aarch64	Artistic-1.0-Perl, GPL-1.0-or-later	perl-Net-SMTP-SSL:1be7041a3d	36b611506cc64ad86bde0905405d01f7d7f675b7e95f70b6bccb2c816acaff19
+perl-Net-SSLeay	perl-Net-SSLeay-1.94_3	aarch64	https://repo-default.voidlinux.org/current/aarch64	Artistic-2.0	perl-Net-SSLeay:47d8ff06aa2e	bc478e37d589d6803b8b3727398640e9fe56cf878d2a856bb543498f4380b7e4
+perl-TimeDate	perl-TimeDate-2.33_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	Artistic-1.0-Perl, GPL-1.0-or-later	perl-TimeDate:fdbff6f8bb	61a86a6c215183b0ef5e8802909b1b511fd745e130a76318fbd2f825a421af28
+perl-URI	perl-URI-5.21_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	Artistic-1.0-Perl, GPL-1.0-or-later	perl-URI:9b359cf254	ce9e5f06d7f75ef425ef4a9e2dc1c55a2184f3a0c05b3273c899901195f71826
+pixman	pixman-0.46.4_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	pixman:8df1f981006	870af78beeb3d3ab16de77df71ea4c607325d4117da9f03dcf2bfd710bdaf869
+pkg-config	pkg-config-0.29.2_3	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later	pkg-config:d1b72a8c8e	12b1b9501625d65a25e3f65e87135377bfd6679ff21f1760bc10b94eef782cdc
+portaudio	portaudio-190600.20161030_6	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+procps-ng	procps-ng-4.0.4_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later, LGPL-2.1-or-later	procps-ng:846c4232860	ec3f2da6a1b6a6f95b8e04520fc7a64a70fbdf02d64dc9485b02173dda8a9619
+public-suffix	public-suffix-2026.01.13_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MPL-2.0	public-suffix:431f082b768	f52de67f33eefdab1426a5438df2a97b004de4a02526fc80f707c84166132b81
+pulseaudio	pulseaudio-16.1_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	LGPL-2.1-or-later	pulseaudio:751b7467e3e	966fb8ab7297aa3d36e142dee670ac150fcc27d1e60d63b91d4315fdee0fd15d
+pulseaudio-utils	pulseaudio-utils-16.1_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	LGPL-2.1-or-later	pulseaudio:751b7467e3e	8dcc68b5da0b95de9d4dddfdfddc6e128a07a192d6c49b4451cebc1e395699cc
+python3	python3-3.14.5_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	Python-2.0	python3:80efab55f6b	f9bc148bf563d6670d3baced9c57aae2d972b98b428510a6d2d7696536461e61
+python3-cairo	python3-cairo-1.27.0_3	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+python3-gobject	python3-gobject-3.56.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+python3-pip	python3-pip-26.1.1_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	python3-pip:80efab55f6b	b700e5cba46ad2ef3b88f62a1c21a2118df8738410e0d830d511a2704f99f8a3
+removed-packages	removed-packages-0.1.20250110_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	Public Domain	removed-packages:de143a1e853	38dafced6988e8399b6a083952497cea45ebca1032d5a42052d22b96ca95da8d
+rhash	rhash-1.4.6_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	0BSD	rhash:c0a76734e5d	57780cbf762689500e3b6fcb131b53ba3e4477d01ff8bb1fc1c4bcb2ef05497e
+rtkit	rtkit-0.14_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT, GPL-3.0-or-later	rtkit:904b348d4d34	7dacb45cf5024b652d6bd6c1d551c4eab8cbfd46bc92e7edfaafc8be82a44951
+run-parts	run-parts-4.11.2_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later	run-parts:d083352ccd	1cae1654b07b6e9ad2c97189a1aab2daffe9d88a596825c3e38d1d9c46739289
+runit	runit-2.1.2_15	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-3-Clause	runit:583650f690	48a3c2cd235011acdeea4fdc8422543e833af3a716949c8a2582d888f5d33e81
+runit-void	runit-void-20231124_6	aarch64	https://repo-default.voidlinux.org/current/aarch64	CC0-1.0	runit-void:6067b38ec7f	7cd475dba3ac909f84f0437e255d67b622f487e242d8f1d714b77fa540090ff6
+sbc	sbc-2.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later, LGPL-2.1-or-later	sbc:f71ee38558	1fd0de50d97946fc6a2982dae30128dd97612c8af2cecfcef6c41ba160a16277
+SDL3	SDL3-3.4.8_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+sed	sed-4.9_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-3.0-or-later	sed:2b0634197d	65b677eeb8b4d30578f155d886ac5386419fcc3663128810a7862f11cffedf12
+shadow	shadow-4.8.1_3	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-3-Clause	shadow:a535ead07af	8aab02f32574fa5e9e6a8da355ba8ecff532c18e70863bfad03f5c0366b483f0
+shared-mime-info	shared-mime-info-2.4_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+soundtouch	soundtouch-2.3.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+spandsp	spandsp-0.0.6_4	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+speexdsp	speexdsp-1.2.1_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-3-Clause	speexdsp:e301b35027	0d6392fcf4d1c691f6df1d1b7a0bb3f9abfea43d69592cf2eb677765053c4008
+sqlite	sqlite-3.45.3_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	Public Domain	sqlite:67a88f6003b	ad4171126196a3df68be61f665f2c613fc59a310a6b84637c7750258b0f479e9
+sratom	sratom-0.6.22_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+st	st-0.9.3_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	st:10cab2dc9ae	e17a307ac2cc699f38ef02951c35f69a4b17556011f929e0ffc42fc842f622fd
+st-terminfo	st-terminfo-0.9.3_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	st:10cab2dc9ae	060b6806c025a59091ee1b639da208f530c6007fead35e9e56e535caa608f5b8
+sudo	sudo-1.9.16p1_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	ISC	sudo:a1022dca15d	4b4cc91ab5cb6452db1ebfdf7c9c3bc75f8b8daa177499268eb363ad72d281b5
+superd	superd-0.7.1_4	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-3.0-or-later	superd:14d15467b48	d2db14e738dd7807c9072d34a5ffb7d7b00aacb08642ab9f2026af6a8f632680
+sway	sway-1.12_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+swaybg	swaybg-1.2.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+tar	tar-1.35_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-3.0-or-later	tar:b46904a9c1	f6da365097b7fa0503f378005301c4ecfeb09c4969eafc14e59d7f7bcb03fe28
+tiff	tiff-4.7.1_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+tigervnc	tigervnc-1.16.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later	tigervnc:2deed8a534a	2a33d9c6bb7a61b16d68a7037bf3ef4278d0e1c294cde8151cc1f6140f752fea
+traceroute	traceroute-2.1.6_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later, LGPL-2.1-or-later	traceroute:7add5d3654b	1884c3d0befa831725e69393ef8624ea2e937299b4d7e6f863c418fecd6a7a9b
+tzdata	tzdata-2025a_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	Public Domain	tzutils:41335626868	b3034b5ec756bfc9d99bf2ca88a362081b1141b2b1cd784793210b56de707e15
+util-linux	util-linux-2.40.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later	util-linux:198dfce5cb0	0b88d38859d4dcabfed35318b8899342ae40420306a462b1b3bc4d1e004c66e0
+util-linux-common	util-linux-common-2.40.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	LGPL-2.1-or-later	util-linux-common:198dfce5cb0	c0399d7d248fd5f5d382b6b4338b0c7315f13f2c0beb85c97499345aac160eeb
+v4l-utils	v4l-utils-1.32.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+vim	vim-9.2.0506_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	Vim	vim:a251139b221	0404eb7760958bb8ffe81588f561db912bef004bc00316176b988f68f9c7c290
+vim-common	vim-common-9.2.0506_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	Vim	vim:a251139b221	441e7e1d59f284575820fb4a70df7b106dedd72531698ca00fa608c1e0d90eeb
+vulkan-loader	vulkan-loader-1.4.341.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+wayland	wayland-1.25.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	wayland:79b880e7eaf	85084eee18187095998a4f8033e6015bc93cca08757fc460d6fa6a6cd5489904
+wayland-devel	wayland-devel-1.25.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	wayland:79b880e7eaf	dd015691e1db7c40bddc7cd71db10ecaae689b82f552da927f900460567fda5d
+wayvnc	wayvnc-0.9.1_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+webrtc-audio-processing	webrtc-audio-processing-1.3_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-3-Clause	webrtc-audio-processing:751b7467e3e	5f84e52b7622e3ee048396e0a889bc4dde68575955b9ed2624d21863a8ab061f
+wget	wget-1.25.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-3.0-or-later	wget:fe2c096245a	f4b18d0ca59bde0c8a624d495200424c4581dbe397ad1f121e0dc335b47faab2
+which	which-2.21_4	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-3.0-or-later	which:ac10775f27	95567b0d645e1037709cce6f67de28938dffc80fe02032ee9b6e729149b933e9
+wlroots0.20	wlroots0.20-0.20.1_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+wofi	wofi-1.5.3_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+wvkbd	wvkbd-0.19.4_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+x264	x264-20250402.165_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later	x264:3f433256858	c4fd5c8f68a03194e18560965f24d340b984b341785441e338bfcdf2e40ab630
+x265	x265-4.1_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later	x265:9a68df6a0f3	1d4d60f9ba04e05740873d2fbeeb5787dfc15dcf31b8b0f05efca00cc40ef5aa
+xauth	xauth-1.1.5_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	xauth:179775de59c	1c9e27ca062e5f4eb1e5f4349fa34325428c61b30d05b956cd721fe24571ebd9
+xbindkeys	xbindkeys-1.8.7_3	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later	xbindkeys:7436ad4c32e	19c42e3790dae2623a77d8b0824f8c73244a7776e8e2356c46f0bd3aad2c9350
+xbps	xbps-0.60.7_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-2-Clause, BSD-3-Clause, ISC	xbps:c0d44896daf6	649d401129564652325201b7ccc1c97dc87707a92aba2d7dc5b17bcf026187dd
+xbps-triggers	xbps-triggers-0.128_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	Public Domain	xbps-triggers:609e52c8323	d5ac734cb88bff22c9bd47871a546cac76ae835d23eb080b342b02abb39367b6
+xcb-util-errors	xcb-util-errors-1.0.1_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+xcb-util-renderutil	xcb-util-renderutil-0.3.10_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+xcb-util-wm	xcb-util-wm-0.4.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+xclip	xclip-0.13_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later	xclip:5603e19405	7d50b267b8fb8643c2cd45f68f8821743891a436851274c7f8c7959124197d24
+xdg-utils	xdg-utils-1.2.1_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	xdg-utils:55b5622aae9	11eb4992145fa4dbf767a0082b599d24f7f6f4fa0c75fa8370c32c566111566a
+xdotool	xdotool-4.20260303.1_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	BSD-3-Clause	xdotool:45fa139bb69	fa1ca1da42535979d16a746938d1bda5bbadd7556deed0f7d294fc4f9d23ef3f
+xfsprogs	xfsprogs-6.5.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	LGPL-2.1-or-later	xfsprogs:e67c0f8a7d2	19e04bfc4d6d384674943bc88b79d598cd89b49ccd1c704dd2a99da537a41828
+xinit	xinit-1.4.4_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	xinit:9b5274553e5	fb2a253b27d2677d156ad8b0dfff907439c2df4c495ef1edfb7170cb316ad5b7
+xkbcomp	xkbcomp-1.5.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	xkbcomp:d550d6d52d84	72d00cc9e7e13159bc842a434f8102e9f57bb529fc82cdee8e5bc3daddbcfc90
+xkeyboard-config	xkeyboard-config-2.47_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	xkeyboard-config:d550d6d52d84	e2b6249b479eada73ad67f590f1d309eeb858e36436aaa578d5edbe318d6c7ca
+xorg-server	xorg-server-21.1.22_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT, BSD-3-Clause	xorg-server:12d2ee84e44f	cfbb6959826285fc012ca7439e625d5beb52b1b4e749b9d4243721268dae353f
+xorg-server-common	xorg-server-common-21.1.22_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT, BSD-3-Clause	xorg-server:12d2ee84e44f	d4eb15d6df8d0dafe7f9b87504e706fd1846cd736c5699152005de85c4a0414d
+xorg-server-xwayland	xorg-server-xwayland-24.1.9_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+xorgproto	xorgproto-2025.1_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	xorgproto:089ba8c3c1f	31dc42e4dc996c068fc8054b76c4522f3d3b0e22a82dd9762398857bde01ccca
+xrandr	xrandr-1.5.4_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	xrandr:5502b40b7cc	c52925c1027ed6eee348edbb44e40295d010104ecf8cedea14c579aabce24d1a
+xrdb	xrdb-1.2.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	xrdb:5ca3dc45a3	e58d51bd6bbfce28965d567c8b8d5de4df99fb89a038417c123b0c95703d20e9
+xset	xset-1.2.5_2	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	xset:238de021bd	4c51931a8ab541922572d226bd7a215ef82deb74073de2cebc584e0db3db32ac
+xtrans	xtrans-1.6.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	MIT	xtrans:9a106c945fe	81069142146d18035cedcc2bf290ce3a94a4e6398066be3d301d399f734e919e
+xvidcore	xvidcore-1.3.7_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-2.0-or-later	xvidcore:8dfbb81e8d	22f6d3b612aa0f7a4d59e1512eb74a219f813803b462fac9fc634e49476a4497
+xxd	xxd-9.2.0506_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	Vim	vim:a251139b221	10c9dd244c415f5dc9e1140895705f022de31ab45634cfab97b1d95229b0e24c
+yyjson	yyjson-0.12.0_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	GPL-3.0-or-later	yyjson:fd7648b08c98	118b9cd1b7c95a6ae2023b87696a0ce4a86b706344d0ff4b7c6f6dfcccaae436
+zix	zix-0.6.2_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	UNKNOWN	UNKNOWN	UNKNOWN
+zlib	zlib-1.3.1_1	aarch64	https://repo-default.voidlinux.org/current/aarch64	Zlib	zlib:f11b425e16e	a06f2bd1f10d7939290c94fd5954be3c0fa671fc10f187e07e8935a6cc929d78

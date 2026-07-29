@@ -37,7 +37,7 @@ for marker in ("syncCanonicalRuntime", "../../runtime", "../../dwm", "include 'c
     if marker not in gradle:
         raise SystemExit(f"canonical runtime asset sync marker missing: {marker}")
 
-for marker in ('TARGET_VERSION_CODE = 4', 'TARGET_VERSION_NAME = "0.1.2"',
+for marker in ('TARGET_VERSION_CODE = 7', 'TARGET_VERSION_NAME = "0.1.3"',
                '"nobrain-dialog-raise.c"', '"nobrain-ssh-access"',
                'Manifest versionCode attribute not found'):
     if marker not in zip_swap:
@@ -56,8 +56,8 @@ for marker in (
     "xbps-query -p pkgver tiff5",
     "/usr/bin/xbps-install -Sy tiff5",
     "WPS_MIGRATE tiff5 deferred",
-    ".dwm-click-focus-built-v1",
-    "objdump -d --disassemble=enternotify",
+    ".dwm-0.1.3-v1-built",
+    "grep -qx 'nobrain-dwm-0.1.3-v1'",
     "DWM_MIGRATE already current",
     "make -C",
     "DWM_MIGRATE deferred; keeping existing binary",

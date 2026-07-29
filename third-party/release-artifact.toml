@@ -1,0 +1,15 @@
+schema = 1
+release = "0.1.3"
+status = "device-tested release"
+runtime_build = 158
+filename = "nobrain-linux-0.1.3.apk"
+size = 594568475
+sha256 = "0bd469587ff1caed0b41a72b2f07b7faa80b131db0d86dce2de9665b7c0449c8"
+signing_certificate_sha256 = "1966b79fe9c29c1ae6949f5669301f4862c9d3dead838c00b188e97e8f2355bc"
+binary_lock = "android-binaries.lock"
+
+[audit]
+payload_files = 87
+result = "hash-verified"
+source_complete = false
+note = "Hash verification passed; unresolved provenance is listed in components.toml and docs/LICENSING.md."

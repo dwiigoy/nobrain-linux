@@ -62,8 +62,6 @@ static const char *termcmd[]  = { "nobrain-terminal", NULL };
 static const Key keys[] = {
 	/* modifier                     key        function        argument */
 	{ MODKEY,                       XK_p,      spawn,          {.v = dmenucmd } },
-	{ ControlMask|MODKEY,           XK_z,      spawn,          {.v = dmenucmd } },
-	{ MODKEY|ShiftMask,             XK_Return, spawn,          {.v = termcmd } },
 	{ ControlMask|MODKEY,           XK_t,      spawn,          {.v = termcmd } },
 	{ MODKEY,                       XK_b,      togglebar,      {0} },
 	{ MODKEY,                       XK_j,      focusstack,     {.i = +1 } },
@@ -94,8 +92,8 @@ static const Key keys[] = {
 	{ ControlMask|MODKEY,           XK_KP_Enter, setnbslot,    {.i = NB_SLOT_AUTO } },
 	{ MODKEY,                       XK_Return, zoom,           {0} },
 	{ MODKEY,                       XK_Tab,    view,           {0} },
-	{ ControlMask,                  XK_Tab,    cycletag,       {.i = +1 } },
-	{ ControlMask|ShiftMask,        XK_Tab,    cycletag,       {.i = -1 } },
+	{ ControlMask,                  XK_Tab,    focusstack,     {.i = +1 } },
+	{ ControlMask|ShiftMask,        XK_Tab,    focusstack,     {.i = -1 } },
 	{ MODKEY,                       XK_Escape, killclient,     {0} },
 	{ MODKEY|ShiftMask,             XK_c,      killclient,     {0} },
 	{ MODKEY|ShiftMask,             XK_t,      setlayout,      {.v = &layouts[0]} },
