@@ -24,9 +24,10 @@ installation.
 > Instagram. DMs are always welcome—come talk about Linux! There is only one
 > rule: **no brains allowed.**
 
-> **Release status:** `v0.1.4` Build 161 is the current fresh-install fix
-> candidate. The published `v0.1.3` Build 158 artifact and its known provenance
-> gaps remain documented explicitly. The project has been tested primarily
+> **Release status:** `v0.1.4` Build 161 is the current prerelease. It repairs
+> fresh-install rootfs links and the startup linker path. The previous `v0.1.3`
+> Build 158 artifact and the project's known provenance gaps remain documented
+> explicitly. The project has been tested primarily
 > on a Nubia Neo 5G
 > running Android 13 and a Huawei MatePad 11.5 (2024). Other ARM64 devices need
 > broader testing.
@@ -43,14 +44,14 @@ installation.
 
 ## Download
 
-Download the APK from [GitHub Releases](../../releases). Do not download the
+Download the APK from the [v0.1.4 release](../../releases/tag/v0.1.4). Do not download the
 automatically generated source ZIP when you want to install the application.
 
 Expected release asset:
 
 ```text
-nobrain-linux-0.1.3.apk
-SHA-256: 0bd469587ff1caed0b41a72b2f07b7faa80b131db0d86dce2de9665b7c0449c8
+nobrain-linux-0.1.4.apk
+SHA-256: a371693b41fb394d8fc628da2570ab50d8c6be5eb23d317eb61f54ed7713f154
 ```
 
 Requirements:
@@ -63,7 +64,7 @@ Requirements:
 
 ## Installation
 
-1. Download `nobrain-linux-0.1.3.apk` from Releases.
+1. Download `nobrain-linux-0.1.4.apk` from the v0.1.4 release.
 2. Allow APK installation from the browser or file manager when Android asks.
 3. Install and open NoBrain Linux.
 4. Grant `All files access` when Android opens the app-specific settings page;
@@ -155,5 +156,5 @@ license. Bundled distributions contain additional components under their own
 licenses. See the [license index](LICENSES/README.md), [third-party
 components](THIRD_PARTY.md), and [artifact/provenance
 audit](docs/LICENSING.md). The repository does not currently claim that the
-0.1.3 candidate is byte-for-byte reproducible or that all corresponding-source
+0.1.4 release is byte-for-byte reproducible or that all corresponding-source
 gaps have been closed.
