@@ -92,7 +92,7 @@ public class PocketService extends Service {
                 // dmenu (nobrain-menu Shutdown -> pkill -9 semua proses).
                 "if [ ! -f /tmp/nobrain-force-restart ] && pgrep -x dwm >/dev/null 2>&1; then " +
                     "echo 'SESSION_ALIVE pid='$(pgrep -x dwm)' - skip restart (reconnect)'" +
-                        " >> /storage/emulated/0/Download/nobrain-debug.log 2>/dev/null;" +
+                        " >> /sdcard/nobrain-debug.log 2>/dev/null;" +
                     "exec sleep infinity;" +
                 "fi;" +
                 "rm -f /tmp/nobrain-force-restart;" +
@@ -100,11 +100,13 @@ public class PocketService extends Service {
                 // ── Kill proses lama ─────────────────────────────────────
                 "pkill openbox 2>/dev/null; pkill Xvnc 2>/dev/null; pkill dwm 2>/dev/null; pkill st 2>/dev/null; pkill python3 2>/dev/null; sleep 1;" +
 
-                // ── Debug log to Downloads (readable from Tiny Computer) ──
-                "DBG=/storage/emulated/0/Download/nobrain-debug.log;" +
+                // /sdcard is the app-owned external directory mounted by ProotManager.
+                // It remains readable through ADB on fresh Android installs without
+                // requesting broad shared-storage permission.
+                "DBG=/sdcard/nobrain-debug.log;" +
                 "echo '=== proot start ===' > $DBG 2>/dev/null || DBG=/tmp/nobrain-debug.log;" +
                 "echo 'start' > $DBG;" +
-                "echo 'BUILD=158' >> $DBG;" +
+                "echo 'BUILD=161' >> $DBG;" +
                 "BOOT_STATUS=/tmp/nobrain-boot-status;" +
                 "boot_status() { printf '%s\\n' \"$1\" > \"$BOOT_STATUS\"; echo 'BOOT_STATUS: '$1 >> $DBG; };" +
                 "rm -f /tmp/nobrain-session-ready /tmp/nobrain-menu-visible /tmp/nobrain-menu-done;" +
@@ -583,6 +585,10 @@ public class PocketService extends Service {
                         "echo 'RUNTIME_RECONCILE missing='$src >> $DBG; exit 1; }; " +
                     "install -m 755 \"$RUNTIME_CANON/$src\" \"/usr/local/bin/$dst\" || exit 1; " +
                 "done;" +
+                // The bootstrap contains the runtime libX11 soname but not the
+                // development linker name. Without this link, -lX11 silently
+                // selects libX11.a and fails on unresolved xcb_* symbols.
+                "[ -e /usr/lib/libX11.so ] || ln -s libX11.so.6 /usr/lib/libX11.so;" +
                 "DIALOG_BUILD_MARK=$RUNTIME_CANON/.dialog-helper-built-v3;" +
                 "if [ ! -x /usr/local/bin/nobrain-dialog-raise ] || [ ! -e \"$DIALOG_BUILD_MARK\" ]; then " +
                     "cc -std=c11 -O2 -Wall -Wextra \"$RUNTIME_CANON/nobrain-dialog-raise.c\" " +
@@ -697,7 +703,7 @@ public class PocketService extends Service {
                 // ── Stay alive ────────────────────────────────────────────
                 "sleep infinity"
             );
-            updateNotification("Build 158 - X11 :4 | SSH managed");
+            updateNotification("Build 161 - X11 :4 | SSH managed");
             serverProcess.waitFor();
         } catch (Exception e) {
             Log.e(TAG, "Server error: " + e.getMessage());
@@ -876,7 +882,7 @@ public class PocketService extends Service {
 
     private void cleanupGuestProcesses() {
         String cleanup =
-            "DBG=/storage/emulated/0/Download/nobrain-debug.log;" +
+            "DBG=/sdcard/nobrain-debug.log;" +
             "echo 'shutdown requested by PocketService' >> $DBG 2>/dev/null || true;" +
             "pkill -TERM -x chromium 2>/dev/null || true;" +
             "pkill -TERM -x chrome 2>/dev/null || true;" +
