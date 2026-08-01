@@ -30,9 +30,106 @@ public class ProotManager {
         try {
             BufferedReader r = new BufferedReader(new FileReader(versionFile));
             String v = r.readLine(); r.close();
-            return ROOTFS_VERSION.equals(v != null ? v.trim() : "");
+            return ROOTFS_VERSION.equals(v != null ? v.trim() : "")
+                && repairCorruptedSymlinks(ctx);
         } catch (IOException e) {
             return false;  // version file missing → re-extract
+        }
+    }
+
+    /**
+     * Build 158's rootfs archive accidentally contains /usr/lib64 -> lib0001.
+     * The ARM64 loader searches /usr/lib64 for libc before the guest startup
+     * script can run, so fresh installs stop immediately after XLorie starts.
+     * Repair the archive defect both after extraction and on existing installs.
+     */
+    private static boolean repairCorruptedSymlinks(Context ctx) {
+        java.nio.file.Path root = getDataDir(ctx).toPath();
+        java.nio.file.Path marker = root.resolve("etc/nobrain-symlink-repair-v1");
+        java.nio.file.Path lib64 = root.resolve("usr/lib64");
+        java.nio.file.Path acl = root.resolve("usr/lib/libacl.so.1");
+        java.nio.file.Path python3 = root.resolve("usr/bin/python3");
+        java.nio.file.Path python314 = root.resolve("usr/bin/python3.14");
+        java.nio.file.Path cc = root.resolve("usr/bin/cc");
+        java.nio.file.Path gcc = root.resolve("usr/bin/gcc");
+        java.nio.file.Path gcc142 = root.resolve(
+            "usr/lib/gcc/aarch64-linux-gnu/14.2");
+        java.nio.file.Path gcc1421 = root.resolve(
+            "usr/lib/gcc/aarch64-linux-gnu/14.2.1");
+        try {
+            int repaired = 0;
+            if (!java.nio.file.Files.exists(python3)
+                    && java.nio.file.Files.exists(python314)) {
+                java.nio.file.Files.createSymbolicLink(
+                    python3, java.nio.file.Paths.get("python3.14"));
+                repaired++;
+            }
+            if (!java.nio.file.Files.exists(cc)
+                    && java.nio.file.Files.exists(gcc)) {
+                java.nio.file.Files.createSymbolicLink(
+                    cc, java.nio.file.Paths.get("gcc"));
+                repaired++;
+            }
+            // Void's GCC binary identifies itself as 14.2.1, while this
+            // snapshot stores cc1 and the runtime libraries under 14.2.
+            if (!java.nio.file.Files.exists(gcc1421)
+                    && java.nio.file.Files.exists(gcc142)) {
+                java.nio.file.Files.createSymbolicLink(
+                    gcc1421, java.nio.file.Paths.get("14.2"));
+                repaired++;
+            }
+            if (java.nio.file.Files.exists(marker)
+                    && java.nio.file.Files.exists(lib64.resolve("libc.so.6"))
+                    && java.nio.file.Files.exists(acl)
+                    && java.nio.file.Files.exists(python3)
+                    && java.nio.file.Files.exists(cc)
+                    && java.nio.file.Files.exists(gcc1421.resolve("cc1"))) {
+                return true;
+            }
+
+            int unresolved = 0;
+            try (java.util.stream.Stream<java.nio.file.Path> paths =
+                    java.nio.file.Files.walk(root)) {
+                java.util.Iterator<java.nio.file.Path> iterator = paths.iterator();
+                while (iterator.hasNext()) {
+                    java.nio.file.Path link = iterator.next();
+                    if (!java.nio.file.Files.isSymbolicLink(link)) continue;
+                    java.nio.file.Path target = java.nio.file.Files.readSymbolicLink(link);
+                    String value = target.toString();
+                    if (!value.endsWith("0001")) continue;
+
+                    java.nio.file.Path corrected = java.nio.file.Paths.get(
+                        value.substring(0, value.length() - 4));
+                    java.nio.file.Path resolved = corrected.isAbsolute()
+                        ? root.resolve(corrected.toString().substring(1))
+                        : link.getParent().resolve(corrected).normalize();
+                    if (!java.nio.file.Files.exists(resolved,
+                            java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
+                        unresolved++;
+                        continue;
+                    }
+                    java.nio.file.Files.delete(link);
+                    java.nio.file.Files.createSymbolicLink(link, corrected);
+                    repaired++;
+                }
+            }
+
+            if (!java.nio.file.Files.exists(lib64.resolve("libc.so.6"))
+                    || !java.nio.file.Files.exists(acl)
+                    || !java.nio.file.Files.exists(python3)
+                    || !java.nio.file.Files.exists(cc)
+                    || !java.nio.file.Files.exists(gcc1421.resolve("cc1"))) {
+                Log.e("ProotManager", "essential runtime links remain broken");
+                return false;
+            }
+            java.nio.file.Files.write(marker,
+                ("repaired=" + repaired + " unresolved=" + unresolved + "\n").getBytes());
+            Log.i("ProotManager", "repaired corrupted symlinks=" + repaired
+                + " unresolved=" + unresolved);
+            return true;
+        } catch (Exception e) {
+            Log.e("ProotManager", "failed to repair rootfs symlinks: " + e.getMessage());
+            return false;
         }
     }
 
@@ -203,6 +300,8 @@ public class ProotManager {
         File osRelease = new File(dataDir, "etc/os-release");
         if (!osRelease.exists()) throw new RuntimeException(
             "tar exited " + exit + " dan rootfs tidak lengkap: " + procOut.toString().trim());
+        if (!repairCorruptedSymlinks(ctx)) throw new RuntimeException(
+            "rootfs extracted but corrupted symlinks could not be repaired");
         writeRootfsVersion(ctx);
     }
 

@@ -1,7 +1,7 @@
 # Building NoBrain Linux
 
-This source snapshot targets NoBrain Linux 0.1.3, Android `versionCode 7`, and
-runtime Build 158. Its packaged Void rootfs still uses the Build 144 package
+This source snapshot targets NoBrain Linux 0.1.4, Android `versionCode 8`, and
+runtime Build 161. Its packaged Void rootfs still uses the Build 144 package
 baseline; the later runtime number identifies Android, startup, and desktop
 patches layered on that rootfs. The Java, runtime scripts, DWM modifications,
 XLorie source, dependency commits, and rootfs package manifest are public.
@@ -21,7 +21,7 @@ excluded from Git:
 The APK release remains installable and the source for NoBrain's modifications
 is available here. Rootfs and third-party binary automation is the next build
 infrastructure milestone. Do not claim byte-for-byte reproducibility yet.
-The exact Build 158 payload assessment is maintained in
+The exact historical Build 158 payload assessment is maintained in
 [`LICENSING.md`](LICENSING.md).
 
 ## Host Requirements

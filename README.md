@@ -24,8 +24,9 @@ installation.
 > Instagram. DMs are always welcome—come talk about Linux! There is only one
 > rule: **no brains allowed.**
 
-> **Release status:** `v0.1.3` is the current Build 158 patch, with its known
-> provenance gaps documented explicitly. The project has been tested primarily
+> **Release status:** `v0.1.4` Build 161 is the current fresh-install fix
+> candidate. The published `v0.1.3` Build 158 artifact and its known provenance
+> gaps remain documented explicitly. The project has been tested primarily
 > on a Nubia Neo 5G
 > running Android 13 and a Huawei MatePad 11.5 (2024). Other ARM64 devices need
 > broader testing.
