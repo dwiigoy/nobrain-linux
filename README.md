@@ -2,93 +2,133 @@
   <img src="assets/nobrain-icon.png" width="180" alt="NoBrain Linux logo">
 </p>
 
-# NoBrain Linux
+<h1 align="center">NoBrain Linux</h1>
 
-**A pocket Linux desktop environment for Android. No brain required.**
+<p align="center">
+  Turn your Android phone or tablet into a Linux desktop.<br>
+  <strong>No root. No complicated setup. No brain required.</strong>
+</p>
 
-NoBrain Linux packages a Void Linux ARM64 userspace, a customized DWM desktop,
-and an Android-hosted X server into one application. It runs through PRoot, so
-the Android device does not need root access and ADB is not required after
-installation.
+<p align="center">
+  <a href="../../releases/tag/v0.1.4">Download the APK</a> ·
+  <a href="#installation">Installation</a> ·
+  <a href="../../issues">Report a problem</a>
+</p>
 
-> [!IMPORTANT]
-> **AI disclosure:** NoBrain Linux was created 100% with AI. Its creator is not
-> a programmer, a software developer, or an IT professional—just someone who
-> loves Linux. This is a personal project and it is far from perfect. Criticism,
-> bug reports, ideas, and all kinds of feedback are warmly welcomed. It will
-> keep improving—with AI, of course. That is the philosophy: **No Brain
-> Required.** Please send feedback through
-> [GitHub Issues](https://github.com/dwiigoy/nobrain-linux/issues).
->
-> **Creator:** [@dwi.dot.yogi](https://www.instagram.com/dwi.dot.yogi/) on
-> Instagram. DMs are always welcome—come talk about Linux! There is only one
-> rule: **no brains allowed.**
+<p align="center">
+  <img src="https://img.shields.io/badge/Android-9%2B-3DDC84?logo=android&logoColor=white" alt="Android 9 or newer">
+  <img src="https://img.shields.io/badge/Architecture-ARM64-blue" alt="ARM64 only">
+  <img src="https://img.shields.io/badge/Status-prerelease-orange" alt="Prerelease">
+</p>
 
-> **Release status:** `v0.1.4` Build 161 is the current prerelease. It repairs
-> fresh-install rootfs links and the startup linker path. The previous `v0.1.3`
-> Build 158 artifact and the project's known provenance gaps remain documented
-> explicitly. The project has been tested primarily
-> on a Nubia Neo 5G
-> running Android 13 and a Huawei MatePad 11.5 (2024). Other ARM64 devices need
-> broader testing.
+NoBrain Linux gives an Android device a usable Linux desktop in an APK. Install
+it, open it, connect a mouse or keyboard if you like, and get a Linux terminal,
+desktop Chromium, development tools, and Android-friendly integration—without
+rooting the device.
 
-## Highlights
+## See it in action
 
-- Void Linux ARM64 with XBPS, GCC, Python, Git, OpenSSH, and desktop utilities.
-- Customized DWM layout, workspace, resize, keyboard-reserve, and navigation.
-- Android virtual keyboard, external mouse, clipboard, and hardware-key input.
-- Persistent Chromium profile, bookmarks, cookies, and login sessions.
-- Owner-controlled SSH modes: Key, Password, or Custom.
-- NoBrain menu for application launchers, pins, scaling, storage, and shutdown.
-- Optional application installers, including Chromium and WPS Office.
+> **Demo placeholder:** this repository currently has no suitable application
+> screenshot or GIF. A real desktop capture belongs here; no fake screenshot is
+> used.
 
-## Download
+## Download NoBrain Linux
 
-Download the APK from the [v0.1.4 release](../../releases/tag/v0.1.4). Do not download the
-automatically generated source ZIP when you want to install the application.
+The current public build is the **v0.1.4 prerelease (runtime Build 161)**:
 
-Expected release asset:
+**[Download `nobrain-linux-0.1.4.apk` from Releases](../../releases/tag/v0.1.4)**
+
+Do not download GitHub's automatically generated source ZIP when you want to
+install the app.
 
 ```text
-nobrain-linux-0.1.4.apk
 SHA-256: a371693b41fb394d8fc628da2570ab50d8c6be5eb23d317eb61f54ed7713f154
 ```
 
-Requirements:
+NoBrain is an experimental personal project, not a production-ready Android
+distribution. It has been tested primarily on a **Nubia Neo 5G running Android
+13** and a **Huawei MatePad 11.5 (2024)**. Other ARM64 devices need broader
+testing.
 
-- Android 9 or newer.
-- ARM64 (`arm64-v8a`) device.
-- About 2 GB free for installation and first startup; more is recommended for
-  Linux applications and package updates.
-- Internet access during the initial package setup.
+Before installing, make sure the device is ARM64 (`arm64-v8a`), runs Android 9
+or newer, has about 2 GB free for installation and first startup, and can reach
+the internet during initial package setup. More free space is recommended for
+Linux applications and package updates.
+
+## What can I do with it?
+
+- Use a Linux desktop on Android with a terminal and desktop applications.
+- Browse with desktop **Chromium**, with a persistent profile, bookmarks,
+  cookies, and login sessions.
+- Work with Linux tools including **Python, GCC, Git, and OpenSSH**.
+- Use a physical mouse and keyboard, the Android virtual keyboard, clipboard
+  sharing, resize/scaling controls, and Android-hosted storage integration.
+- Manage apps, pins, scaling, storage, SSH access, and shutdown from the
+  NoBrain menu.
+- Optionally install additional applications such as Chromium and WPS Office.
+
+NoBrain is for people who want Linux tools on a phone or tablet, like tinkering
+with Linux, or want a small portable desktop to explore. It is also for people
+who would rather try an APK than spend an afternoon assembling a mobile Linux
+stack. No brain required; curiosity recommended.
 
 ## Installation
 
-1. Download `nobrain-linux-0.1.4.apk` from the v0.1.4 release.
-2. Allow APK installation from the browser or file manager when Android asks.
+1. Download the APK from the [v0.1.4 release](../../releases/tag/v0.1.4).
+2. Allow APK installation from your browser or file manager when Android asks.
 3. Install and open NoBrain Linux.
-4. Grant `All files access` when Android opens the app-specific settings page;
-   this is required for the visible `Download/NoBrain-SSH` exchange folder.
-5. Keep the app open while the startup screen prepares the first session.
-6. Wait until the status changes to `Desktop ready` before using shortcuts.
+4. Grant **All files access** when Android opens the app-specific settings page;
+   this enables the visible `Download/NoBrain-SSH` exchange folder.
+5. Keep the app open until the status says **Desktop ready**.
 
-On Android 12 and newer, power users who run many Linux applications should
-enable **Developer options -> Disable child process restrictions** when that
-switch is available. Android otherwise monitors PRoot's Linux child processes
-as phantom processes and may terminate them under its process-count or CPU
-rules. This setting is recommended for heavier Chromium, WPS, development, and
-multi-session workloads; it is not required for a basic desktop session. See
-the [installation Wiki](https://github.com/dwiigoy/nobrain-linux/wiki/Installation-and-Updates#android-child-process-restrictions)
-for the ADB fallback, trade-offs, and recovery instructions.
+You do not need root, and ADB is not required after installation. Android 12+
+users running many Linux processes may also need **Developer options → Disable
+child process restrictions**, when that setting is available. It is not needed
+for a basic desktop session. See the [installation Wiki](https://github.com/dwiigoy/nobrain-linux/wiki/Installation-and-Updates#android-child-process-restrictions)
+for the optional ADB fallback, trade-offs, and recovery steps.
 
-An in-place update signed by the same NoBrain release certificate preserves the
-Linux home directory and application data. Keep a backup before updating from
-unofficial or differently signed builds.
+An update signed with the same NoBrain release certificate preserves the Linux
+home directory and application data. Back up your data before updating from an
+unofficial or differently signed build.
 
-## Security Defaults
+## Technical overview
 
-Fresh-install passwords for both `nobrain` and `root` are `nobrain`. Change
-them after installation:
+NoBrain combines:
+
+- a **Void Linux ARM64** userspace and XBPS package manager;
+- **PRoot**, so the Linux environment runs without Android root access;
+- a customized **DWM** window manager; and
+- an Android-hosted **X11 server** based on XLorie/Termux:X11.
+
+The Android app owns the Activity, foreground service, display surface, input
+bridge, audio process, lifecycle, and PRoot process. The Linux guest provides
+the desktop, terminal, menu, package wrappers, SSH policy, and Android command
+bridge. The extracted guest rootfs and `/home/nobrain` are kept in Android
+private app storage. For the fuller architecture, see
+[docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Current limitations
+
+- **ARM64 only** (`arm64-v8a`). x86 and 32-bit Android are not supported.
+- Desktop Linux apps run through PRoot and X11; they are not native Android
+  applications.
+- GPU acceleration and hardware video decoding are limited by the
+  Android/X11 integration and device drivers. No GPU acceleration is promised.
+- Performance, stability, and compatibility vary by device. The tested-device
+  list above is not a claim of broad compatibility.
+- The public source does not yet produce the full release APK with one command.
+  Several third-party Android binaries and the Build 144 base rootfs still
+  require pinned source/build reconstruction; see the licensing audit.
+- A harmless diagnostic path still looks for a PulseAudio log under an old
+  package name; audio itself runs normally.
+
+## Security
+
+Read [SECURITY.md](SECURITY.md) before exposing services or sharing an APK.
+NoBrain currently assumes one trusted owner per Android installation.
+
+Fresh-install passwords for both `nobrain` and `root` are `nobrain`. **Change
+them after installation:**
 
 ```bash
 passwd
@@ -96,31 +136,41 @@ sudo passwd root
 ```
 
 SSH is key-only by default, listens on port `2223`, allows the `nobrain` user,
-and rejects direct root login. Export the per-install key from:
-
-```text
-nobrain-menu -> SSH Access -> Key
-```
-
-Then connect from another device:
+and rejects direct root login. Export the per-install key through
+`nobrain-menu → SSH Access → Key`, then connect from another device:
 
 ```bash
 ssh -i ~/.ssh/nobrain_ed25519 -p 2223 nobrain@DEVICE_IP
 ```
 
+The `nobrain` account has passwordless sudo because NoBrain currently uses a
+single-owner device model. It is not a multi-user security boundary. Use
+GitHub's [private security advisory](../../security/advisories/new) for
+vulnerabilities that should not be public before a fix exists.
+
 `Export key` writes to `Internal storage/Download/NoBrain-SSH` only when
 Android shared storage is genuinely mounted. Otherwise the operation fails
-with an instruction to grant `All files access` and restart NoBrain; it does
-not silently export a private key into an app-specific fallback directory.
+with instructions to grant **All files access** and restart NoBrain; it does
+not silently place a private key in an app-specific fallback directory.
 
-The `nobrain` account has passwordless sudo because NoBrain currently uses a
-single-owner device model. It is not a multi-user security boundary.
+## AI disclosure and creator note
 
-## Source Tree
+NoBrain Linux was created 100% with AI by someone who is not a professional
+programmer, software developer, or IT professional—just someone who loves
+Linux. It is a personal project and far from perfect. Bug reports, criticism,
+ideas, and feedback are welcome through [GitHub Issues](../../issues). The
+creator is [@dwi.dot.yogi on Instagram](https://www.instagram.com/dwi.dot.yogi/).
+
+## Build and development
+
+The repository intentionally excludes APK files, signing keys, Microsoft fonts,
+the compressed rootfs, generated reports, account data, and private development
+notes. Start with [docs/BUILDING.md](docs/BUILDING.md) for the public build
+path, then see:
 
 ```text
 android/                 Android application source
-dwm/                     NoBrain DWM 6.8 modifications
+dwm/                     NoBrain DWM modifications
 native/termux-x11/       XLorie/Termux:X11 fork source
 runtime/                 Menu, terminal, SSH, and package wrappers
 rootfs/                  Build 144 package manifest and rootfs notes
@@ -130,31 +180,20 @@ tools/                   Dependency fetch, assembly, alignment, and signing
 docs/                    Architecture and build documentation
 ```
 
-The repository intentionally excludes APK files, signing keys, Microsoft
-fonts, the compressed rootfs, generated reports, account data, and private
-development notes. See [Building](docs/BUILDING.md) for the exact status of the
-public build path.
+- [CHANGELOG.md](CHANGELOG.md) for the project history;
+- [docs/RELEASE_NOTES_0.1.4.md](docs/RELEASE_NOTES_0.1.4.md) for the current
+  release details;
+- [THIRD_PARTY.md](THIRD_PARTY.md) for bundled components and provenance; and
+- [docs/LICENSING.md](docs/LICENSING.md) for the artifact and corresponding-
+  source audit.
 
-## Known Limitations
+The 0.1.4 release is not currently claimed to be byte-for-byte reproducible,
+and known corresponding-source gaps remain documented.
 
-- ARM64 only; x86 and 32-bit Android are not supported.
-- Desktop Linux applications run through PRoot and X11, not as native Android
-  applications.
-- GPU acceleration and hardware video decoding are limited by the Android/X11
-  integration and device drivers.
-- The public source does not yet produce the full release APK with one command.
-  Several third-party Android binaries and the Build 144 base rootfs still
-  require pinned source/build reconstruction; see the licensing audit.
-- The runtime has a harmless diagnostic path that looks for the PulseAudio log
-  under the old package name; audio itself runs normally.
+## License and acknowledgements
 
-## License
-
-NoBrain's Android and runtime modifications are released under GPL-3.0. The
+NoBrain's Android and runtime modifications are released under GPL-3.0.
 Termux:X11-derived code retains GPL-3.0, while DWM retains the MIT/X Consortium
 license. Bundled distributions contain additional components under their own
-licenses. See the [license index](LICENSES/README.md), [third-party
-components](THIRD_PARTY.md), and [artifact/provenance
-audit](docs/LICENSING.md). The repository does not currently claim that the
-0.1.4 release is byte-for-byte reproducible or that all corresponding-source
-gaps have been closed.
+licenses. See the [license index](LICENSES/README.md),
+[LICENSE](LICENSE), and [third-party component list](THIRD_PARTY.md).
