@@ -1,8 +1,8 @@
-# NoBrain Linux 0.1.4 Build 185
+# NoBrain Linux 0.1.5 Build 185
 
-Build 185 is the current Sony-tested NoBrain Linux checkpoint. It keeps the
-public version at 0.1.4 while advancing the internal Android `versionCode` to
-13 and the runtime marker to 185.
+Build 185 is the current Sony-tested NoBrain Linux checkpoint. It advances the
+public patch version to 0.1.5, the Android `versionCode` to 13, and the runtime
+marker to 185.
 
 ## Highlights
 
@@ -22,9 +22,12 @@ public version at 0.1.4 while advancing the internal Android `versionCode` to
 
 ## Device validation
 
-The release-signed APK was installed on a Sony SOV37 running Android 10. The
-installed APK hash matched the candidate, runtime reached `Desktop ready`, and
-recent Android logs contained no fatal exception or fatal signal. The broader
+The Build185 payload was installed and validated on a Sony SOV37 running
+Android 10 using the initially 0.1.4-labeled checkpoint. The final 0.1.5 APK
+differs from that tested artifact only in the binary manifest `versionName` and
+signature records; `classes.dex` and every other non-signature entry are
+byte-identical. The installed checkpoint reached `Desktop ready`, recent
+Android logs contained no fatal exception or fatal signal, and the broader
 checkpoint series also passed:
 
 - full `xbps-install -Suy` system update;
@@ -38,11 +41,11 @@ checkpoint series also passed:
 ## Artifact identity
 
 ```text
-Version: 0.1.4
+Version: 0.1.5
 Android versionCode: 13
 Runtime build: 185
 Size: 605054812 bytes
-SHA-256: 3d64af3d05faf5fdbeae64a89bf99e1a4b186787f68c579cd0c59136c1fb09bf
+SHA-256: b1f022a7c6a68822be85a42dd14693e774e67d218399679476351746bd8ce395
 Signing certificate SHA-256:
 1966b79fe9c29c1ae6949f5669301f4862c9d3dead838c00b188e97e8f2355bc
 ```

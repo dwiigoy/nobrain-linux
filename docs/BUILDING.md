@@ -1,6 +1,6 @@
 # Building NoBrain Linux
 
-This source snapshot targets NoBrain Linux 0.1.4, Android `versionCode 13`, and
+This source snapshot targets NoBrain Linux 0.1.5, Android `versionCode 13`, and
 runtime Build 185. Its packaged Void rootfs still uses the Build 144 package
 baseline; the later runtime number identifies Android, startup, and desktop
 patches layered on that rootfs. The Java, runtime scripts, DWM modifications,
