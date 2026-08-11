@@ -125,6 +125,8 @@ sync_legacy_config() {
 }
 
 sync_authorized_keys() {
+    chmod 755 "$AUTH_DIR"
+    chmod 644 "$AUTH"
     install -m 600 "$AUTH" "$KEY_DIR/authorized_keys"
     chown 1000:1000 "$KEY_DIR/authorized_keys" 2>/dev/null || true
 }
@@ -235,7 +237,14 @@ ensure_bootstrap() {
     fi
     if [ ! -s "$AUTH" ]; then
         install -m 600 "$KEY.pub" "$AUTH"
-    elif [ "$_created" -eq 1 ]; then
+    elif [ "$_created" -eq 1 ] || ! awk '
+        NR == FNR && NR == 1 { type=$1; data=$2; next }
+        $1 == type && $2 == data { found=1 }
+        END { exit !found }
+    ' "$KEY.pub" "$AUTH"; then
+        # The private bootstrap may survive while authorized_keys was replaced
+        # or partially restored. Exporting that orphaned key is misleading, so
+        # always merge its public half back before key mode becomes active.
         _merged=$AUTH.bootstrap.$$
         { cat "$AUTH"; cat "$KEY.pub"; } | awk 'NF && !seen[$0]++' > "$_merged"
         install -m 600 "$_merged" "$AUTH"
@@ -523,9 +532,13 @@ migrate_managed_config() {
 
 initialize_state() {
     mkdir -p "$KEY_DIR" "$AUTH_DIR" "$CONFIG_DIR"
-    chmod 700 "$KEY_DIR" "$AUTH_DIR" "$CONFIG_DIR"
+    chmod 700 "$KEY_DIR" "$CONFIG_DIR"
+    # PRoot cannot reliably preserve a chown to the guest login user. sshd's
+    # unprivileged authentication process must still be able to traverse and
+    # read this public-key-only path.
+    chmod 755 "$AUTH_DIR"
     if [ ! -s "$AUTH" ] && [ -s "$LEGACY_ROOT_AUTH" ]; then
-        install -m 600 "$LEGACY_ROOT_AUTH" "$AUTH"
+        install -m 644 "$LEGACY_ROOT_AUTH" "$AUTH"
     fi
     if [ ! -s "$CONFIG" ]; then
         if [ -s "$LEGACY_CONFIG" ]; then

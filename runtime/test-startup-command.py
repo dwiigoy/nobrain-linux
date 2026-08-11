@@ -58,8 +58,36 @@ command = "".join(java_strings(text[start:end]))
 build_markers = re.findall(r"BUILD=([0-9]+)", command)
 if len(build_markers) != 1:
     raise SystemExit("startup command must contain exactly one numeric build marker")
-if build_markers[0] != "161":
-    raise SystemExit("startup command must identify Build 161")
+if build_markers[0] != "185":
+    raise SystemExit("startup command must identify Build 185")
+
+for marker in (
+    "/root/.config/nobrain/Xresources",
+    "/root/.config/nobrain/xbindkeysrc",
+    "/home/nobrain/.config/nobrain/autostart.sh",
+    "/home/nobrain/.xprofile",
+    "user autostart=",
+):
+    if marker not in command:
+        raise SystemExit(f"persistent user-session guard missing: {marker}")
+for forbidden in (
+    "cat > /root/.Xresources",
+    "> /root/.xbindkeysrc",
+):
+    if forbidden in command:
+        raise SystemExit(f"startup must not overwrite user configuration: {forbidden}")
+autostart_begin = "echo 'user autostart='$USER_AUTOSTART' begin'"
+autostart_complete = "echo 'user autostart='$USER_AUTOSTART' complete'"
+dwm_start = "echo 'starting dwm'"
+terminal_start = "echo 'starting nobrain-terminal'"
+for marker in (autostart_begin, autostart_complete, dwm_start, terminal_start):
+    if marker not in command:
+        raise SystemExit(f"startup ordering marker missing: {marker}")
+if not command.index(autostart_begin) < command.index(autostart_complete) \
+        < command.index(dwm_start) < command.index(terminal_start):
+    raise SystemExit("user compositor/wallpaper startup must complete before DWM and first terminal")
+if "if [ ! -e /root/.config/fontconfig/fonts.conf ]" not in command:
+    raise SystemExit("startup must preserve an existing user fontconfig")
 
 if "ln -s libX11.so.6 /usr/lib/libX11.so" not in command:
     raise SystemExit("startup must provide the libX11 development linker name")
@@ -79,6 +107,11 @@ for forbidden in (
 ssh_bootstrap = "ssh-keygen -q -t ed25519 -N '' -C 'nobrain-per-install'"
 if "if [ ! -s \"$SSH_AUTH\" ]; then " not in command or ssh_bootstrap not in command:
     raise SystemExit("startup must create a unique SSH bootstrap only when authorization is absent")
+if 'rm -f "$SSH_CLIENT_KEY" "$SSH_CLIENT_KEY.pub"' in command:
+    raise SystemExit("startup must never delete a surviving per-install SSH identity")
+if 'ssh-keygen -y -f "$SSH_CLIENT_KEY"' not in command \
+        or "per-install SSH authorization restored" not in command:
+    raise SystemExit("startup must recover authorization from the persistent SSH identity")
 if "PasswordAuthentication no" not in command \
         or "PermitRootLogin no" not in command \
         or "AllowUsers nobrain" not in command:
@@ -88,6 +121,14 @@ if "DEFAULT_PASSWORD_HASH=" not in command \
         or "nobrain:$DEFAULT_PASSWORD_HASH:" not in command \
         or "root:$DEFAULT_PASSWORD_HASH:" not in command:
     raise SystemExit("managed local passwords must default to nobrain without overwriting owners")
+for repair_marker in (
+        "elif [ \"$USER_STATE\" = default-nobrain ]; then",
+        "''|'!'|'!!'|'*'|\"!$DEFAULT_PASSWORD_HASH\"",
+        "chmod 755 /etc/ssh/authorized_keys",
+        "chmod 644 \"$SSH_AUTH\"",
+):
+    if repair_marker not in command:
+        raise SystemExit(f"OpenSSH 10.3/PRoot account repair missing: {repair_marker}")
 if "passwd -l root" in command:
     raise SystemExit("startup must not lock the documented local default password")
 if "NoBrain security notice:" not in command \
@@ -133,8 +174,11 @@ daemon_launch = "su nobrain -c \"DISPLAY=127.0.0.1:4 PULSE_SERVER=tcp:127.0.0.1:
     "HOME=/home/nobrain USER=nobrain /usr/local/bin/nobrain-cmd-daemon\""
 if dmenu_cache not in command or command.index(dmenu_cache) < command.index(daemon_chmod):
     raise SystemExit("startup must build the app cache after writing all command binaries")
-if daemon_launch not in command or command.index(dmenu_cache) > command.index(daemon_launch):
-    raise SystemExit("startup must build the app cache before publishing session readiness")
+session_ready = "boot_status 'Desktop ready'"
+if daemon_launch not in command or command.index(dmenu_cache) < command.index(session_ready):
+    raise SystemExit("app-cache maintenance must not delay published session readiness")
+if "MENU_CACHE_REFRESH_EXIT=" not in command:
+    raise SystemExit("background app-cache refresh must remain observable in diagnostics")
 if "xbps-install -fy xdotool" not in command or "chmod 755 /usr/bin/xdotool" not in command:
     raise SystemExit("visible-window readiness requires executable xdotool")
 if "Install WPS (~367MB)|nobrain-terminal -e install-wps" not in command:
@@ -143,6 +187,43 @@ if "Install WPS (~367MB)|st -e install-wps" in command:
     raise SystemExit("WPS installer pin must not use the legacy st terminal")
 if "mkdir -p /home/nobrain/.cache;" not in command:
     raise SystemExit("startup must create the dmenu cache directory")
+for forbidden in (
+        "rm -rf /root",
+        "/root/*dre[a]mus*",
+        "/root/*lapo[r]an*",
+        "rm -f /usr/local/bin/install-codex",
+        "rm -rf /tmp/sxmo-utils /usr/local/share/sxmo",
+        "find /usr/local/bin -maxdepth 1 -type f -name 'sxmo_*' -delete",
+):
+    if forbidden in command:
+        raise SystemExit(f"startup contains destructive owner-state cleanup: {forbidden}")
+for preservation_marker in (
+        "cp -a -n /root/. /home/nobrain/",
+        "LEGACY_ROOT_BACKUP=/home/nobrain/.config/nobrain/recovery/root-before-symlink",
+        "mv /root \"$LEGACY_ROOT_BACKUP\"",
+        "if [ ! -e /root/.config/Kingsoft/Office.conf ]; then",
+):
+    if preservation_marker not in command:
+        raise SystemExit(f"owner-state preservation guard missing: {preservation_marker}")
+home_recursive_chown = "chown -R 1000:1000 /home/nobrain"
+home_migration_guard = "if [ \"$NOBRAIN_HOME_MIGRATED\" = 1 ]; then "
+if home_recursive_chown not in command \
+        or command.index(home_migration_guard) > command.index(home_recursive_chown):
+    raise SystemExit("recursive home ownership repair must be migration-only")
+if "else chown 1000:1000 /home/nobrain" not in command:
+    raise SystemExit("normal boot must repair only the home-directory inode ownership")
+if "DWM_WAIT=0; while ! pgrep -x dwm" not in command or "sleep 3" in command:
+    raise SystemExit("DWM startup must use readiness polling instead of a fixed delay")
+if "$UI_ENV NOBRAIN_UI_ZOOM=100 dwm" not in command:
+    raise SystemExit("DWM desktop chrome must stay at fixed 100% zoom")
+for marker in (
+        "OWNER_TERMINAL_OVERLAY=/home/nobrain/.local/share/nobrain/nobrain-terminal-opacity",
+        "TERMINAL_OVERLAY_MIGRATED single-scale no-scrollbar",
+):
+    if marker not in command:
+        raise SystemExit(f"managed terminal overlay migration missing: {marker}")
+if "long delay = xServerGloballyStarted ? 500L : 250L;" not in MAIN_ACTIVITY.read_text():
+    raise SystemExit("cold XLorie startup must run in parallel with PRoot")
 if "> /var/db/shlibs;" not in command \
         or command.index("> /var/db/shlibs;") > command.index(pkgdb_fix):
     raise SystemExit("shlib index must exist before package metadata repair")
@@ -236,8 +317,25 @@ if not terminal_match:
 embedded_terminal = base64.b64decode(terminal_match.group(1))
 if embedded_terminal != CANONICAL_TERMINAL.read_bytes():
     raise SystemExit("embedded terminal differs from canonical script")
+if b'13 * zoom / 100.0' not in embedded_terminal \
+        or b'DejaVu Sans Mono:pixelsize=${_terminal_px}' not in embedded_terminal:
+    raise SystemExit("terminal must follow Screen Scaling exactly once in pixels")
+if b'-fs "$_fs"' in embedded_terminal or b'-sb -rightbar' in embedded_terminal:
+    raise SystemExit("XTerm must not inherit scaled point size or right scrollbar")
 if b"-si -sk" not in embedded_terminal:
     raise SystemExit("terminal must inhibit tty-output scrolling until keypress")
+for expected in (
+        b"nobrain-xterm-opacity.$$",
+        b"xdotool search --class XTerm",
+        b"transset -i",
+        b"NOBRAIN_TERMINAL_OPACITY:-0.90"):
+    if expected not in embedded_terminal:
+        raise SystemExit(
+            "terminal opacity launcher missing: "
+            + expected.decode("ascii")
+        )
+if b"xdotool search --pid" in embedded_terminal:
+    raise SystemExit("terminal opacity must not rely on PRoot-crossing PID matching")
 
 ssh_access_match = re.search(
     r"echo '([A-Za-z0-9+/=]+)' \| base64 -d > /usr/local/bin/nobrain-ssh-access;",

@@ -1,7 +1,7 @@
 # Building NoBrain Linux
 
-This source snapshot targets NoBrain Linux 0.1.4, Android `versionCode 8`, and
-runtime Build 161. Its packaged Void rootfs still uses the Build 144 package
+This source snapshot targets NoBrain Linux 0.1.4, Android `versionCode 13`, and
+runtime Build 185. Its packaged Void rootfs still uses the Build 144 package
 baseline; the later runtime number identifies Android, startup, and desktop
 patches layered on that rootfs. The Java, runtime scripts, DWM modifications,
 XLorie source, dependency commits, and rootfs package manifest are public.
@@ -16,6 +16,8 @@ excluded from Git:
 - Android-native PRoot, PulseAudio, BusyBox, and VirGL binaries
 - compiled `libXlorie.so`
 - the historical base APK used by the current ZIP-swap release pipeline
+- the versioned PipeWire/portal media overlay and ARM64 netlink compatibility
+  library
 - release signing keys
 
 The APK release remains installable and the source for NoBrain's modifications
@@ -112,6 +114,8 @@ export NOBRAIN_BASE_APK=/path/to/base.apk
 export NOBRAIN_ROOTFS=/path/to/rootfs.tar.gz
 export NOBRAIN_STAGING_ROOTFS=/path/to/staging-rootfs
 export NOBRAIN_XLORIE_SO=/path/to/libXlorie.so
+export NOBRAIN_MEDIA_OVERLAY=/path/to/media-overlay.tar.gz
+export NOBRAIN_NETLINK_COMPAT=/path/to/nobrain-netlink-compat.so
 export NOBRAIN_ICON=/path/to/nobrain-icon.png
 python3 tools/build_zip_swap.py
 ```

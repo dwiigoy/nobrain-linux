@@ -20,21 +20,119 @@ public class ProotManager {
         return new File(ctx.getApplicationInfo().nativeLibraryDir);
     }
 
-    // Bump versi ini setiap kali rootfs.tar.gz diganti agar app re-extract otomatis
+    // Marker versi hanya untuk melacak migrasi. Rootfs yang sudah ada adalah
+    // data persisten milik user dan tidak boleh diekstrak ulang otomatis.
     private static final String ROOTFS_VERSION = "nobrain-runtime-toolchain-v126";
 
-    public static boolean isRootfsExtracted(Context ctx) {
-        File osRelease  = new File(getDataDir(ctx), "etc/os-release");
+    public static boolean hasExistingRootfs(Context ctx) {
+        return new File(getDataDir(ctx), "etc/os-release").exists();
+    }
+
+    /** Detect a damaged/interrupted but still user-owned guest. */
+    private static boolean hasPersistentGuestState(Context ctx) {
+        File root = getDataDir(ctx);
+        return new File(root, "home/nobrain").exists()
+            || new File(root, "root").exists()
+            || new File(root, "etc/passwd").exists()
+            || new File(root, "usr/bin").exists()
+            || new File(root, "var/db/xbps").exists();
+    }
+
+    private static boolean hasCurrentRootfsVersion(Context ctx) {
         File versionFile = new File(getDataDir(ctx), "etc/nobrain-rootfs-version");
-        if (!osRelease.exists()) return false;
-        try {
-            BufferedReader r = new BufferedReader(new FileReader(versionFile));
-            String v = r.readLine(); r.close();
-            return ROOTFS_VERSION.equals(v != null ? v.trim() : "")
-                && repairCorruptedSymlinks(ctx);
+        try (BufferedReader r = new BufferedReader(new FileReader(versionFile))) {
+            String v = r.readLine();
+            return ROOTFS_VERSION.equals(v != null ? v.trim() : "");
         } catch (IOException e) {
-            return false;  // version file missing → re-extract
+            return false;
         }
+    }
+
+    public static boolean isRootfsExtracted(Context ctx) {
+        return hasExistingRootfs(ctx)
+            && repairCorruptedSymlinks(ctx);
+    }
+
+    /**
+     * Serialize preparation across Activity recreation. Extraction is only
+     * valid for a genuinely fresh install. Once etc/os-release exists, the
+     * complete guest tree (packages, /home and user configuration) is
+     * persistent and updates may only apply explicit in-place migrations.
+     */
+    public static synchronized void prepareRootfs(Context ctx) throws Exception {
+        // Check before setupBinaries creates support paths in a fresh data dir.
+        boolean rootfsExists = hasExistingRootfs(ctx);
+        boolean persistentGuestState = hasPersistentGuestState(ctx);
+        setupBinaries(ctx);
+        if (!rootfsExists) {
+            if (persistentGuestState) {
+                writeRootfsRepairDiagnostic(
+                    "refused extraction: persistent guest state exists but etc/os-release is missing");
+                throw new RuntimeException(
+                    "existing Linux data detected; refusing to overwrite it (os-release missing)");
+            }
+            extractRootfs(ctx);
+            applyMediaOverlay(ctx);
+            return;
+        }
+        boolean markerNeedsMigration = !hasCurrentRootfsVersion(ctx);
+        if (!repairCorruptedSymlinks(ctx)) {
+            throw new RuntimeException(
+                "existing rootfs repair failed; data preserved (see nobrain-rootfs-repair.log)");
+        }
+        if (markerNeedsMigration) {
+            writeRootfsVersion(ctx);
+            writeRootfsRepairDiagnostic("existing rootfs preserved; version marker migrated");
+        }
+        applyMediaOverlay(ctx);
+    }
+
+    /**
+     * The 0.1.4 media test adds PipeWire as an explicit, versioned overlay.
+     * It never re-extracts rootfs.tar.gz, /home, or browser profiles, so an APK
+     * update preserves the complete existing Linux installation.
+     */
+    private static void applyMediaOverlay(Context ctx) throws Exception {
+        File dataDir = getDataDir(ctx);
+        File marker = new File(dataDir, "etc/nobrain-media-overlay-v1");
+        if (marker.exists()) return;
+
+        File tar = new File(getBinDir(ctx), "libexec_tar.so");
+        ProcessBuilder pb = new ProcessBuilder(
+            tar.getAbsolutePath(), "xzf", "-", "-C", dataDir.getAbsolutePath(),
+            "--no-same-owner"
+        );
+        pb.environment().put("LD_LIBRARY_PATH", getLdLibraryPath(ctx));
+        pb.redirectErrorStream(true);
+        Process proc = pb.start();
+        Thread logThread = new Thread(() -> {
+            try (BufferedReader reader = new BufferedReader(
+                    new InputStreamReader(proc.getInputStream()))) {
+                String line;
+                while ((line = reader.readLine()) != null)
+                    Log.d("ProotManager", "media-overlay: " + line);
+            } catch (IOException ignored) {}
+        }, "media-overlay-log");
+        logThread.start();
+
+        try (InputStream input = ctx.getAssets().open("media-overlay.tar.gz");
+             OutputStream output = proc.getOutputStream()) {
+            byte[] buffer = new byte[65536];
+            int count;
+            while ((count = input.read(buffer)) != -1)
+                output.write(buffer, 0, count);
+        }
+        int exit = proc.waitFor();
+        logThread.join();
+        File pipewire = new File(dataDir, "usr/bin/pipewire");
+        File portal = new File(dataDir, "usr/libexec/xdg-desktop-portal");
+        if (exit != 0 || !pipewire.exists() || !portal.exists())
+            throw new RuntimeException("NoBrain media overlay extraction failed: " + exit);
+        marker.getParentFile().mkdirs();
+        try (FileWriter writer = new FileWriter(marker, false)) {
+            writer.write("0.1.4 media-test pipewire camera bridge\n");
+        }
+        Log.i("ProotManager", "0.1.4 media-test overlay installed without replacing user data");
     }
 
     /**
@@ -78,59 +176,107 @@ public class ProotManager {
                     gcc1421, java.nio.file.Paths.get("14.2"));
                 repaired++;
             }
-            if (java.nio.file.Files.exists(marker)
-                    && java.nio.file.Files.exists(lib64.resolve("libc.so.6"))
-                    && java.nio.file.Files.exists(acl)
-                    && java.nio.file.Files.exists(python3)
-                    && java.nio.file.Files.exists(cc)
-                    && java.nio.file.Files.exists(gcc1421.resolve("cc1"))) {
+            boolean runtimeReady = java.nio.file.Files.exists(lib64.resolve("libc.so.6"))
+                && java.nio.file.Files.exists(acl);
+            if (java.nio.file.Files.exists(marker) && runtimeReady) {
                 return true;
             }
 
-            int unresolved = 0;
-            try (java.util.stream.Stream<java.nio.file.Path> paths =
-                    java.nio.file.Files.walk(root)) {
-                java.util.Iterator<java.nio.file.Path> iterator = paths.iterator();
-                while (iterator.hasNext()) {
-                    java.nio.file.Path link = iterator.next();
-                    if (!java.nio.file.Files.isSymbolicLink(link)) continue;
-                    java.nio.file.Path target = java.nio.file.Files.readSymbolicLink(link);
-                    String value = target.toString();
-                    if (!value.endsWith("0001")) continue;
-
-                    java.nio.file.Path corrected = java.nio.file.Paths.get(
-                        value.substring(0, value.length() - 4));
-                    java.nio.file.Path resolved = corrected.isAbsolute()
-                        ? root.resolve(corrected.toString().substring(1))
-                        : link.getParent().resolve(corrected).normalize();
-                    if (!java.nio.file.Files.exists(resolved,
-                            java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
-                        unresolved++;
-                        continue;
+            final int[] walkCounts = new int[]{0, 0}; // repaired, unresolved
+            java.nio.file.Files.walkFileTree(root,
+                new java.nio.file.SimpleFileVisitor<java.nio.file.Path>() {
+                    @Override
+                    public java.nio.file.FileVisitResult preVisitDirectory(
+                            java.nio.file.Path dir,
+                            java.nio.file.attribute.BasicFileAttributes attrs) {
+                        java.nio.file.Path relative = root.relativize(dir);
+                        if (relative.getNameCount() == 1) {
+                            String name = relative.toString();
+                            if (name.equals("proc") || name.equals("sys")
+                                    || name.equals("dev") || name.equals("system")
+                                    || name.equals("apex") || name.equals("data")
+                                    || name.equals("storage")) {
+                                return java.nio.file.FileVisitResult.SKIP_SUBTREE;
+                            }
+                        }
+                        return java.nio.file.FileVisitResult.CONTINUE;
                     }
-                    java.nio.file.Files.delete(link);
-                    java.nio.file.Files.createSymbolicLink(link, corrected);
-                    repaired++;
-                }
-            }
 
-            if (!java.nio.file.Files.exists(lib64.resolve("libc.so.6"))
-                    || !java.nio.file.Files.exists(acl)
-                    || !java.nio.file.Files.exists(python3)
-                    || !java.nio.file.Files.exists(cc)
-                    || !java.nio.file.Files.exists(gcc1421.resolve("cc1"))) {
-                Log.e("ProotManager", "essential runtime links remain broken");
+                    @Override
+                    public java.nio.file.FileVisitResult visitFile(
+                            java.nio.file.Path link,
+                            java.nio.file.attribute.BasicFileAttributes attrs)
+                            throws IOException {
+                        if (!attrs.isSymbolicLink())
+                            return java.nio.file.FileVisitResult.CONTINUE;
+                        java.nio.file.Path target = java.nio.file.Files.readSymbolicLink(link);
+                        String value = target.toString();
+                        if (!value.endsWith("0001"))
+                            return java.nio.file.FileVisitResult.CONTINUE;
+
+                        java.nio.file.Path corrected = java.nio.file.Paths.get(
+                            value.substring(0, value.length() - 4));
+                        java.nio.file.Path resolved = corrected.isAbsolute()
+                            ? root.resolve(corrected.toString().substring(1))
+                            : link.getParent().resolve(corrected).normalize();
+                        if (!java.nio.file.Files.exists(resolved,
+                                java.nio.file.LinkOption.NOFOLLOW_LINKS)) {
+                            walkCounts[1]++;
+                            return java.nio.file.FileVisitResult.CONTINUE;
+                        }
+                        java.nio.file.Files.delete(link);
+                        java.nio.file.Files.createSymbolicLink(link, corrected);
+                        walkCounts[0]++;
+                        return java.nio.file.FileVisitResult.CONTINUE;
+                    }
+
+                    @Override
+                    public java.nio.file.FileVisitResult visitFileFailed(
+                            java.nio.file.Path file, IOException error) {
+                        Log.w("ProotManager", "skipping unreadable rootfs path "
+                            + file + ": " + error.getMessage());
+                        return java.nio.file.FileVisitResult.CONTINUE;
+                    }
+                });
+            repaired += walkCounts[0];
+            int unresolved = walkCounts[1];
+
+            boolean libcReady = java.nio.file.Files.exists(lib64.resolve("libc.so.6"));
+            boolean aclReady = java.nio.file.Files.exists(acl);
+            boolean pythonReady = java.nio.file.Files.exists(python3);
+            boolean ccReady = java.nio.file.Files.exists(cc);
+            boolean gccReady = java.nio.file.Files.exists(gcc1421.resolve("cc1"));
+            String diagnostic = "libc=" + libcReady + " acl=" + aclReady
+                + " python3=" + pythonReady + " cc=" + ccReady
+                + " gcc-cc1=" + gccReady + " repaired=" + repaired
+                + " unresolved=" + unresolved;
+            writeRootfsRepairDiagnostic(diagnostic);
+            if (!libcReady || !aclReady) {
+                Log.e("ProotManager", "boot-critical runtime links remain broken: "
+                    + diagnostic);
                 return false;
             }
             java.nio.file.Files.write(marker,
                 ("repaired=" + repaired + " unresolved=" + unresolved + "\n").getBytes());
+            if (!pythonReady || !ccReady || !gccReady) {
+                Log.w("ProotManager", "optional toolchain links need guest repair: "
+                    + diagnostic);
+            }
             Log.i("ProotManager", "repaired corrupted symlinks=" + repaired
                 + " unresolved=" + unresolved);
             return true;
         } catch (Exception e) {
             Log.e("ProotManager", "failed to repair rootfs symlinks: " + e.getMessage());
+            writeRootfsRepairDiagnostic("exception=" + e);
             return false;
         }
+    }
+
+    private static void writeRootfsRepairDiagnostic(String message) {
+        try (FileWriter fw = new FileWriter(
+                new File("/sdcard/Download/nobrain-rootfs-repair.log"), false)) {
+            fw.write(new java.util.Date() + " " + message + "\n");
+        } catch (Exception ignored) {}
     }
 
     private static void writeRootfsVersion(Context ctx) {
@@ -335,6 +481,17 @@ public class ProotManager {
     }
 
     private static String resolveSdcardSource(Context ctx, File dataDir) {
+        // Android 10 introduced scoped storage but still supports the legacy
+        // shared-storage model for applications that declare
+        // requestLegacyExternalStorage. Use the real Android storage root once
+        // WRITE_EXTERNAL_STORAGE has been granted; otherwise retain the
+        // app-owned fallback so Linux can still start after a denied prompt.
+        if (android.os.Build.VERSION.SDK_INT <= android.os.Build.VERSION_CODES.Q
+                && ctx.checkSelfPermission(
+                    android.Manifest.permission.WRITE_EXTERNAL_STORAGE)
+                    == android.content.pm.PackageManager.PERMISSION_GRANTED) {
+            return "/storage/emulated/0";
+        }
         if (android.os.Build.VERSION.SDK_INT >= 30
                 && android.os.Environment.isExternalStorageManager()) {
             return "/storage/emulated/0";
@@ -391,7 +548,12 @@ public class ProotManager {
         args.add("--mount=" + fakeUptime.getAbsolutePath() + ":/proc/uptime");
         args.add("--mount=" + fakeLoadavg.getAbsolutePath() + ":/proc/loadavg");
         args.add("--mount=" + fakeVersion.getAbsolutePath() + ":/proc/version");
-        args.add("--sysvipc");
+        // The PRoot SysV IPC extension re-executes libexec_proot.so as a
+        // helper. Some stock Android kernels (including the Sony API 29 test
+        // device) allow ordinary child processes but deny that helper exec,
+        // which makes GTK portal backends abort with SIGTRAP. Passing IPC
+        // syscalls through to the Android kernel avoids the broken helper and
+        // keeps X11/GTK clients functional.
         args.add("-L");
         args.add("--link2symlink");
         args.add("/bin/bash");

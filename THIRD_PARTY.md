@@ -10,6 +10,8 @@ source projects. Each component keeps its upstream license.
 | PRoot | Rootless Linux process environment | https://github.com/tiny-computer/proot-termux | GPL-2.0-or-later |
 | Void Linux packages | ARM64 guest userspace | https://github.com/void-linux/void-packages | Per package |
 | PulseAudio | Android/Linux audio bridge | https://gitlab.freedesktop.org/pulseaudio/pulseaudio | GPL-2.0-or-later and LGPL-2.1-or-later |
+| PipeWire | Guest camera source and media graph | https://gitlab.freedesktop.org/pipewire/pipewire | MIT and LGPL-2.1-or-later |
+| xdg-desktop-portal | Guest desktop media portal | https://github.com/flatpak/xdg-desktop-portal | LGPL-2.1-or-later |
 | BusyBox | Android-side utility binary | https://busybox.net/ | GPL-2.0-only |
 | VirGLRenderer | Optional graphics path | https://gitlab.freedesktop.org/virgl/virglrenderer | MIT |
 | GNU tar | Rootfs archive extraction | https://www.gnu.org/software/tar/ | GPL-3.0-or-later |

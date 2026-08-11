@@ -4,12 +4,21 @@ set -euo pipefail
 SCRIPT_DIR=$(cd "$(dirname "$0")" && pwd)
 SCRIPT=$SCRIPT_DIR/nobrain-ssh-access
 
+grep -q 'The private bootstrap may survive while authorized_keys was replaced' "$SCRIPT" \
+    || { echo "bootstrap/authorized_keys resync guard missing" >&2; exit 1; }
+
 sh -n "$SCRIPT"
 
 grep -q '^CONFIG_DIR=/root/.config/nobrain/ssh$' "$SCRIPT"
 grep -q '^CONFIG=\$CONFIG_DIR/sshd_config$' "$SCRIPT"
 grep -q '^MODE=\$CONFIG_DIR/mode$' "$SCRIPT"
 grep -q '^AUTH=\$AUTH_DIR/nobrain$' "$SCRIPT"
+grep -q 'chmod 755 "$AUTH_DIR"' "$SCRIPT"
+grep -q 'chmod 644 "$AUTH"' "$SCRIPT"
+if grep -q 'chmod 700 "$KEY_DIR" "$AUTH_DIR" "$CONFIG_DIR"' "$SCRIPT"; then
+    echo 'authorized_keys directory must remain traversable under PRoot' >&2
+    exit 1
+fi
 grep -q "printf '1. Key (secure, recommended)" "$SCRIPT"
 grep -q "printf '2. Password" "$SCRIPT"
 grep -q "printf '3. Custom" "$SCRIPT"

@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="../../releases/tag/v0.1.4">Download the APK</a> ·
+  <a href="../../releases/tag/v0.1.4-build185">Download the APK</a> ·
   <a href="#installation">Installation</a> ·
   <a href="../../issues">Report a problem</a>
 </p>
@@ -34,21 +34,21 @@ rooting the device.
 
 ## Download NoBrain Linux
 
-The current public build is the **v0.1.4 prerelease (runtime Build 161)**:
+The current public build is **NoBrain Linux 0.1.4 Build 185**:
 
-**[Download `nobrain-linux-0.1.4.apk` from Releases](../../releases/tag/v0.1.4)**
+**[Download `nobrain-linux-0.1.4-build185.apk` from Releases](../../releases/tag/v0.1.4-build185)**
 
 Do not download GitHub's automatically generated source ZIP when you want to
 install the app.
 
 ```text
-SHA-256: a371693b41fb394d8fc628da2570ab50d8c6be5eb23d317eb61f54ed7713f154
+SHA-256: 3d64af3d05faf5fdbeae64a89bf99e1a4b186787f68c579cd0c59136c1fb09bf
 ```
 
 NoBrain is an experimental personal project, not a production-ready Android
 distribution. It has been tested primarily on a **Nubia Neo 5G running Android
-13** and a **Huawei MatePad 11.5 (2024)**. Other ARM64 devices need broader
-testing.
+13**, a **Huawei MatePad 11.5 (2024)**, and a **Sony SOV37 running Android
+10**. Other ARM64 devices need broader testing.
 
 Before installing, make sure the device is ARM64 (`arm64-v8a`), runs Android 9
 or newer, has about 2 GB free for installation and first startup, and can reach
@@ -63,6 +63,9 @@ Linux applications and package updates.
 - Work with Linux tools including **Python, GCC, Git, and OpenSSH**.
 - Use a physical mouse and keyboard, the Android virtual keyboard, clipboard
   sharing, resize/scaling controls, and Android-hosted storage integration.
+- Use the Android front camera from Linux applications through the local
+  PipeWire/WebRTC bridge, with portrait correction and a mirrored selfie
+  preview in the standalone camera app.
 - Manage apps, pins, scaling, storage, SSH access, and shutdown from the
   NoBrain menu.
 - Optionally install additional applications such as Chromium and WPS Office.
@@ -74,11 +77,11 @@ stack. No brain required; curiosity recommended.
 
 ## Installation
 
-1. Download the APK from the [v0.1.4 release](../../releases/tag/v0.1.4).
+1. Download the APK from the [Build 185 release](../../releases/tag/v0.1.4-build185).
 2. Allow APK installation from your browser or file manager when Android asks.
 3. Install and open NoBrain Linux.
-4. Grant **All files access** when Android opens the app-specific settings page;
-   this enables the visible `Download/NoBrain-SSH` exchange folder.
+4. Grant the requested camera, microphone, and storage permissions. On Android
+   10, the Linux shortcut `~/sdcard` maps to Android shared storage.
 5. Keep the app open until the status says **Desktop ready**.
 
 You do not need root, and ADB is not required after installation. Android 12+
@@ -164,8 +167,8 @@ creator is [@dwi.dot.yogi on Instagram](https://www.instagram.com/dwi.dot.yogi/)
 ## Build and development
 
 The repository intentionally excludes APK files, signing keys, Microsoft fonts,
-the compressed rootfs, generated reports, account data, and private development
-notes. Start with [docs/BUILDING.md](docs/BUILDING.md) for the public build
+the compressed rootfs/media overlay, generated reports, account data, and
+private development notes. Start with [docs/BUILDING.md](docs/BUILDING.md) for the public build
 path, then see:
 
 ```text
@@ -181,8 +184,8 @@ docs/                    Architecture and build documentation
 ```
 
 - [CHANGELOG.md](CHANGELOG.md) for the project history;
-- [docs/RELEASE_NOTES_0.1.4.md](docs/RELEASE_NOTES_0.1.4.md) for the current
-  release details;
+- [docs/RELEASE_NOTES_BUILD185.md](docs/RELEASE_NOTES_BUILD185.md) for the
+  current checkpoint details;
 - [THIRD_PARTY.md](THIRD_PARTY.md) for bundled components and provenance; and
 - [docs/LICENSING.md](docs/LICENSING.md) for the artifact and corresponding-
   source audit.

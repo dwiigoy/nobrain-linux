@@ -1,0 +1,96 @@
+#!/bin/sh
+set -u
+
+export HOME=/home/nobrain
+export USER=nobrain
+export DISPLAY="${DISPLAY:-127.0.0.1:4}"
+export XDG_RUNTIME_DIR=/tmp/xdg-runtime
+export DBUS_SESSION_BUS_ADDRESS=unix:path=/tmp/nobrain-dbus
+
+mkdir -p "$XDG_RUNTIME_DIR" /home/nobrain/.config
+chmod 700 "$XDG_RUNTIME_DIR" 2>/dev/null || true
+
+pkill -x gst-launch-1.0 2>/dev/null || true
+pkill -f '^/usr/libexec/xdg-desktop-portal($| )' 2>/dev/null || true
+pkill -f '^/usr/libexec/xdg-desktop-portal-gtk($| )' 2>/dev/null || true
+pkill -x wireplumber 2>/dev/null || true
+pkill -x pipewire 2>/dev/null || true
+pkill -f '^dbus-daemon --session --address=unix:path=/tmp/nobrain-dbus($| )' \
+    2>/dev/null || true
+rm -f /tmp/nobrain-dbus
+
+dbus-daemon --session --address="$DBUS_SESSION_BUS_ADDRESS" --fork --nopidfile
+python3 /usr/local/libexec/nobrain-portal-access.py \
+    >/tmp/nobrain-portal-access.log 2>&1 &
+pipewire >/tmp/nobrain-pipewire.log 2>&1 &
+sleep 0.5
+wireplumber >/tmp/nobrain-wireplumber.log 2>&1 &
+sleep 0.5
+/usr/libexec/xdg-desktop-portal-gtk >/tmp/nobrain-portal-gtk.log 2>&1 &
+sleep 0.5
+/usr/libexec/xdg-desktop-portal >/tmp/nobrain-portal.log 2>&1 &
+
+permission_store=org.freedesktop.impl.portal.PermissionStore
+permission_path=/org/freedesktop/impl/portal/PermissionStore
+attempt=0
+while [ "$attempt" -lt 20 ]; do
+    if gdbus call --session --dest "$permission_store" --object-path "$permission_path" \
+            --method org.freedesktop.impl.portal.PermissionStore.SetPermission \
+            devices true camera '' "['yes']" >/dev/null 2>&1; then
+        for app in chromium org.chromium.Chromium firefox org.mozilla.firefox; do
+            gdbus call --session --dest "$permission_store" --object-path "$permission_path" \
+                --method org.freedesktop.impl.portal.PermissionStore.SetPermission \
+                devices true camera "$app" "['yes']" >/dev/null 2>&1 || true
+        done
+        break
+    fi
+    attempt=$((attempt + 1))
+    sleep 0.1
+done
+
+orientation_file=/tmp/nobrain-camera-rotation
+orientation_wait=0
+while [ ! -s "$orientation_file" ] && [ "$orientation_wait" -lt 30 ]; do
+    orientation_wait=$((orientation_wait + 1))
+    sleep 0.1
+done
+camera_flip=$(cat "$orientation_file" 2>/dev/null || printf 'none')
+case "$camera_flip" in
+    clockwise|counterclockwise)
+        camera_width=480
+        camera_height=640
+        ;;
+    rotate-180|none)
+        camera_width=640
+        camera_height=480
+        ;;
+    *)
+        camera_flip=none
+        camera_width=640
+        camera_height=480
+        ;;
+esac
+
+gst-launch-1.0 -q tcpserversrc host=127.0.0.1 port=4715 blocksize=460800 \
+    ! rawvideoparse format=i420 width="$camera_width" height="$camera_height" framerate=15/1 \
+    ! queue leaky=downstream max-size-buffers=1 max-size-bytes=0 max-size-time=0 \
+    ! videoconvert \
+    ! video/x-raw,format=YUY2,width="$camera_width",height="$camera_height",framerate=15/1 \
+    ! pipewiresink mode=provide sync=true async=false client-name=NoBrainCamera \
+        stream-properties='properties,media.class=Video/Source,media.role=Camera,node.name=nobrain_camera,node.description=NoBrain_Camera' \
+    >/tmp/nobrain-camera-pipewire.log 2>&1 &
+
+camera_wait=0
+while [ "$camera_wait" -lt 50 ]; do
+    if pw-cli ls Node 2>/dev/null | grep -q 'NoBrain_Camera'; then
+        printf 'NoBrain_Camera ready after %s checks; flip=%s; output=%sx%s\n' \
+            "$camera_wait" "$camera_flip" "$camera_width" "$camera_height" \
+            > /tmp/nobrain-media-ready.log
+        exit 0
+    fi
+    camera_wait=$((camera_wait + 1))
+    sleep 0.1
+done
+printf 'NoBrain_Camera readiness timeout\n' > /tmp/nobrain-media-ready.log
+
+exit 0

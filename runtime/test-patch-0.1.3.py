@@ -125,9 +125,9 @@ for marker in (
     if marker not in BUILDER:
         raise AssertionError(f"packaged native clipboard guard is missing: {marker}")
 
-# Hidden navbar has zero reserve and all consumers use one state snapshot.
-require(r"return \(_inPip \|\| _hardwareKeyboardPresent\) \? 0",
-        MAIN, "hidden navbar must produce a zero bottom reserve")
+# A hardware keyboard hides the navbar and all consumers use one state snapshot.
+require(r"return _hardwareKeyboardPresent \? 0",
+        MAIN, "hardware keyboard must produce a zero bottom reserve")
 require(r"private void applyBottomReserve\(boolean resizeX\)", MAIN,
         "central bottom-reserve transaction is missing")
 require(r"navBar\.setVisibility\(navbarPx == 0 \? View\.GONE : View\.VISIBLE\)",
