@@ -10,27 +10,32 @@ Build APK using ZIP swap pipeline:
 7. Output: nobrain-unsigned.apk (ready for zipalign+sign)
 """
 import struct, zipfile, hashlib, shutil, os, sys, io, tarfile
+from pathlib import Path
 
-PROJECT_ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+PROJECT_ROOT = Path(__file__).resolve().parents[1]
 BUILD = os.environ.get(
-    "NOBRAIN_BUILD_DIR", os.path.join(PROJECT_ROOT, "android/app/build")
+    "NOBRAIN_BUILD_DIR", str(PROJECT_ROOT / "android" / "app" / "build")
 )
-BASE_APK = os.environ.get("NOBRAIN_BASE_APK", os.path.join(BUILD, "base.apk"))
+BASE_APK = os.environ.get(
+    "NOBRAIN_BASE_APK", str(Path(BUILD) / "base.apk")
+)
 DEX_IN   = f"{BUILD}/dex/classes.dex"
 OUT_APK  = f"{BUILD}/nobrain-unsigned.apk"
 NEW_ROOTFS = os.environ.get(
-    "NOBRAIN_ROOTFS",
-    os.path.join(PROJECT_ROOT, "android/app/src/main/assets/rootfs.tar.gz"),
+    "NOBRAIN_ROOTFS", str(PROJECT_ROOT / "android/app/src/main/assets/rootfs.tar.gz")
 )
 STAGING_ROOTFS = os.environ.get(
-    "NOBRAIN_STAGING_ROOTFS", os.path.join(PROJECT_ROOT, "rootfs/staging")
+    "NOBRAIN_STAGING_ROOTFS", str(PROJECT_ROOT / "rootfs/staging")
 )
 NEW_XLORIE_SO = os.environ.get(
     "NOBRAIN_XLORIE_SO",
-    os.path.join(PROJECT_ROOT, "android/app/src/main/jniLibs/arm64-v8a/libXlorie.so"),
+    str(PROJECT_ROOT / "android/app/src/main/jniLibs/arm64-v8a/libXlorie.so"),
 )
+ICON_SRC = os.environ.get("NOBRAIN_ICON", str(PROJECT_ROOT / "assets/nobrain-icon.png"))
 RUNTIME_ASSETS = {
-    f"assets/{name}": os.path.join(PROJECT_ROOT, "runtime", name)
+    f"assets/{name}": os.path.join(
+        PROJECT_ROOT, "runtime", name
+    )
     for name in (
         "chromium",
         "install-wps",
@@ -38,17 +43,51 @@ RUNTIME_ASSETS = {
         "nobrain-dialog-raise.c",
         "nobrain-ssh-access",
         "nobrain-menu-core",
+        "nobrain-camera",
+        "nobrain-camera.desktop",
+        "nobrain-camera.html",
+        "nobrain-camera.svg",
+        "nobrain-media-start",
+        "nobrain-terminal",
     )
 }
-RUNTIME_ASSETS.update({
-    f"assets/dwm-src/{name}": os.path.join(PROJECT_ROOT, "dwm", name)
-    for name in ("Makefile", "config.mk", "config.h", "drw.c", "drw.h", "dwm.c", "util.c", "util.h")
-})
-NATIVE_LIB_DIR = os.path.dirname(NEW_XLORIE_SO)
-ICON_SRC = os.environ.get(
-    "NOBRAIN_ICON", os.path.join(PROJECT_ROOT, "assets/nobrain-icon.png")
+RUNTIME_ASSETS["assets/media-overlay.tar.gz"] = (
+    os.environ.get(
+        "NOBRAIN_MEDIA_OVERLAY",
+        str(PROJECT_ROOT / "android/app/src/main/assets/media-overlay.tar.gz"),
+    )
 )
-
+# The WebRTC compatibility library is compiled against the guest's glibc and
+# staged separately from the public shell-script sources.
+RUNTIME_ASSETS["assets/nobrain-netlink-compat.so"] = (
+    os.environ.get(
+        "NOBRAIN_NETLINK_COMPAT",
+        str(PROJECT_ROOT / "android/app/src/main/assets/nobrain-netlink-compat.so"),
+    )
+)
+# Build 185 is based on the already installable, signed
+# Build 170 media APK. Preserve its manifest, resources, icons, native
+# libraries, rootfs, and existing runtime assets. The binary manifest is
+# patched narrowly for the media foreground-service declarations; DEX and
+# explicitly selected runtime/media assets are then replaced before resigning.
+REUSE_BASE_SHELL = True
+ACTIVE_RUNTIME_ASSETS = {
+    name: path for name, path in RUNTIME_ASSETS.items()
+    if name in (
+        "assets/chromium",
+        "assets/install-wps",
+        "assets/nobrain-ssh-access",
+        "assets/nobrain-menu-core",
+        "assets/nobrain-camera",
+        "assets/nobrain-camera.desktop",
+        "assets/nobrain-camera.html",
+        "assets/nobrain-camera.svg",
+        "assets/nobrain-media-start",
+        "assets/nobrain-terminal",
+        "assets/nobrain-netlink-compat.so",
+        "assets/media-overlay.tar.gz",
+    )
+}
 # mipmap densities: (dir_suffix, density_dpi, icon_size_px)
 ICON_DENSITIES = [
     ('mdpi',    160,  48),
@@ -77,7 +116,7 @@ _ICON_NEW_VAL = struct.pack('<HBBI', 8, 0, 0x01, MIPMAP_RES_ID)
 
 OLD_PKG = b"com/nobrain/linux"   # 17 bytes
 NEW_PKG = b"com/nobrain/panel"   # 17 bytes — same length, no reoffset needed
-TARGET_VERSION_CODE = 8
+TARGET_VERSION_CODE = 13
 TARGET_VERSION_NAME = "0.1.4"
 assert len(OLD_PKG) == len(NEW_PKG)
 
@@ -152,6 +191,22 @@ def is_forbidden_public_rootfs_path(rel):
     return any("sxmo" in part.lower() for part in normalized.split("/"))
 
 
+def assert_aarch64_elf(path, label):
+    """Reject host-built x86 binaries from ARM64 guest/APK payloads."""
+    try:
+        with open(path, "rb") as handle:
+            header = handle.read(20)
+    except OSError as exc:
+        raise SystemExit(f"architecture gate failed: cannot read {label}: {exc}")
+    if len(header) < 20 or header[:4] != b"\x7fELF" or header[4] != 2:
+        raise SystemExit(f"architecture gate failed: {label} is not ELF64")
+    machine = struct.unpack_from("<H", header, 18)[0]
+    if machine != 183:  # EM_AARCH64
+        raise SystemExit(
+            f"architecture gate failed: {label} has e_machine={machine}, expected AArch64 (183)"
+        )
+
+
 def validate_rootfs_gate():
     """Fail the build if the staging rootfs is missing core repair/toolchain files."""
     print("\n[0] Validating staging rootfs gate")
@@ -186,6 +241,11 @@ def validate_rootfs_gate():
         for rel in forbidden_staging:
             print(f"    - {rel}")
         raise SystemExit("rootfs gate failed; staging contains private or obsolete files")
+    for rel in ("usr/bin/dwm", "usr/bin/gcc", "usr/bin/ld.bfd"):
+        assert_aarch64_elf(os.path.join(STAGING_ROOTFS, rel), f"rootfs/{rel}")
+    assert_aarch64_elf(NEW_XLORIE_SO, "libXlorie.so")
+    assert_aarch64_elf(RUNTIME_ASSETS["assets/nobrain-netlink-compat.so"], "nobrain-netlink-compat.so")
+    print("  OK: ARM64 target ELF architecture guard")
     print("  OK: xbps, gcc/g++, linker, glibc helpers, and cmake are present")
 
     print("[0b] Validating rootfs archive gate")
@@ -534,7 +594,10 @@ def patch_manifest(data: bytes) -> bytes:
             char_len, pos = _read_len16(data, pos)
             strings.append(bytes(data[pos:pos + char_len * 2]).decode('utf-16-le'))
 
-    version_indexes = [i for i, value in enumerate(strings) if value in ("0.1", "0.1.0", TARGET_VERSION_NAME)]
+    version_indexes = [
+        i for i, value in enumerate(strings)
+        if value in ("0.1", "0.1.0", "0.1.4", TARGET_VERSION_NAME)
+    ]
     if len(version_indexes) != 1:
         raise SystemExit(f"Manifest versionName string is ambiguous: {version_indexes}")
     strings[version_indexes[0]] = TARGET_VERSION_NAME
@@ -668,6 +731,237 @@ def patch_manifest(data: bytes) -> bytes:
             break
         elem_scan += csz3
 
+    # The ZIP-swap release path starts from a prelinked base APK, so the
+    # source XML manifest is not used by aapt2 at this stage. Keep the
+    # runtime media permissions in the actual binary AXML as well.
+    media_permissions = [
+        'android.permission.CAMERA',
+        'android.permission.RECORD_AUDIO',
+        'android.permission.FOREGROUND_SERVICE_CAMERA',
+        'android.permission.FOREGROUND_SERVICE_MICROPHONE',
+    ]
+    missing_media = [value for value in media_permissions if value not in strings]
+    if missing_media:
+        strings.extend(missing_media)
+        rebuilt_strings = bytearray()
+        rebuilt_offsets = []
+        for value in strings:
+            rebuilt_offsets.append(len(rebuilt_strings))
+            if is_utf8_val:
+                encoded = value.encode('utf-8')
+                rebuilt_strings += (_write_len8(len(value)) + _write_len8(len(encoded))
+                                    + encoded + b'\0')
+            else:
+                encoded16 = value.encode('utf-16-le')
+                rebuilt_strings += (_write_len16(len(value)) + encoded16 + b'\0\0')
+        while len(rebuilt_strings) % 4:
+            rebuilt_strings.append(0)
+
+        old_pool_size = sp_total_val
+        new_sp_str_start = sp_str_start + (4 * len(missing_media))
+        new_pool_size = new_sp_str_start + len(rebuilt_strings)
+        pool_prefix = bytearray(data[sp_off:abs_str_val])
+        struct.pack_into('<I', pool_prefix, 4, new_pool_size)
+        struct.pack_into('<I', pool_prefix, 8, len(strings))
+        pool_prefix.extend(b'\0' * (4 * len(missing_media)))
+        struct.pack_into('<I', pool_prefix, 20, new_sp_str_start)
+        for i, rel in enumerate(rebuilt_offsets):
+            struct.pack_into('<I', pool_prefix, sp_hdr_sz_val + i * 4, rel)
+        data[sp_off:sp_off + old_pool_size] = pool_prefix + rebuilt_strings
+        sp_total_val = new_pool_size
+        sp_str_start = new_sp_str_start
+        abs_str_val = sp_off + sp_str_start
+        rmap_off_val = sp_off + sp_total_val
+
+        def _pool_index(value):
+            return strings.index(value)
+
+        def _permission_chunks(permission):
+            start = struct.pack(
+                '<HHIIIIIHHHHHH', 0x0102, 16, 56,
+                0, 0xFFFFFFFF, 0xFFFFFFFF, _pool_index('uses-permission'),
+                20, 20, 1, 0, 0, 0
+            )
+            value_idx = _pool_index(permission)
+            attr = struct.pack(
+                '<IIIII', 37, _pool_index('name'), value_idx,
+                0x03000000, value_idx
+            )
+            end = struct.pack(
+                '<HHIIIII', 0x0103, 16, 24,
+                0, 0xFFFFFFFF, 0xFFFFFFFF, _pool_index('uses-permission')
+            )
+            return start + attr + end
+
+        # Insert before <application>. Android's package parser expects
+        # uses-permission declarations in the manifest declaration section;
+        # placing them after the application block can make them disappear
+        # from the Settings permission screen on some Android builds.
+        xml_scan = rmap_off_val + rmap_total_val
+        insert_at = None
+        while xml_scan < len(data) - 8:
+            chunk_type, _, chunk_size = struct.unpack_from('<HHI', data, xml_scan)
+            if chunk_type == 0x0102:
+                name_index = struct.unpack_from('<I', data, xml_scan + 20)[0]
+                if 0 <= name_index < len(strings) and strings[name_index] == 'manifest':
+                    # The first START_TAG is <manifest>; insert before the
+                    # first START_TAG named <application> instead.
+                    pass
+                elif 0 <= name_index < len(strings) and strings[name_index] == 'application':
+                    insert_at = xml_scan
+                    break
+            if chunk_size == 0:
+                break
+            xml_scan += chunk_size
+        if insert_at is None:
+            raise SystemExit('Manifest closing tag not found while adding media permissions')
+        chunks = b''.join(_permission_chunks(value) for value in missing_media)
+        data[insert_at:insert_at] = chunks
+        struct.pack_into('<I', data, 4, len(data))
+        print('  Manifest: added ' + ', '.join(missing_media))
+
+    # Android 10 only exposes the real shared-storage root to a targetSdk 29+
+    # application when requestLegacyExternalStorage is present on the actual
+    # binary <application> element. This release path reuses a prelinked base
+    # manifest, so declaring the flag in source XML is not sufficient: extend
+    # the binary AXML string/resource maps and add the boolean attribute here.
+    legacy_attr_name = 'requestLegacyExternalStorage'
+    legacy_attr_rid = 0x01010603
+    if legacy_attr_name not in strings:
+        strings.append(legacy_attr_name)
+        rebuilt_strings = bytearray()
+        rebuilt_offsets = []
+        for value in strings:
+            rebuilt_offsets.append(len(rebuilt_strings))
+            if is_utf8_val:
+                encoded = value.encode('utf-8')
+                rebuilt_strings += (_write_len8(len(value)) + _write_len8(len(encoded))
+                                    + encoded + b'\0')
+            else:
+                encoded16 = value.encode('utf-16-le')
+                rebuilt_strings += (_write_len16(len(value)) + encoded16 + b'\0\0')
+        while len(rebuilt_strings) % 4:
+            rebuilt_strings.append(0)
+
+        old_pool_size = sp_total_val
+        new_sp_str_start = sp_str_start + 4
+        new_pool_size = new_sp_str_start + len(rebuilt_strings)
+        pool_prefix = bytearray(data[sp_off:abs_str_val])
+        struct.pack_into('<I', pool_prefix, 4, new_pool_size)
+        struct.pack_into('<I', pool_prefix, 8, len(strings))
+        pool_prefix.extend(b'\0' * 4)
+        struct.pack_into('<I', pool_prefix, 20, new_sp_str_start)
+        for i, rel in enumerate(rebuilt_offsets):
+            struct.pack_into('<I', pool_prefix, sp_hdr_sz_val + i * 4, rel)
+        data[sp_off:sp_off + old_pool_size] = pool_prefix + rebuilt_strings
+        sp_total_val = new_pool_size
+        sp_str_start = new_sp_str_start
+        abs_str_val = sp_off + sp_str_start
+        rmap_off_val = sp_off + sp_total_val
+
+    # Resource-map entries correspond positionally to string-pool indexes.
+    # Extend through the appended attribute name; appended permission-value
+    # strings deliberately receive RID zero.
+    rmap_hdr_sz_val = struct.unpack_from('<H', data, rmap_off_val + 2)[0]
+    rmap_total_val = struct.unpack_from('<I', data, rmap_off_val + 4)[0]
+    rmap_entries = (rmap_total_val - rmap_hdr_sz_val) // 4
+    if rmap_entries < len(strings):
+        extension = b'\0' * ((len(strings) - rmap_entries) * 4)
+        data[rmap_off_val + rmap_total_val:rmap_off_val + rmap_total_val] = extension
+        rmap_total_val += len(extension)
+        struct.pack_into('<I', data, rmap_off_val + 4, rmap_total_val)
+        struct.pack_into('<I', data, 4, len(data))
+    legacy_attr_index = strings.index(legacy_attr_name)
+    struct.pack_into('<I', data,
+                     rmap_off_val + rmap_hdr_sz_val + legacy_attr_index * 4,
+                     legacy_attr_rid)
+
+    legacy_scan = rmap_off_val + rmap_total_val
+    legacy_attr_added = False
+    while legacy_scan < len(data) - 8:
+        chunk_type, _, chunk_size = struct.unpack_from('<HHI', data, legacy_scan)
+        if chunk_type == 0x0102:
+            element_name_index = struct.unpack_from('<I', data, legacy_scan + 20)[0]
+            if (0 <= element_name_index < len(strings)
+                    and strings[element_name_index] == 'application'):
+                attr_start, attr_size, attr_count = struct.unpack_from(
+                    '<HHH', data, legacy_scan + 24)
+                attr_base = legacy_scan + 16 + attr_start
+                existing_names = []
+                for i in range(attr_count):
+                    attr_pos = attr_base + i * attr_size
+                    attr_name_index = struct.unpack_from('<I', data, attr_pos + 4)[0]
+                    if 0 <= attr_name_index < len(strings):
+                        existing_names.append(strings[attr_name_index])
+                if legacy_attr_name not in existing_names:
+                    insert_pos = attr_base + attr_count * attr_size
+                    legacy_attr = struct.pack(
+                        '<IIIII', 37, legacy_attr_index, 0xFFFFFFFF,
+                        0x12000008, 0xFFFFFFFF)
+                    if len(legacy_attr) != attr_size:
+                        raise SystemExit('Unexpected binary manifest attribute size')
+                    data[insert_pos:insert_pos] = legacy_attr
+                    struct.pack_into('<I', data, legacy_scan + 4, chunk_size + attr_size)
+                    struct.pack_into('<H', data, legacy_scan + 28, attr_count + 1)
+                    struct.pack_into('<I', data, 4, len(data))
+                    print('  Manifest: application requestLegacyExternalStorage=true')
+                else:
+                    print('  Manifest: application requestLegacyExternalStorage already present')
+                legacy_attr_added = True
+                break
+        if chunk_size == 0:
+            break
+        legacy_scan += chunk_size
+    if not legacy_attr_added:
+        raise SystemExit('Manifest application element not found for legacy storage flag')
+
+    # Build 170 declares PocketService as dataSync only. Android 14 checks
+    # that the service's manifest type covers every type passed to
+    # startForeground(), so enable dataSync|camera|microphone (0xC1) in the
+    # actual binary AXML used by the ZIP-swap build.
+    service_scan = rmap_off_val + rmap_total_val
+    service_type_patched = False
+    while service_scan < len(data) - 8:
+        chunk_type, _, chunk_size = struct.unpack_from('<HHI', data, service_scan)
+        if chunk_type == 0x0102:
+            element_name_index = struct.unpack_from('<I', data, service_scan + 20)[0]
+            if (0 <= element_name_index < len(strings)
+                    and strings[element_name_index] == 'service'):
+                attr_start, attr_size, attr_count = struct.unpack_from(
+                    '<HHH', data, service_scan + 24)
+                attr_base = service_scan + 16 + attr_start
+                service_name = None
+                foreground_attr = None
+                for i in range(attr_count):
+                    attr_pos = attr_base + i * attr_size
+                    attr_name_index = struct.unpack_from('<I', data, attr_pos + 4)[0]
+                    attr_name = (strings[attr_name_index]
+                                 if 0 <= attr_name_index < len(strings) else '')
+                    raw_index = struct.unpack_from('<I', data, attr_pos + 8)[0]
+                    typed_index = struct.unpack_from('<I', data, attr_pos + 16)[0]
+                    if attr_name == 'name':
+                        value_index = raw_index if raw_index != 0xFFFFFFFF else typed_index
+                        if 0 <= value_index < len(strings):
+                            service_name = strings[value_index]
+                    elif attr_name == 'foregroundServiceType':
+                        foreground_attr = attr_pos
+                if service_name in ('.PocketService',
+                                    'com.nobrain.linux.PocketService',
+                                    'com.nobrain.panel.PocketService'):
+                    if foreground_attr is None:
+                        raise SystemExit('PocketService foregroundServiceType attribute missing')
+                    old_type = struct.unpack_from('<I', data, foreground_attr + 16)[0]
+                    struct.pack_into('<I', data, foreground_attr + 16, 0xC1)
+                    print(f'  Manifest: PocketService foregroundServiceType '
+                          f'0x{old_type:x} -> 0xc1')
+                    service_type_patched = True
+                    break
+        if chunk_size == 0:
+            break
+        service_scan += chunk_size
+    if not service_type_patched:
+        raise SystemExit('PocketService service element not found in manifest')
+
     return bytes(data)
 
 
@@ -685,7 +979,7 @@ def main():
 
     # 2. Generate icon PNGs
     print(f"\n[2] Generating launcher icons from: {ICON_SRC}")
-    icon_pngs = generate_icons()
+    icon_pngs = {} if REUSE_BASE_SHELL else generate_icons()
     if icon_pngs:
         for dname, _, size in ICON_DENSITIES:
             print(f"  {dname}: {size}x{size}px ({len(icon_pngs[dname])} bytes)")
@@ -696,7 +990,7 @@ def main():
     print(f"\n[3] Rebuilding resources.arsc")
     with zipfile.ZipFile(BASE_APK, 'r') as z:
         orig_arsc = z.read('resources.arsc')
-    new_arsc = build_arsc(orig_arsc)
+    new_arsc = orig_arsc if REUSE_BASE_SHELL else build_arsc(orig_arsc)
     print(f"  resources.arsc: {len(orig_arsc)} -> {len(new_arsc)} bytes")
     print(f"  Splash screen: statusBarColor->windowSplashScreenBackground=#1a1a2e")
     print(f"  Splash screen: navBarColor->windowSplashScreenIconBackgroundColor=#1a1a2e")
@@ -709,7 +1003,15 @@ def main():
 
         with zipfile.ZipFile(OUT_APK, 'w', allowZip64=True) as zout:
             for name in names:
-                if name in RUNTIME_ASSETS:
+                if (name in ACTIVE_RUNTIME_ASSETS
+                        or (not REUSE_BASE_SHELL and name in (
+                            'lib/arm64-v8a/libexec_virgl_test_server.so',
+                            'lib/arm64-v8a/libvirglrenderer.so',
+                            'lib/arm64-v8a/libepoxy.so',
+                        ))
+                        or (not REUSE_BASE_SHELL
+                            and name.startswith(('res/mipmap-', 'res/drawable-'))
+                            and name.endswith('/ic_launcher.png'))):
                     continue
                 if name == 'classes.dex':
                     zout.writestr('classes.dex', dex_patched,
@@ -725,14 +1027,16 @@ def main():
                     zout.writestr(name, new_arsc,
                                   compress_type=zipfile.ZIP_STORED)
                     print(f"  REPLACED resources.arsc")
-                elif name == 'assets/rootfs.tar.gz' and os.path.exists(NEW_ROOTFS):
+                elif (not REUSE_BASE_SHELL and name == 'assets/rootfs.tar.gz'
+                      and os.path.exists(NEW_ROOTFS)):
                     with open(NEW_ROOTFS, 'rb') as f:
                         new_rootfs = f.read()
                     info = zin.getinfo(name)
                     info.compress_type = zipfile.ZIP_STORED
                     zout.writestr(info, new_rootfs)
                     print(f"  REPLACED assets/rootfs.tar.gz ({len(new_rootfs)} bytes)")
-                elif name == 'lib/arm64-v8a/libXlorie.so' and os.path.exists(NEW_XLORIE_SO):
+                elif (not REUSE_BASE_SHELL and name == 'lib/arm64-v8a/libXlorie.so'
+                      and os.path.exists(NEW_XLORIE_SO)):
                     with open(NEW_XLORIE_SO, 'rb') as f:
                         new_so = harden_xlorie_clipboard(f.read())
                     info = zin.getinfo(name)
@@ -743,7 +1047,7 @@ def main():
                     data = zin.read(name)
                     zout.writestr(info, data)
 
-            for asset_name, source_path in RUNTIME_ASSETS.items():
+            for asset_name, source_path in ACTIVE_RUNTIME_ASSETS.items():
                 with open(source_path, 'rb') as runtime_file:
                     runtime_data = runtime_file.read()
                 zout.writestr(asset_name, runtime_data,
@@ -751,12 +1055,14 @@ def main():
                 print(f"  ADDED    {asset_name} ({len(runtime_data)} bytes)")
 
             # Add virgl native libs (new entries, not in base APK)
-            for virgl_lib in [
+            for virgl_lib in ([] if REUSE_BASE_SHELL else [
                 "libexec_virgl_test_server.so",
                 "libvirglrenderer.so",
                 "libepoxy.so",
-            ]:
-                virgl_so = os.path.join(NATIVE_LIB_DIR, virgl_lib)
+            ]):
+                virgl_so = os.path.join(
+                    PROJECT_ROOT, "android", "app", "src", "main", "jniLibs", "arm64-v8a", virgl_lib
+                )
                 if os.path.exists(virgl_so):
                     with open(virgl_so, 'rb') as f:
                         virgl_data = f.read()

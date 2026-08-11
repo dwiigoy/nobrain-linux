@@ -1,5 +1,22 @@
 # Changelog
 
+## 0.1.4 Build 185 - 2026-08-12
+
+- Restored the intended 96-DPI baseline at 100% Screen Scaling while keeping
+  smaller percentages as progressively larger Linux UI zoom.
+- Added Android camera and microphone foreground-service integration, a bounded
+  PipeWire camera pipeline, portal support, and an English standalone camera.
+- Corrected Sony front-camera sensor orientation to portrait and mirrored only
+  the live selfie preview; saved photos, recordings, and WebRTC remain normal.
+- Added Android 10 legacy shared-storage mounting with `~/sdcard` pointing to
+  Android shared storage.
+- Hardened fresh-install SSH access, WPS launcher modes, timezone propagation,
+  package metadata repair, input focus, key releases, clipboard handling, and
+  session persistence.
+- Validated the checkpoint on Sony Android 10 with system update, WPS, PCManFM,
+  SSH, storage, rotation, clipboard, screen-off resume, state retention, photo,
+  and video tests.
+
 ## 0.1.3 - 2026-07-29
 
 - Removed redundant DWM menu and terminal shortcuts. `Alt+P` opens the menu,

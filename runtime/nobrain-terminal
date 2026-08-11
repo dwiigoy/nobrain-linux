@@ -1,27 +1,49 @@
 #!/bin/sh
-_fs=$(python3 -c "
+# DWM is fixed-size chrome, but terminals follow Screen Scaling exactly once.
+# Use a pixel size derived from nobrain-scale so stale/global Xft.dpi cannot
+# multiply the terminal font a second time.
+_terminal_px=$(python3 -c "
 import os
 f='/root/.config/nobrain-scale'
 try:
-    v=float(open(f).read().strip() or 100) if os.path.exists(f) else 100
-    if v <= 4:
-        v = 100
-    print(max(8, min(22, int(round(10 * v / 100.0)))))
+    zoom=float(open(f).read().strip() or 100) if os.path.exists(f) else 100
+    if zoom <= 4:
+        zoom = 100
+    print(max(10, min(39, int(round(13 * zoom / 100.0)))))
 except:
-    print(10)
-" 2>/dev/null || echo 10)
-_stpx=$(python3 -c "
-import os
-f='/root/.config/nobrain-scale'
-try:
-    v=float(open(f).read().strip() or 0) if os.path.exists(f) else 0
-    dpi=int(96*v/100) if v>4 else 96
-    print(int(14*dpi/72))
-except:
-    print(18)
-" 2>/dev/null || echo 18)
+    print(13)
+" 2>/dev/null || echo 13)
 
 if command -v xterm >/dev/null 2>&1; then
+    # xcompmgr provides compositing, but XTerm still needs an opacity property.
+    # Snapshot the existing XTerm IDs, then let the short helper target only
+    # the new ID created by this launcher. PID matching is unreliable across
+    # the Android/PRoot boundary.
+    if command -v transset >/dev/null 2>&1 \
+            && command -v xdotool >/dev/null 2>&1; then
+        _opacity_before=/tmp/nobrain-xterm-opacity.$$
+        DISPLAY=${DISPLAY:-127.0.0.1:4} \
+            xdotool search --class XTerm > "$_opacity_before" 2>/dev/null \
+            || : > "$_opacity_before"
+        (
+            _opacity_wait=0
+            while [ "$_opacity_wait" -lt 100 ]; do
+                for _xterm_window in $(DISPLAY=${DISPLAY:-127.0.0.1:4} \
+                        xdotool search --class XTerm 2>/dev/null); do
+                    grep -qx "$_xterm_window" "$_opacity_before" && continue
+                    DISPLAY=${DISPLAY:-127.0.0.1:4} \
+                        transset -i "$_xterm_window" \
+                        "${NOBRAIN_TERMINAL_OPACITY:-0.90}" >/dev/null 2>&1
+                    rm -f "$_opacity_before"
+                    exit 0
+                done
+                _opacity_wait=$((_opacity_wait + 1))
+                sleep 0.05
+            done
+            rm -f "$_opacity_before"
+            exit 0
+        ) &
+    fi
     exec xterm -xrm 'XTerm*VT100.Translations: #override 
     Ctrl Shift <KeyPress>C: select-end(CLIPBOARD, CUT_BUFFER1) 
     Ctrl Shift <KeyPress>V: insert-selection(CLIPBOARD, CUT_BUFFER1) 
@@ -29,9 +51,9 @@ if command -v xterm >/dev/null 2>&1; then
     Alt <KeyPress>V: insert-selection(CLIPBOARD, CUT_BUFFER1) 
     Ctrl Alt <KeyPress>C: select-end(CLIPBOARD, CUT_BUFFER1) 
     Ctrl Alt <KeyPress>V: insert-selection(CLIPBOARD, CUT_BUFFER1)' -T Terminal \
-        -fa "DejaVu Sans Mono" -fs "$_fs" \
+        -fa "DejaVu Sans Mono:pixelsize=${_terminal_px}" \
         -bg "#101418" -fg "#e8edf2" -cr "#e8edf2" -bd "#30363d" \
-        -sb -rightbar -sl 50000 -j -s -si -sk -aw "$@"
+        -sl 50000 -j -s -si -sk -aw "$@"
 fi
 
 if command -v tmux >/dev/null 2>&1; then
@@ -44,8 +66,8 @@ set -g mode-keys vi
 bind -n WheelUpPane if -Ft= "#{mouse_any_flag}" "send-keys -M" "copy-mode -e"
 bind -n WheelDownPane if -Ft= "#{mouse_any_flag}" "send-keys -M" "send-keys -M"
 TMUXEOF
-    exec st -f "DejaVu Sans Mono:pixelsize=${_stpx}:antialias=true" \
+    exec st -f "DejaVu Sans Mono:pixelsize=${_terminal_px}:antialias=true" \
         -e tmux -f "$_tmux_conf" new-session
 fi
 
-exec st -f "DejaVu Sans Mono:pixelsize=${_stpx}:antialias=true" "$@"
+exec st -f "DejaVu Sans Mono:pixelsize=${_terminal_px}:antialias=true" "$@"

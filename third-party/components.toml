@@ -1,6 +1,6 @@
 schema = 1
-release = "0.1.3"
-runtime_build = 158
+release = "0.1.4-build185"
+runtime_build = 185
 
 [components.termux-x11]
 name = "Termux:X11 / XLorie"
@@ -156,6 +156,24 @@ source = "https://github.com/cdemoulins/pamixer"
 recipe = "https://github.com/void-linux/void-packages/tree/master/srcpkgs/pamixer"
 provenance = "verified-package"
 note = "Byte-identical to /usr/bin/pamixer in the Build 144 rootfs."
+
+[components.nobrain-netlink-compat]
+name = "NoBrain netlink compatibility library"
+version = "Build 185"
+license = "GPL-3.0-only"
+source = "native/nobrain-netlink-compat"
+recipe = "native/nobrain-netlink-compat/README.md"
+provenance = "source-identified"
+note = "The accepted ARM64 glibc object hash is recorded by the source README and Build185 notes."
+
+[components.media-overlay]
+name = "Void Linux media overlay"
+version = "Build 185 snapshot"
+license = "per-package"
+source = "rootfs/media-overlay-build185-files.txt"
+recipe = "rootfs/MEDIA_OVERLAY_BUILD185.md"
+provenance = "unresolved"
+note = "The complete archive path manifest and hash are public, but the exact per-package snapshot and clean construction script remain incomplete."
 
 [components.websockify]
 name = "websockify"

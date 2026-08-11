@@ -1,0 +1,131 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>NoBrain Camera</title>
+  <style>
+    :root { color-scheme: dark; font-family: "DejaVu Sans", sans-serif; background: #111716; color: #f4f2e8; }
+    * { box-sizing: border-box; }
+    body { margin: 0; min-height: 100vh; display: grid; grid-template-rows: 1fr auto; background: radial-gradient(circle at 80% 10%, #285044, transparent 42%), #111716; }
+    main { display: grid; place-items: center; padding: 20px; min-height: 0; }
+    .stage { position: relative; width: min(100%, 960px); aspect-ratio: 4/3; overflow: hidden; border: 1px solid #53645e; border-radius: 16px; background: #070909; box-shadow: 0 20px 64px #0009; }
+    video { width: 100%; height: 100%; object-fit: contain; }
+    #preview { transform: scaleX(-1); }
+    .status { position: absolute; left: 14px; top: 14px; padding: 8px 12px; border-radius: 999px; background: #101413dc; font-size: 14px; }
+    .status.recording::before { content: ""; display: inline-block; width: 9px; height: 9px; margin-right: 8px; border-radius: 50%; background: #ff5548; }
+    footer { display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; padding: 14px 20px 20px; }
+    button { min-width: 135px; padding: 12px 16px; border: 0; border-radius: 10px; background: #e4b84c; color: #17140c; font: 700 15px inherit; cursor: pointer; }
+    button.secondary { background: #34423d; color: #f4f2e8; }
+    button.danger { background: #d84c40; color: white; }
+    button:disabled { opacity: .4; cursor: default; }
+  </style>
+</head>
+<body>
+  <main>
+    <section class="stage">
+      <video id="preview" autoplay playsinline muted></video>
+      <div id="status" class="status">Camera not started</div>
+    </section>
+  </main>
+  <footer>
+    <button id="camera">Start Camera</button>
+    <button id="photo" class="secondary" disabled>Take Photo</button>
+    <button id="record" class="secondary" disabled>Start Recording</button>
+    <button id="stop" class="danger" disabled>Stop &amp; Save</button>
+  </footer>
+  <canvas id="canvas" hidden></canvas>
+  <script>
+    const preview = document.querySelector('#preview');
+    const canvas = document.querySelector('#canvas');
+    const status = document.querySelector('#status');
+    const cameraButton = document.querySelector('#camera');
+    const photoButton = document.querySelector('#photo');
+    const recordButton = document.querySelector('#record');
+    const stopButton = document.querySelector('#stop');
+    let stream, recorder, timer, startedAt;
+    let chunks = [];
+
+    const stamp = () => new Date().toISOString().replaceAll(':', '-').replace('T', '_').slice(0, 19);
+    function setStatus(message, recording = false) {
+      status.textContent = message;
+      status.classList.toggle('recording', recording);
+    }
+    function download(blob, name) {
+      const link = document.createElement('a');
+      link.href = URL.createObjectURL(blob);
+      link.download = name;
+      link.click();
+      setTimeout(() => URL.revokeObjectURL(link.href), 30000);
+    }
+    async function startCamera() {
+      cameraButton.disabled = true;
+      setStatus('Requesting camera access...');
+      try {
+        try {
+          stream = await navigator.mediaDevices.getUserMedia({
+            video: { width: { ideal: 640 }, height: { ideal: 480 }, frameRate: { ideal: 15 } },
+            audio: true
+          });
+        } catch (_) {
+          stream = await navigator.mediaDevices.getUserMedia({ video: true, audio: false });
+        }
+        preview.srcObject = stream;
+        await preview.play();
+        photoButton.disabled = false;
+        recordButton.disabled = false;
+        setStatus('Preview active');
+      } catch (error) {
+        cameraButton.disabled = false;
+        setStatus(`Camera failed: ${error.name}`);
+      }
+    }
+    function takePhoto() {
+      const width = preview.videoWidth || 640;
+      const height = preview.videoHeight || 480;
+      canvas.width = width;
+      canvas.height = height;
+      canvas.getContext('2d').drawImage(preview, 0, 0, width, height);
+      canvas.toBlob(blob => {
+        if (!blob) return setStatus('Could not create photo');
+        download(blob, `nobrain-camera-${stamp()}.png`);
+        setStatus(`Photo saved (${Math.round(blob.size / 1024)} KB)`);
+      }, 'image/png');
+    }
+    function startRecording() {
+      const formats = ['video/webm;codecs=vp8,opus', 'video/webm;codecs=vp8', 'video/webm'];
+      const mimeType = formats.find(type => MediaRecorder.isTypeSupported(type));
+      chunks = [];
+      recorder = new MediaRecorder(stream, mimeType ? { mimeType } : undefined);
+      recorder.ondataavailable = event => { if (event.data.size) chunks.push(event.data); };
+      recorder.onstop = saveRecording;
+      recorder.start(1000);
+      startedAt = Date.now();
+      timer = setInterval(() => {
+        const seconds = Math.floor((Date.now() - startedAt) / 1000);
+        setStatus(`Recording ${String(Math.floor(seconds / 60)).padStart(2, '0')}:${String(seconds % 60).padStart(2, '0')}`, true);
+      }, 250);
+      photoButton.disabled = true;
+      recordButton.disabled = true;
+      stopButton.disabled = false;
+    }
+    function stopRecording() {
+      stopButton.disabled = true;
+      clearInterval(timer);
+      recorder.stop();
+    }
+    function saveRecording() {
+      const blob = new Blob(chunks, { type: recorder.mimeType || 'video/webm' });
+      download(blob, `nobrain-camera-${stamp()}.webm`);
+      photoButton.disabled = false;
+      recordButton.disabled = false;
+      setStatus(`Video saved (${(blob.size / 1048576).toFixed(1)} MB)`);
+    }
+    cameraButton.addEventListener('click', startCamera);
+    photoButton.addEventListener('click', takePhoto);
+    recordButton.addEventListener('click', startRecording);
+    stopButton.addEventListener('click', stopRecording);
+    window.addEventListener('beforeunload', () => stream?.getTracks().forEach(track => track.stop()));
+  </script>
+</body>
+</html>

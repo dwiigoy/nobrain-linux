@@ -1,0 +1,8 @@
+[Desktop Entry]
+Type=Application
+Name=NoBrain Camera
+Comment=Preview, photograph, and record with the NoBrain camera bridge
+Exec=nobrain-camera
+Icon=/usr/local/share/nobrain-camera/nobrain-camera.svg
+Terminal=false
+Categories=AudioVideo;Video;Recorder;

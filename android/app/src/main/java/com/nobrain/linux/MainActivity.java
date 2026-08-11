@@ -88,9 +88,11 @@ public class MainActivity extends com.termux.x11.MainActivity {
     private boolean _kbForDwm = false;
     private boolean _lastKbForDwm = false;
     private boolean _hardwareKeyboardPresent = false;
-    private boolean _inPip = false;
+    /** Prefer the current WindowMetrics while the Activity is relaid out. */
+    private boolean _preferWindowMetricsForResize = false;
     private final Handler handler = new Handler(Looper.getMainLooper());
     private Runnable _pendingResizeLayout;
+    private Runnable _pendingDisplayResizeConvergence;
     private boolean xServerStarted = false;   // per-Activity instance flag
     private volatile boolean _dmenuLaunchPending = false;
     private volatile boolean _dmenuShowing = false;
@@ -158,6 +160,18 @@ public class MainActivity extends com.termux.x11.MainActivity {
         root.setBackgroundColor(0xFF000000);
         setContentView(root);
         rootView = root;
+        root.addOnLayoutChangeListener((v, left, top, right, bottom,
+                oldLeft, oldTop, oldRight, oldBottom) -> {
+            int width = right - left;
+            int height = bottom - top;
+            int oldWidth = oldRight - oldLeft;
+            int oldHeight = oldBottom - oldTop;
+            if (width <= 0 || height <= 0
+                    || (width == oldWidth && height == oldHeight)) return;
+            android.util.Log.i("XLorie", "root layout " + oldWidth + "x" + oldHeight
+                + " -> " + width + "x" + height);
+            scheduleDisplayResizeConvergence();
+        });
 
         // Track keyboard visibility dari actual UI (bukan flag manual — tidak bisa desync)
         getWindow().getDecorView().getViewTreeObserver().addOnGlobalLayoutListener(() -> {
@@ -274,23 +288,19 @@ public class MainActivity extends com.termux.x11.MainActivity {
             } catch (Exception ignored) {}
         }
 
-        if (ProotManager.isRootfsExtracted(this)) {
-            showStatus("Starting services...");
-            startServices();
-        } else {
-            showStatus("Extracting rootfs (~2 min first run)...");
-            new Thread(() -> {
-                try {
-                    ProotManager.setupBinaries(this);
-                    ProotManager.extractRootfs(this);
-                    showStatus("Starting services...");
-                    handler.post(this::startServices);
-                } catch (Exception e) {
-                    showStatus("ERROR: " + e.getMessage());
-                    android.util.Log.e("MainActivity", "setup failed: " + e.getMessage());
-                }
-            }).start();
-        }
+        showStatus(ProotManager.hasExistingRootfs(this)
+            ? "Checking existing Linux environment..."
+            : "Extracting rootfs (~2 min first run)...");
+        new Thread(() -> {
+            try {
+                ProotManager.prepareRootfs(this);
+                showStatus("Starting services...");
+                handler.post(this::startServices);
+            } catch (Exception e) {
+                showStatus("ERROR: " + e.getMessage());
+                android.util.Log.e("MainActivity", "setup failed: " + e.getMessage());
+            }
+        }, "rootfs-prepare").start();
         startViewportWatcher();
     }
 
@@ -480,9 +490,10 @@ public class MainActivity extends com.termux.x11.MainActivity {
         startForegroundService(svc);
 
         showStatus("proot starting...");
-        // Delay lebih pendek saat reconnect (proot sudah jalan),
-        // lebih panjang saat fresh start (tunggu proot init).
-        long delay = xServerGloballyStarted ? 500L : 3000L;
+        // XLorie and PRoot can initialize in parallel; the guest already waits
+        // for the X socket before launching clients. A fixed three-second delay
+        // only extended every cold boot.
+        long delay = xServerGloballyStarted ? 500L : 250L;
         handler.postDelayed(this::startXServer, delay);
     }
 
@@ -743,7 +754,7 @@ public class MainActivity extends com.termux.x11.MainActivity {
     }
 
     private int getEffectiveNavbarPx() {
-        return (_inPip || _hardwareKeyboardPresent) ? 0 : dpToPx(NAVBAR_HEIGHT_DP);
+        return _hardwareKeyboardPresent ? 0 : dpToPx(NAVBAR_HEIGHT_DP);
     }
 
     /**
@@ -783,7 +794,7 @@ public class MainActivity extends com.termux.x11.MainActivity {
         }
 
         if (changed && resizeX && rootView != null) {
-            rootView.post(this::resizeXForCurrentDisplay);
+            rootView.post(this::scheduleDisplayResizeConvergence);
         }
     }
 
@@ -1083,8 +1094,8 @@ public class MainActivity extends com.termux.x11.MainActivity {
     private static final int XLORIE_H_OFFSET = 3362112;
 
     private int readDisplayZoom() {
-        // Config file: proot ~/.config/nobrain-scale — integer 50-300.
-        // Legacy float format (0.25-1.0) is ignored (returns 100).
+        // Linux UI zoom is stored separately from the native framebuffer.
+        // It is derived from the user-facing screen scale by PocketService.
         try {
             java.io.File cfg = new java.io.File(
                 getFilesDir(), "nobrain/home/nobrain/.config/nobrain-scale");
@@ -1094,7 +1105,7 @@ public class MainActivity extends com.termux.x11.MainActivity {
                 line = line.trim();
                 if (line.isEmpty() || line.startsWith("#")) continue;
                 float v = Float.parseFloat(line.split("\\s+")[0]);
-                if (v > 0 && v <= 4) return 100; // legacy float format
+                if (v > 0 && v <= 4) return 100;
                 return Math.max(50, Math.min(300, (int) v));
             }
         } catch (Exception ignored) {}
@@ -1121,8 +1132,8 @@ public class MainActivity extends com.termux.x11.MainActivity {
     }
 
     private int logicalFromPhysical(int physicalPx, float scaleRatio) {
-        // Sharp scaling keeps the X11 framebuffer at native physical size.
-        // The user-facing ratio is applied inside the Linux session as DPI/app scale.
+        // Public 0.1.4 keeps the X11 framebuffer at native physical size.
+        // The user-facing ratio is applied inside Linux as DPI/app scale.
         return Math.max(1, physicalPx);
     }
 
@@ -1284,6 +1295,36 @@ public class MainActivity extends com.termux.x11.MainActivity {
         requestXResize(newW, newH, viewW, viewH);
     }
 
+    private void resizeXForCurrentDisplayOrViewport() {
+        if (_activeViewportW > 0 && _activeViewportH > 0) {
+            applyRequestedViewport(_activeViewportW, _activeViewportH);
+        } else {
+            resizeXForCurrentDisplay();
+        }
+    }
+
+    /**
+     * Window transitions can deliver Configuration before the Activity root has
+     * reached its final bounds. Repeated layout events debounce this runnable
+     * until the window animation settles.
+     */
+    private void scheduleDisplayResizeConvergence() {
+        if (_pendingDisplayResizeConvergence != null) {
+            handler.removeCallbacks(_pendingDisplayResizeConvergence);
+        }
+        _pendingDisplayResizeConvergence = () -> {
+            _pendingDisplayResizeConvergence = null;
+            if (isFinishing() || rootView == null || !xServerGloballyStarted) return;
+            int width = rootView.getWidth();
+            int height = rootView.getHeight();
+            if (width <= 0 || height <= 0) return;
+            android.util.Log.i("XLorie", "converging display resize from root="
+                + width + "x" + height);
+            resizeXForCurrentDisplayOrViewport();
+        };
+        handler.postDelayed(_pendingDisplayResizeConvergence, 120L);
+    }
+
     private void applyRequestedViewport(int requestedW, int requestedH) {
         int[] px = getDisplayPx();
         int maxW = Math.max(320, px[0]);
@@ -1390,6 +1431,13 @@ public class MainActivity extends com.termux.x11.MainActivity {
      * exposed repeated/black rows at the bottom.
      */
     private int[] getDisplayPx() {
+        if (_preferWindowMetricsForResize && Build.VERSION.SDK_INT >= 30) {
+            try {
+                android.graphics.Rect b = getWindowManager().getCurrentWindowMetrics().getBounds();
+                if (b.width() > 0 && b.height() > 0)
+                    return new int[]{b.width(), b.height()};
+            } catch (Exception ignored) {}
+        }
         if (rootView != null && rootView.getWidth() > 0 && rootView.getHeight() > 0) {
             return new int[]{rootView.getWidth(), rootView.getHeight()};
         }
@@ -1420,8 +1468,10 @@ public class MainActivity extends com.termux.x11.MainActivity {
     @Override
     protected void onResume() {
         super.onResume();
+        _preferWindowMetricsForResize = true;
         applyImmersive();
         if (lorieView != null) lorieView.post(this::focusLorieInput);
+        scheduleDisplayResizeConvergence();
     }
 
     @Override
@@ -1454,39 +1504,8 @@ public class MainActivity extends com.termux.x11.MainActivity {
                         getSystemService(Context.INPUT_METHOD_SERVICE);
                     if (imm != null) imm.restartInput(lorieView);
                 }
-                resizeXForCurrentDisplay();
+                scheduleDisplayResizeConvergence();
             });
-        }
-    }
-
-    @Override
-    protected void onUserLeaveHint() {
-        super.onUserLeaveHint();
-        if (!xServerGloballyStarted) return;
-        try {
-            enterPictureInPictureMode(
-                new android.app.PictureInPictureParams.Builder()
-                    .setAspectRatio(new android.util.Rational(
-                        Math.max(1, lorieView.getWidth()),
-                        Math.max(1, lorieView.getHeight())))
-                    .build());
-        } catch (Exception ignored) {}
-    }
-
-    @Override
-    public void onPictureInPictureModeChanged(boolean isInPip,
-            android.content.res.Configuration newConfig) {
-        super.onPictureInPictureModeChanged(isInPip, newConfig);
-        _inPip = isInPip;
-        applyBottomReserve(true);
-        if (isInPip) {
-            hideKeyboard();
-            new Thread(() -> {
-                for (int i = 0; i < 30; i++) {
-                    try { Thread.sleep(200); } catch (Exception ignored) {}
-                    if (lorieView.requestConnection()) break;
-                }
-            }, "pip-conn").start();
         }
     }
 
@@ -1498,6 +1517,8 @@ public class MainActivity extends com.termux.x11.MainActivity {
         String[] needed = {
             android.Manifest.permission.READ_EXTERNAL_STORAGE,
             android.Manifest.permission.WRITE_EXTERNAL_STORAGE,
+            android.Manifest.permission.CAMERA,
+            android.Manifest.permission.RECORD_AUDIO,
         };
         for (String p : needed) {
             if (checkSelfPermission(p) != android.content.pm.PackageManager.PERMISSION_GRANTED)
@@ -1560,6 +1581,10 @@ public class MainActivity extends com.termux.x11.MainActivity {
         _dmenuShowing = false;
         _viewportWatcherStop = true;
         _bootStatusWatcherStop = true;
+        if (_pendingDisplayResizeConvergence != null) {
+            handler.removeCallbacks(_pendingDisplayResizeConvergence);
+            _pendingDisplayResizeConvergence = null;
+        }
         super.onDestroy();
     }
 }

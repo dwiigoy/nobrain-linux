@@ -128,3 +128,14 @@ source-complete or reproducible-build claim:
 5. resolve the WPS installer policy;
 6. generate the lock from the final signed APK, run the audit, and ensure the
    release tag, Build number, APK hash, and source commit all agree.
+
+### Build185 status
+
+Build185 publishes the Android camera bridge, standalone camera, portal helper,
+media pipeline, and netlink compatibility source. The existing APK binary lock
+still passes for all 87 tracked Android-side binary entries. The added media
+overlay is separately identified by SHA-256 and a complete path manifest under
+`rootfs/`, but its exact Void package snapshot and clean reconstruction script
+remain incomplete. Build185 therefore keeps the same source-available,
+non-reproducible qualification; it must not be described as source-complete or
+byte-for-byte reproducible.

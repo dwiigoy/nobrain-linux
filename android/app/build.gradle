@@ -14,6 +14,12 @@ tasks.register('syncCanonicalRuntime', Sync) {
         include 'nobrain-dialog-raise.c'
         include 'nobrain-ssh-access'
         include 'nobrain-menu-core'
+        include 'nobrain-camera'
+        include 'nobrain-camera.desktop'
+        include 'nobrain-camera.html'
+        include 'nobrain-camera.svg'
+        include 'nobrain-media-start'
+        include 'nobrain-terminal'
     }
     from(canonicalDwmDir) {
         include 'Makefile', 'config.mk', 'config.h', 'drw.c', 'drw.h', 'dwm.c', 'util.c', 'util.h'
@@ -30,7 +36,7 @@ android {
         applicationId "com.nobrain.panel"
         minSdk 28
         targetSdk 34
-        versionCode 8
+        versionCode 13
         versionName "0.1.4"
         // ARM64 only - no need for other ABIs
         ndk { abiFilters 'arm64-v8a' }

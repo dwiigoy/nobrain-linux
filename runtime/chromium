@@ -11,18 +11,38 @@ unset GOOGLE_DEFAULT_CLIENT_ID
 unset GOOGLE_DEFAULT_CLIENT_SECRET
 
 RUNTIME=/tmp/xdg-runtime
-PROFILE="${HOME:-/home/nobrain}/.config/nobrain-chromium"
+PROFILE="${NOBRAIN_CHROMIUM_PROFILE:-${HOME:-/home/nobrain}/.config/nobrain-chromium}"
 mkdir -p "$RUNTIME" "$PROFILE"
 chmod 700 "$RUNTIME" "$PROFILE" 2>/dev/null || true
 export XDG_RUNTIME_DIR="$RUNTIME"
+export DBUS_SESSION_BUS_ADDRESS="${DBUS_SESSION_BUS_ADDRESS:-unix:path=/tmp/nobrain-dbus}"
 
 export GALLIUM_DRIVER=virpipe
 export VIRGL_SOCKET_PATH=/tmp/.virgl_test
 unset LIBGL_ALWAYS_SOFTWARE
 
+# Match Chromium's logical UI scale to the inverse framebuffer scale. XLorie
+# then maps both back to the requested physical percentage.
 _scale=$(python3 -c \
     'import sys; v=float(sys.stdin.read().strip() or 100); print((v if v > 4 else 100) / 100)' \
     < /root/.config/nobrain-scale 2>/dev/null || printf '1.0\n')
+
+# Android SELinux blocks Chromium's NETLINK_ROUTE bind/dump sequence. The
+# compatibility library supplies only the missing interface metadata so
+# WebRTC can gather host and server-reflexive ICE candidates.
+if [ -s /usr/local/lib/nobrain-netlink-compat.so ]; then
+    export LD_PRELOAD="/usr/local/lib/nobrain-netlink-compat.so${LD_PRELOAD:+:$LD_PRELOAD}"
+fi
+
+# The camera bridge starts during desktop boot. Give PipeWire a short bounded
+# readiness window so the first browser launch does not cache a zero-camera
+# device list while the portal is still coming online.
+_camera_wait=0
+while [ "$_camera_wait" -lt 30 ]; do
+    pw-cli ls Node 2>/dev/null | grep -q 'NoBrain_Camera' && break
+    _camera_wait=$((_camera_wait + 1))
+    sleep 0.1
+done
 
 exec /usr/lib/chromium/chromium \
     --no-sandbox \
@@ -32,6 +52,7 @@ exec /usr/lib/chromium/chromium \
     --ignore-gpu-blocklist \
     --enable-zero-copy \
     --use-gl=egl \
+    --enable-features=WebRtcPipeWireCamera \
     --no-first-run \
     --password-store=basic \
     --user-data-dir="$PROFILE" \

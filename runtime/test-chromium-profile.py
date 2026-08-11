@@ -37,7 +37,7 @@ for marker in ("syncCanonicalRuntime", "../../runtime", "../../dwm", "include 'c
     if marker not in gradle:
         raise SystemExit(f"canonical runtime asset sync marker missing: {marker}")
 
-for marker in ('TARGET_VERSION_CODE = 8', 'TARGET_VERSION_NAME = "0.1.4"',
+for marker in ('TARGET_VERSION_CODE = 13', 'TARGET_VERSION_NAME = "0.1.4"',
                '"nobrain-dialog-raise.c"', '"nobrain-ssh-access"',
                'Manifest versionCode attribute not found'):
     if marker not in zip_swap:

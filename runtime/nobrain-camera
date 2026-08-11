@@ -1,0 +1,19 @@
+#!/bin/sh
+set -u
+
+export HOME="${HOME:-/home/nobrain}"
+export DISPLAY="${DISPLAY:-127.0.0.1:4}"
+export PULSE_SERVER="${PULSE_SERVER:-tcp:127.0.0.1:4713}"
+export NOBRAIN_CHROMIUM_PROFILE="$HOME/.config/nobrain-camera"
+
+camera_page=/usr/local/share/nobrain-camera/index.html
+camera_revision=$(cksum < "$camera_page" | awk '{print $1}')
+
+mkdir -p "$NOBRAIN_CHROMIUM_PROFILE" "$HOME/Downloads"
+chmod 700 "$NOBRAIN_CHROMIUM_PROFILE" 2>/dev/null || true
+
+exec /usr/local/bin/chromium \
+    --app="file://${camera_page}?revision=${camera_revision}" \
+    --use-fake-ui-for-media-stream \
+    --window-size=1000,800 \
+    --class=NoBrainCamera
