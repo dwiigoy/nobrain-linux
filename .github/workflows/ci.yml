@@ -35,7 +35,7 @@ jobs:
       - name: Run shell regression gates
         run: |
           for test_file in runtime/test-*.sh; do
-            sh "$test_file"
+            "$test_file"
           done
 
       - name: Compile DWM
