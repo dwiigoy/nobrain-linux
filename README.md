@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="../../releases/tag/v0.1.4-build185">Download the APK</a> ·
+  <a href="../../releases/tag/v0.1.5-build185">Download the APK</a> ·
   <a href="#installation">Installation</a> ·
   <a href="../../issues">Report a problem</a>
 </p>
@@ -34,15 +34,15 @@ rooting the device.
 
 ## Download NoBrain Linux
 
-The current public build is **NoBrain Linux 0.1.4 Build 185**:
+The current public build is **NoBrain Linux 0.1.5 Build 185**:
 
-**[Download `nobrain-linux-0.1.4-build185.apk` from Releases](../../releases/tag/v0.1.4-build185)**
+**[Download `nobrain-linux-0.1.5-build185.apk` from Releases](../../releases/tag/v0.1.5-build185)**
 
 Do not download GitHub's automatically generated source ZIP when you want to
 install the app.
 
 ```text
-SHA-256: 3d64af3d05faf5fdbeae64a89bf99e1a4b186787f68c579cd0c59136c1fb09bf
+SHA-256: b1f022a7c6a68822be85a42dd14693e774e67d218399679476351746bd8ce395
 ```
 
 NoBrain is an experimental personal project, not a production-ready Android
@@ -77,7 +77,7 @@ stack. No brain required; curiosity recommended.
 
 ## Installation
 
-1. Download the APK from the [Build 185 release](../../releases/tag/v0.1.4-build185).
+1. Download the APK from the [Build 185 release](../../releases/tag/v0.1.5-build185).
 2. Allow APK installation from your browser or file manager when Android asks.
 3. Install and open NoBrain Linux.
 4. Grant the requested camera, microphone, and storage permissions. On Android
@@ -190,7 +190,7 @@ docs/                    Architecture and build documentation
 - [docs/LICENSING.md](docs/LICENSING.md) for the artifact and corresponding-
   source audit.
 
-The 0.1.4 release is not currently claimed to be byte-for-byte reproducible,
+The 0.1.5 release is not currently claimed to be byte-for-byte reproducible,
 and known corresponding-source gaps remain documented.
 
 ## License and acknowledgements

@@ -1,6 +1,6 @@
 # Changelog
 
-## 0.1.4 Build 185 - 2026-08-12
+## 0.1.5 Build 185 - 2026-08-12
 
 - Restored the intended 96-DPI baseline at 100% Screen Scaling while keeping
   smaller percentages as progressively larger Linux UI zoom.

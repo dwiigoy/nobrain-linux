@@ -112,11 +112,11 @@ EULA. Until the owner makes a release decision based on reliable permission
 information, the installer is a separate unresolved distribution-policy item.
 Do not describe WPS as part of NoBrain's open-source payload.
 
-## 0.1.4 provenance follow-up
+## 0.1.5 provenance status
 
-Release 0.1.3 documents rather than hides the following gaps. The 0.1.4
-build-infrastructure patch is the target for closing them before any
-source-complete or reproducible-build claim:
+Release 0.1.4 documented rather than hid the following gaps. Release 0.1.5
+publishes more of the Build185 integration source, but these items still need
+to close before any source-complete or reproducible-build claim:
 
 1. replace or reproduce the unresolved PulseAudio and VirGL objects from
    pinned public source and retain all patches;
