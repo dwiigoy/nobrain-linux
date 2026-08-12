@@ -1,8 +1,7 @@
-# NoBrain Linux 0.1.5 Build 185
+# NoBrain Linux 0.1.5
 
-Build 185 is the current Sony-tested NoBrain Linux checkpoint. It advances the
-public patch version to 0.1.5, the Android `versionCode` to 13, and the runtime
-marker to 185.
+This release packages runtime checkpoint Build 185. It advances the public
+version to 0.1.5 and the Android `versionCode` to 13.
 
 ## Highlights
 
@@ -22,21 +21,26 @@ marker to 185.
 
 ## Device validation
 
-The Build185 payload was installed and validated on a Sony SOV37 running
-Android 10 using the initially 0.1.4-labeled checkpoint. The final 0.1.5 APK
-differs from that tested artifact only in the binary manifest `versionName` and
-signature records; `classes.dex` and every other non-signature entry are
-byte-identical. The installed checkpoint reached `Desktop ready`, recent
-Android logs contained no fatal exception or fatal signal, and the broader
-checkpoint series also passed:
+The final 0.1.5 APK was fresh-installed and validated on a Sony SOV37 running
+Android 10. Its installed SHA-256 matches the release asset, the runtime reached
+`Desktop ready`, and recent Android logs contained no fatal exception, ANR,
+fatal signal, or phantom-process kill. Validation passed:
 
 - full `xbps-install -Suy` system update;
-- WPS Office and PCManFM installation and launch;
-- password SSH and `su` audit;
+- WPS Office installation and launch;
+- password SSH, passwordless sudo, and `su` audit;
 - screen-off resume, rotation, and Android/Linux clipboard exchange;
 - document creation and a 20-minute retained WPS session;
 - two-way Android shared-storage access;
 - portrait camera preview, PNG photo, and WebM video capture.
+- a direct four-second microphone capture with nonzero audio data;
+- GCC, G++, Python SSL, Git, and CMake smoke tests.
+
+The compact rootfs still has package-database integrity debt. A full
+`xbps-pkgdb -a` audit reports mostly intentionally omitted documentation and
+locales, but also broken utility and development symlinks. Core workflows above
+pass; clean rootfs reconstruction remains follow-up work and the release is not
+claimed byte-for-byte reproducible from public source alone.
 
 ## Artifact identity
 

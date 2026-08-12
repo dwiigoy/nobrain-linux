@@ -10,7 +10,7 @@
 </p>
 
 <p align="center">
-  <a href="../../releases/tag/v0.1.5-build185">Download the APK</a> ·
+  <a href="../../releases/tag/v0.1.5">Download the APK</a> ·
   <a href="#installation">Installation</a> ·
   <a href="../../issues">Report a problem</a>
 </p>
@@ -34,9 +34,10 @@ rooting the device.
 
 ## Download NoBrain Linux
 
-The current public build is **NoBrain Linux 0.1.5 Build 185**:
+The current public release is **NoBrain Linux 0.1.5**. Its runtime checkpoint
+is documented as Build 185 in the release notes.
 
-**[Download `nobrain-linux-0.1.5-build185.apk` from Releases](../../releases/tag/v0.1.5-build185)**
+**[Download `nobrain-linux-0.1.5.apk` from Releases](../../releases/tag/v0.1.5)**
 
 Do not download GitHub's automatically generated source ZIP when you want to
 install the app.
@@ -77,7 +78,7 @@ stack. No brain required; curiosity recommended.
 
 ## Installation
 
-1. Download the APK from the [Build 185 release](../../releases/tag/v0.1.5-build185).
+1. Download the APK from the [0.1.5 release](../../releases/tag/v0.1.5).
 2. Allow APK installation from your browser or file manager when Android asks.
 3. Install and open NoBrain Linux.
 4. Grant the requested camera, microphone, and storage permissions. On Android
